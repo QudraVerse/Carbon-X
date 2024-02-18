@@ -21,6 +21,9 @@
     </div>
     <div class="form-group">
         <label class="control-label">Style</label>
-
+        <select name="style" class="form-control">
+            <option value="style1">Style 1</option>
+            <option value="style2">Style 2</option>
+        </select>
     </div>
 </section>

@@ -1,6 +1,13 @@
-<section class="section banner-8">
-    <span>{{ $title }}</span>
-    <h1>{{ $subtitle }}</h1>
-    <p>{{ $description }}</p>
-    <p>{{ $button_primary_label }}</p> 
-</section>
+{{-- Determine which style to use --}}
+@php
+    $style = $style ?? ''; // Default to empty string if style is not provided
+    $viewName = "frontend.shortcodes.hero.style.$style";
+@endphp
+
+{{-- Render the corresponding view --}}
+@includeIf($viewName, [
+    'title' => isset($title) ? $title : '',
+    'subtitle' => isset($subtitle) ? $subtitle : '',
+    'description' => isset($description) ? $description : '',
+    'button_primary_label' => isset($button_primary_label) ? $button_primary_label : ''
+])
