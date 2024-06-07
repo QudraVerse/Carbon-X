@@ -18,7 +18,7 @@
         </div>
 
         <div class="word_from_director_style1-content-image">
-            <img src="./blanks/1000x1000.png" alt="director">
+            <img src="./bgs/hero_slider/feelgood.jpg" alt="director">
         </div>
     </div>
 

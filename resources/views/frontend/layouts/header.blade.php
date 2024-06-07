@@ -51,7 +51,7 @@
                         </li>
 
                         <li>
-                            <a href="/entreprise">Entreprise</a>
+                            <a href="/a-propos">Entreprise</a>
                         </li>
 
                         {{--<li class="menu-item-has-children">
@@ -89,15 +89,25 @@
                         </li>--}}
 
                         <li class="menu-item-has-children">
-                            <a href="/service-categories/5">Services <i class="fas fa-angle-down"></i></a>
+                            <a href="/products-categories-list">Nos Produits <i class="fas fa-angle-down"></i></a>
                             {{-- <div class="sub-menu single-column-menu">
                                 <ul>
-                                    <li><a href="/services/4">Maintenance</a></li>
-                                    <li><a href="/services/5">Machinerie</a></li>
+                                    <li><a href="/product-categories/1">Gamme Climatisation</a></li>
+                                    <li><a href="product-categories/2">Gamme Ventillation Et Froid</a></li>
+                                    <li><a href="/product-categories/22">Gamme Accesoires</a></li>
                                 </ul>
                             </div> --}}
                         </li>
 
+                        <li class="menu-item-has-children">
+                            <a href="/services">Nos Services​ <i class="fas fa-angle-down"></i></a>
+                             <div class="sub-menu single-column-menu">
+                                <ul>
+                                    <li><a href="/services/2">Etude</a></li>
+                                    <li><a href="/services/3">Installation et Solution</a></li>
+                                </ul>
+                            </div> 
+                        </li>
                         {{--<li class="menu-item-has-children">
                             <a href="/projects-categories-list">Projets <i class="fa fa-angle-down"></i></a>
                             <div class="sub-menu mega-menu mega-menu-column-4">
@@ -184,7 +194,7 @@
             </svg>
             <p>Accueil</p>
         </a>
-        <a href="/service-categories/5">
+        <a href="/services">
             <svg width="20" height="20" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path stroke="white"
                     d="M13.5 6H14.25C15.0456 6 15.8087 6.31607 16.3713 6.87868C16.9339 7.44129 17.25 8.20435 17.25 9C17.25 9.79565 16.9339 10.5587 16.3713 11.1213C15.8087 11.6839 15.0456 12 14.25 12H13.5"
@@ -219,7 +229,7 @@
             </svg>
             <p>Contact</p>
         </a>
-        <a href="/entreprise">
+        <a href="/a-propos">
             <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M12.1667 1.66666H5.50001C5.05798 1.66666 4.63406 1.84225 4.3215 2.15481C4.00894 2.46737 3.83334 2.8913 3.83334 3.33332V16.6667C3.83334 17.1087 4.00894 17.5326 4.3215 17.8452C4.63406 18.1577 5.05798 18.3333 5.50001 18.3333H15.5C15.942 18.3333 16.366 18.1577 16.6785 17.8452C16.9911 17.5326 17.1667 17.1087 17.1667 16.6667V6.66666L12.1667 1.66666Z"

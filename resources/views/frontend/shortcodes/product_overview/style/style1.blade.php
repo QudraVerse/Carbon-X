@@ -17,7 +17,7 @@
 
     <div class="product_overview_style1-section global_container">
         <div class="product_overview_style1-section-img">
-            <img src="./blanks/1000x1000.png" alt="">
+            <img src="./bgs/hero_slider/feelgood.jpg" alt="">
         </div>
         <div class="product_overview_style1-section-text">
             <h3>{{ $subtitle }}</h3>
@@ -49,16 +49,17 @@
             </div>
         </div>
         <div class="product_overview_style1-section-img">
-            <img src="./blanks/1000x1000.png" alt="">
+            <img src="./bgs/hero_slider/mnt.jpg" alt="">
         </div>
     </div>
 
     <div class="product_overview_style1-actions">
         <x-primary_button path='tel: {{$contact_number_1}}' text='{{ $primary_button_label }}'></x-primary_button>
 
-        <x-primary_button path='/service-categories/5' text='{{ $secondary_button_label }}'></x-primary_button>
+        <x-primary_button path='/services' text='{{ $secondary_button_label }}'></x-primary_button>
 
         <x-primary_button path='/contact' text='{{ $ternary_button_label }}'></x-primary_button>
     </div>
 
 </section>
+

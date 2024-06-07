@@ -74,12 +74,16 @@
                             </svg></a></li>
                 </ul>
                 <div class="hashtag">
-                    <span>#GlobtenIndustries</span>
-                    <span>#GlobtenMaroc</span>
-                    <span>#Globten</span>
-                    <span>#GlobtenIndustrial</span>
-                    <span>#Globten</span>
-                    <span>#Globten</span>
+                    <span>#HighTurboServices</span>
+                    <span>#HTSMaroc</span>
+                    <span>#ClimatisationHTS</span>
+                    <span>#VentilationHTS</span>
+                    <span>#FroidHTS</span>
+                    <span>#InstallationClimatisation</span>
+                    <span>#MaintenanceHTS</span>
+                    <span>#ServiceDeQualité</span>
+                    <span>#HVACMaroc</span>
+                    <span>#ClimatisationMaroc</span>
                 </div>
             </div>
             <div class="footer-column">

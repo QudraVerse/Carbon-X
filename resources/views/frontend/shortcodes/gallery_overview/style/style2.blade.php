@@ -11,16 +11,14 @@
             </div>
             <h2 class="gallery_overview_style2-content-text-title">{{$title}}</h2>
             <p class="gallery_overview_style2-content-text-description">{{$description}}</p>
-            <x-primary_button path='/spaces' text="{{$primary_button_label}}"></x-primary_button>
+            
         </div>
 
         <div class="gallery_overview_style2-content-collection">
-            <img src="./blanks/1000x500.png" alt="img">
-            <img src="./blanks/1000x500.png" alt="img">
-            <img src="./blanks/1000x500.png" alt="img">
-            <img src="./blanks/1000x500.png" alt="img">
-            <img src="./blanks/1000x500.png" alt="img">
-            <img src="./blanks/1000x500.png" alt="img">
+            <img src="./bgs/hero_slider/P1.jpg" alt="img">
+            <img src="./bgs/hero_slider/P2.jpg" alt="img">
+            <img src="./bgs/hero_slider/P3.jpg" alt="img">
+            <img src="./bgs/hero_slider/P4.jpg" alt="img">            
         </div>
 
     </div>

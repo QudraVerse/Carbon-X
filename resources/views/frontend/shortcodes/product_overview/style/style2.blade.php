@@ -17,7 +17,7 @@
 
     <div class="product_overview_style1-section global_container">
         <div class="product_overview_style1-section-img">
-            <img src="./blanks/1000x1000.png" alt="">
+            <img src="./bgs/hero_slider/feelgood.jpg" alt="">
         </div>
         <div class="product_overview_style1-section-text">
             <h3>{{ $subtitle }}</h3>
@@ -40,7 +40,7 @@
                 jour en toute sérénité en externalisant tous les risques liés à un projet immobilier ou tertiaire.</p>
         </div>
         <div class="product_overview_style1-section-img">
-            <img src="./blanks/1000x1000.png" alt="">
+            <img src="./bgs/hero_slider/feelgood.jpg" alt="">
         </div>
     </div>
 

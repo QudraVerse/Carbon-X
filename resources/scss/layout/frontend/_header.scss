@@ -18,6 +18,16 @@
     flex-direction: row;
     justify-content: space-evenly;
     align-items: center;
+    button 
+    { 
+        @media (max-width: 1024px) {
+            display: none;
+        }
+    
+        @media (max-width: 768px) {
+            display: none;
+        }
+    }
 
 }
 
@@ -93,6 +103,7 @@
     img {
         max-width: 150px;
     }
+    
 }
 
 .header .item-center {
@@ -590,8 +601,13 @@
                     width: 28px;
                     height: 28px;
                 }
+
+                
             }
+
+
         }
+        
     }
 }
 
