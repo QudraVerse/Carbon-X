@@ -11,13 +11,13 @@
     <div class="featured_article_style1-featured">
 
         <div class="featured_article_style1-featured-image">
-            <img src="./blogs/featured.jpg" alt="project-image">
+            <img src="./bgs/featured_article/thumbnail.png" alt="project-image">
         </div>
 
         <div class="featured_article_style1-featured-text">
             <h3>{{ $article_title }}</h3>
             <p>{{ $article_description }}</p>
-            <x-primary_button path='/actualites' text='{{$article_button}}'></x-primary_button>
+            <x-primary_button path='/blog' text='{{$article_button}}'></x-primary_button>
         </div>
 
     </div>

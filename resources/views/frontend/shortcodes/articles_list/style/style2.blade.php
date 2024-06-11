@@ -11,7 +11,7 @@
 
         <div class="articles_list_style2-items-item">
             <div class="articles_list_style2-items-item-image">
-                <img src="./blogs/post1.jpg" alt="project-image">
+                <img src="./bgs/articles_list/thumbnail.png" alt=" thumbnail image">
             </div>
 
             <div class="articles_list_style2-items-item-text">

@@ -26,7 +26,7 @@
             <div class="header-item item-left">
                 <div class="logo">
                     <a href="/accueil">
-                        <img src={{@asset('./logos/highturbo.png')}} alt="">
+                        <img src={{@asset('./logos/primary-logo.png')}} alt="">
                     </a>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                         </li>
 
                         <li>
-                            <a href="/a-propos">Entreprise</a>
+                            <a href="/entreprise">Entreprise</a>
                         </li>
 
                         {{--<li class="menu-item-has-children">
@@ -101,12 +101,22 @@
 
                         <li class="menu-item-has-children">
                             <a href="/services">Nos Services​ <i class="fas fa-angle-down"></i></a>
-                             <div class="sub-menu single-column-menu">
+                             {{-- <div class="sub-menu single-column-menu">
                                 <ul>
                                     <li><a href="/services/2">Etude</a></li>
                                     <li><a href="/services/3">Installation et Solution</a></li>
                                 </ul>
-                            </div> 
+                            </div>  --}}
+                        </li>
+                        
+                        <li class="menu-item-has-children">
+                            <a href="/projects-categories-list">Nos Projets <i class="fas fa-angle-down"></i></a>
+                             {{-- <div class="sub-menu single-column-menu">
+                                <ul>
+                                    <li><a href="/services/2">Etude</a></li>
+                                    <li><a href="/services/3">Installation et Solution</a></li>
+                                </ul>
+                            </div>  --}}
                         </li>
                         {{--<li class="menu-item-has-children">
                             <a href="/projects-categories-list">Projets <i class="fa fa-angle-down"></i></a>
@@ -165,7 +175,7 @@
                         --}}
 
                         <li>
-                            <a href="/actualites">Actualités</a>
+                            <a href="/blog">Actualités</a>
                         </li>
                     </ul>
                 </nav>
