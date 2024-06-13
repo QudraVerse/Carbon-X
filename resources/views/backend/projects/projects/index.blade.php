@@ -60,7 +60,7 @@
                 <td>{{ $project->status }}</td>
                 <td>{{ optional($project->projectscategory)->category_name ?? 'null' }}</td>
                 </td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                         <!-- Add button for viewing project details -->
                     <a href="{{ route('projects.show', $project->id) }}" target="_blank"> <!-- Change route to projects.show -->
                         <button class="dashboard-icon-button action-view">

@@ -6,9 +6,9 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <a href="{{ route('carrier.index') }}">Carriers</a>
+        <a href="{{ route('carrier.index') }}">Careers</a>
         <x-arrow-icon />
-        <span>Edit Carrier</span>
+        <a href="{{ route('carrier.index') }}">Edit Career</a>
     </div>
 
     {{-- Form for editing the carrier --}}

@@ -1,0 +1,316 @@
+.invoice{
+    padding: 2rem;
+
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "slnt" 0;
+
+    &__header{
+        display: flex;
+        flex-direction: column;
+
+        &-top{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 1rem;
+
+            &-logo{
+                width: 200px;
+
+                img{
+                    width: 100%;
+                }
+            }
+
+            &-id{
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--invoice-accent);
+            }
+        }
+
+        &-middle{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            margin-bottom: 0.5rem;
+
+            &-company{
+                opacity: 0.75;
+                
+
+                width: 45%;
+
+                &-list{
+
+                    li{
+                        margin-bottom: 0.2rem;
+                        font-size: 14px;
+
+                        span{
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+            
+            &-client{
+
+                width: 45%;
+
+                display: flex;
+                justify-content: flex-end;
+
+                &-list{
+
+                    li{
+                        margin-bottom: 0.2rem;
+                        
+                font-size: 14px;
+                        
+                        span{
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+        }
+
+        &-bottom{
+            width: 100%;
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+
+            margin-bottom: 2rem;
+
+            p{
+
+                span{
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+
+    &__body{
+        display: flex;
+        flex-direction: column;
+
+        border-bottom: 2px solid var(--invoice-accent);
+
+        margin-bottom: 2rem;
+
+        &-header{
+            background-color: var(--invoice-accent);
+            color: var(--light);
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+
+            padding-block: 1rem;
+            padding-inline: 2rem;
+            
+            border-radius: 1rem;
+
+            margin-bottom: 1rem;
+
+            h2{
+                font-size: 18px;
+            }
+        }
+
+        &-element{
+            background-color: $Indigo50;
+
+            padding-block: 1rem;
+            padding-inline: 2rem;
+            
+            border-radius: 1rem;
+
+            margin-bottom: 2rem;
+
+            &-title{
+                width: 100%;
+
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+
+                margin-bottom: 1rem;
+
+                h3{
+                    color: var(--invoice-accent);
+                    font-size: 18px;
+                }
+            }
+
+            &-list{
+                padding-inline: 4rem;
+                background-color: var(--light);
+
+                list-style-type: disc;
+                padding-block: 1rem;
+
+                border-radius: 1rem;
+
+
+                li{
+                    margin-bottom: 0.2rem;
+                    
+                    span{
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+    }
+
+    &__totality{
+        background-color: var(--invoice-accent);
+        color: var(--light);
+
+        padding: 0.5rem;
+        border-radius: 1rem;
+
+        box-shadow: var(--shadow-l);
+
+        width: 50%;
+
+        display: flex;
+        flex-direction: column;
+        margin-left: auto;
+
+        margin-bottom: 1rem;
+
+        &-price,
+        &-final
+        {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+
+            padding-block: 0.5rem;
+
+            padding-inline: 1rem;
+            font-size: 10px;
+            text-transform: uppercase;
+
+            width: 90%;
+
+            margin-inline: auto;
+            
+            p{
+                font-weight: 600;
+            }
+        }
+
+        &-price{
+            border-bottom: 1px solid var(--light);
+        }
+
+        &-final{
+            margin-top: 0.5rem;
+            background-color: var(--light);
+            color: var(--invoice-accent);
+
+            border-radius: 2rem;
+        }
+    }
+
+    &__price_in_letters{
+        text-align: end;
+        line-height: 1.5;
+
+
+        margin-bottom: 10rem;
+
+        span{
+            display: block;
+            font-weight: 600;
+        }
+    }
+
+    &__rules_of_payment, &__bank_info{
+        border: 1px solid var(--invoice-accent);
+        border-radius: 1rem;
+
+        margin-bottom: 1rem;
+
+        &-title{
+            padding: 1rem;
+            padding-bottom: 0;
+        }
+
+
+        &-list{
+            
+            list-style-type: disc;
+            padding-block: 1rem;
+
+            padding-inline: 4rem;
+            
+            li{
+                font-size: 14px;
+                margin-bottom: 0.2rem;
+                
+                span{
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+
+    &__footer{
+        position: fixed;
+        bottom: 0;
+        left: 0;
+
+        opacity: 0.75;
+
+        width: 100%;
+        display: grid;
+        place-items: center;
+        
+        text-align: center;
+
+        font-size: 12px;
+
+        &-top{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+    }
+
+    &__stamp{
+        opacity: 0.75;
+        position: fixed;
+        bottom: 16rem;
+        left: 64px;
+
+        img:nth-child(1){
+            position: absolute;
+            width: 200px;
+            }
+            
+            img:nth-child(2){
+                position: absolute;
+                margin-top: 4rem;
+                width: 200px;
+        }
+    }
+}

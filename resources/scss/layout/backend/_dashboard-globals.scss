@@ -80,6 +80,10 @@
         justify-content: flex-end;
 
         margin-bottom: 1rem;
+
+        form{
+            display: inline;
+        }
     }
 
     &-table {
@@ -599,6 +603,31 @@ input[type="file"]::file-selector-button:hover {
                 }
 
             }
+        }
+    }
+
+
+    &-checkbox{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 256px;
+
+        padding: 0.5rem;
+        padding-inline: 0.5rem;
+
+        border: 1px solid var(--db-gray);
+        border-radius: 8px;
+
+        margin-bottom: 3rem;
+
+        input{
+            width: 16px;
+            height: 16px;
+
+            cursor: pointer;
         }
     }
 

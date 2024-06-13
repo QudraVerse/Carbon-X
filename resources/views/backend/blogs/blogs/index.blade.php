@@ -6,7 +6,7 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Blogs</span>
+        <a href="{{ route('blogs.index') }}">Blogs</a>
     </div>
 
     {{-- Actions for the blogs table --}}
@@ -22,10 +22,11 @@
     <table class="dashboard-main-container-table">
         <thead>
             <tr>
-                <th>Image</th>
+                <th>ID</th>
                 <th>Category</th>
                 <th>Title</th>
                 <th>Content</th>
+                <th>Image</th>
                 <th>Views</th>
                 <th>Status</th>
                 <th>Actions</th>
@@ -34,36 +35,37 @@
         <tbody>
             @foreach($blogs as $blog)
             <tr>
-                  <!--hadi dyales image-->
-                  @php
-                  $imageArray = json_decode($blog->image, true);
-                  $firstImage = isset($imageArray[0]) ? $imageArray[0] : null;
-                  @endphp
-  
-                  @if($firstImage)
-                  <td><img id="image-fucked" src="{{ asset('storage/Images/general/' . $firstImage) }}" alt="First Image"></td>
-                  @else
-                  <td>No image available</td>
-                  @endif
-                  <!--hadi dyales image-->
-                  
+                <td>{{ $blog->id }}</td>
                 <!-- Displaying category name -->
                 <td>
                     @php
                     $category = \App\Models\BlogsCategories::find($blog->category_id);
                     if($category) {
                         echo $category->name;
-                    } else {
-                        echo 'N/A';
-                    }
+                        } else {
+                            echo 'N/A';
+                            }
                     @endphp
                 </td>
 
                 <td>{{ $blog->title }}</td>
                 <td>{{ $blog->content }}</td>
+                <!--hadi dyales image-->
+                @php
+                $imageArray = json_decode($blog->image, true);
+                $firstImage = isset($imageArray[0]) ? $imageArray[0] : null;
+                @endphp
+
+                @if($firstImage)
+                <td><img id="image-fucked" src="{{ asset('storage/Images/general/' . $firstImage) }}" alt="First Image"></td>
+                @else
+                <td>No image available</td>
+                @endif
+                <!--hadi dyales image-->
+                
                 <td>{{ $blog->views }}</td>
                 <td>{{ $blog->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <!-- Add button for viewing blog details -->
                     <a href="{{ route('blogs.show', $blog->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

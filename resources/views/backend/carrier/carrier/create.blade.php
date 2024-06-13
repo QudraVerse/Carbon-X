@@ -6,9 +6,9 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <a href="{{ route('carrier.index') }}">Carriers</a>
+        <a href="{{ route('carrier.index') }}">Carrers</a>
         <x-arrow-icon />
-        <span>Create New Carrier</span>
+        <a href="{{ route('carrier.create') }}">Create Career</a>
     </div>
 
     {{-- Form for creating a new carrier --}}
@@ -69,7 +69,7 @@
                 </select>
             </div>
 
-            <div class="node-input">
+            <div class="node-checkbox">
                 <label for="is_job_offer" class="form-label">Is Job Offer</label>
                 <input type="checkbox" name="is_job_offer" id="is_job_offer" value="1">
             </div>

@@ -6,7 +6,7 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Blog Categories</span>
+        <a href="{{ route('blogs-categories.index') }}">Blog Categories</a>
     </div>
 
     {{-- Actions for the blog categories table --}}
@@ -22,17 +22,22 @@
     <table class="dashboard-main-container-table">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Image</th>
                 <th>Order</th>
                 <th>Status</th>
+                <th>Parent Category</th>
+                <th>Created At</th>
+                <th>Last Updated</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             @foreach($categories as $category)
             <tr>
+                <td>{{ $category->id }}</td>
                 <td>{{ $category->name }}</td>
                 <td>{{ $category->description }}</td>
 
@@ -48,10 +53,14 @@
                 <td>No image available</td>
                 @endif
                 <!--hadi dyales image-->
-                               
+
                 <td>{{ $category->order }}</td>
                 <td>{{ $category->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td>{{ $category->parent_id ?? 'No Parent Category' }}</td>
+                <td>{{ $category->created_at }}</td>
+                <td>{{ $category->updated_at }}</td>
+                
+                <td class="dashboard-main-table-actions">
                     <a href="{{ route('blogs-categories.show', $category->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />

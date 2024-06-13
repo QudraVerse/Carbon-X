@@ -6,7 +6,9 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Create New Carrier Category</span>
+        <a href="{{ route('carrier-categories.index') }}">Career Categories</a>
+        <x-arrow-icon />
+        <a href="{{ route('carrier-categories.create') }}">Create Career Category</a>
     </div>
 
     {{-- Form for creating a new carrier category --}}

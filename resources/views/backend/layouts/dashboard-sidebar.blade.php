@@ -272,7 +272,7 @@
                 <span>Career</span>
             </a>
             <a href="/admin/carrier-categories">
-                <span>Carrier Categories</span>
+                <span>Career Categories</span>
             </a>
             <a href="/admin/jobapplication">
                 <span>Job Application</span>

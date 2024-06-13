@@ -6,7 +6,7 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Carriers</span>
+        <a href="{{ route('carrier.index') }}">Careers</a>
     </div>
 
     {{-- Actions for the carriers table --}}
@@ -14,7 +14,7 @@
         {{-- Main Button --}}
         <a class="dashboard-main-button" href="{{ route('carrier.create') }}">
             <x-add-icon />
-            <span>Create New Carrier</span>
+            <span>Create New Career</span>
         </a>
     </div>
 
@@ -22,6 +22,7 @@
     <table class="dashboard-main-container-table">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Title</th>
                 <th>Description</th>
                 <th>Location</th>
@@ -29,13 +30,14 @@
                 <th>Time</th>
                 <th>Is Job Offer</th>
                 <th>Job Category</th>
-                <th>Carrier Category</th>
+                <th>Career Category</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
             @foreach($carrier as $carrier)
             <tr>
+                <td>{{ $carrier->id }}</td>
                 <td>{{ $carrier->title }}</td>
                 <td>{{ $carrier->description }}</td>
                 <td>{{ $carrier->location }}</td>
@@ -44,7 +46,7 @@
                 <td>{{ $carrier->is_job_offer ? 'Yes' : 'No' }}</td>
                 <td>{{ $carrier->jobCategory->name }}</td>
                 <td>{{ $carrier->carrierCategory->name }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     {{--<a href="{{ route('carrier.show', $item->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />

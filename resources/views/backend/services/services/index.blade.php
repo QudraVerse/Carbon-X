@@ -65,7 +65,7 @@
                 <td>{{ $service->points }}</td>
                 <td>{{ $service->characteristics }}</td>
                 <td>{{ $service->attributes }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <a href="{{ route('services.show', $service->id) }}" target="_blank"> <!-- Change route to services.show -->
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />

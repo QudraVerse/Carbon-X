@@ -6,7 +6,7 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Carrier Categories</span>
+        <a href="{{ route('carrier-categories.index') }}">Career Categories</a>
     </div>
 
     {{-- Actions for the blog categories table --}}
@@ -22,6 +22,7 @@
     <table class="dashboard-main-container-table">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Status</th>
@@ -31,10 +32,11 @@
         <tbody>
             @foreach($carrierCategories as $category)
             <tr>
+                <td>{{ $category->id }}</td>
                 <td>{{ $category->name }}</td>
                 <td>{{ $category->description }}</td>
                 <td>{{ $category->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
 
                     {{-- <a href="{{ route('blogs-categories.show', $category->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

@@ -44,7 +44,7 @@
                     </a>                
                 </td>                                        
                 <td>{{ $application->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
 
                     <form action="{{ route('jobapplication.destroy', $application->id) }}" method="POST">
                         @csrf
