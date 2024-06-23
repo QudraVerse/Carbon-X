@@ -123,6 +123,11 @@ function getShortcodeTypes() {
         'view' => 'frontend.shortcodes.articles_list.admin-config',
     ],
     
+    'blogs' => [
+        'name' => 'blogs',
+        'view' => 'frontend.shortcodes.blogs.admin-config',
+    ],
+    
     // catalogue /products
     
     'category_with_examples' => [
@@ -363,6 +368,12 @@ function getShortcodeindex() {
         'name' => 'articles_list',
         'view' => 'frontend.shortcodes.articles_list.index',
         'attributes' => ['title', 'article_title', 'article_description', 'article_button','style']
+    ],
+    
+    'blogs' => [
+        'name' => 'blogs',
+        'view' => 'frontend.shortcodes.blogs.index',
+        'attributes' => ['title','description','style']
     ],
     
     // Catalogue / Products

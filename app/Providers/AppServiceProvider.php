@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\View;
 use App\Models\ProductCategories;
 use App\Models\Testimonial;
 use App\Models\Brand;
+use App\Models\Blogs;
 use App\Models\Projects;
 use App\Models\career;
 
@@ -105,5 +106,26 @@ class AppServiceProvider extends ServiceProvider
             $Carrerss = career::all();
             $view->with('Carrerss', $Carrerss);
         });  
+
+              //for blogs           
+              View::composer('frontend.shortcodes.blogs.style.style1', function ($view) {
+                $Blogss = Blogs::all();
+                $view->with('Blogss', $Blogss);
+            });   
+            View::composer('frontend.shortcodes.blogs.style.style2', function ($view) {
+                $Blogss = Blogs::all();
+                $view->with('Blogss', $Blogss);
+            });   
+            View::composer('frontend.shortcodes.blogs.style.style3', function ($view) {
+                $Blogss = Blogs::all();
+                $view->with('Blogss', $Blogss);
+            });   
+            View::composer('frontend.shortcodes.blogs.style.style4', function ($view) {
+                $Blogss = Blogs::all();
+                $view->with('Blogss', $Blogss);
+            });  
+
+
+        
     }
 }
