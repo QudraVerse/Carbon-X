@@ -24,8 +24,8 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\BlogsCategoryController;
-use App\Http\Controllers\CarrierController;
-use App\Http\Controllers\CarrierCategoryController;
+use App\Http\Controllers\careerController;
+use App\Http\Controllers\careerCategoryController;
 use App\Http\Controllers\JobofferController;
 use App\Http\Controllers\JobapplicationController;
 use App\Http\Controllers\JobCategoryController;
@@ -258,23 +258,23 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::delete('/admin/blogs-categories/{id}', [BlogsCategoryController::class, 'destroy'])->name('blogs-categories.destroy');
 
     /************************
-     * carrier ROUTES 
+     * career ROUTES 
      ************************/
-    Route::get('/admin/carrier', [CarrierController::class, 'index'])->name('carrier.index');
-    Route::get('/admin/carrier/create', [CarrierController::class, 'create'])->name('carrier.create');
-    Route::post('/admin/carrier/store', [CarrierController::class, 'store'])->name('carrier.store');
-    Route::get('/admin/carrier/{id}/edit', [CarrierController::class, 'edit'])->name('carrier.edit');
-    Route::put('/admin/carrier/{id}', [CarrierController::class, 'update'])->name('carrier.update');
-    Route::delete('/admin/carrier/{id}', [CarrierController::class, 'destroy'])->name('carrier.destroy');
+    Route::get('/admin/career', [careerController::class, 'index'])->name('career.index');
+    Route::get('/admin/career/create', [careerController::class, 'create'])->name('career.create');
+    Route::post('/admin/career/store', [careerController::class, 'store'])->name('career.store');
+    Route::get('/admin/career/{id}/edit', [careerController::class, 'edit'])->name('career.edit');
+    Route::put('/admin/career/{id}', [careerController::class, 'update'])->name('career.update');
+    Route::delete('/admin/career/{id}', [careerController::class, 'destroy'])->name('career.destroy');
     /************************
-     * carrier CATEGORIES ROUTES
+     * career CATEGORIES ROUTES
      ************************/
-    Route::get('/admin/carrier-categories', [CarrierCategoryController::class, 'index'])->name('carrier-categories.index');
-    Route::get('/admin/carrier-categories/create', [CarrierCategoryController::class, 'create'])->name('carrier-categories.create');
-    Route::post('/admin/carrier-categories/store', [CarrierCategoryController::class, 'store'])->name('carrier-categories.store');
-    Route::get('/admin/carrier-categories/{id}/edit', [CarrierCategoryController::class, 'edit'])->name('carrier-categories.edit');
-    Route::put('/admin/carrier-categories/{id}', [CarrierCategoryController::class, 'update'])->name('carrier-categories.update');
-    Route::delete('/admin/carrier-categories/{id}', [CarrierCategoryController::class, 'destroy'])->name('carrier-categories.destroy');
+    Route::get('/admin/career-categories', [careerCategoryController::class, 'index'])->name('career-categories.index');
+    Route::get('/admin/career-categories/create', [careerCategoryController::class, 'create'])->name('career-categories.create');
+    Route::post('/admin/career-categories/store', [careerCategoryController::class, 'store'])->name('career-categories.store');
+    Route::get('/admin/career-categories/{id}/edit', [careerCategoryController::class, 'edit'])->name('career-categories.edit');
+    Route::put('/admin/career-categories/{id}', [careerCategoryController::class, 'update'])->name('career-categories.update');
+    Route::delete('/admin/career-categories/{id}', [careerCategoryController::class, 'destroy'])->name('career-categories.destroy');
     /************************
      * jobapplication ROUTES 
      ************************/

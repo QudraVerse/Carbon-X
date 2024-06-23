@@ -268,11 +268,11 @@
         </button>
 
         <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Careers">
-            <a href="/admin/carrier">
+            <a href="/admin/career">
                 <span>Career</span>
             </a>
-            <a href="/admin/carrier-categories">
-                <span>Carrier Categories</span>
+            <a href="/admin/career-categories">
+                <span>career Categories</span>
             </a>
             <a href="/admin/jobapplication">
                 <span>Job Application</span>

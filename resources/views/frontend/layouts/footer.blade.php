@@ -15,7 +15,7 @@
                     <li><a href="/nos-realisations">Nos Réalisations</a></li>
                     <li><a href="/politique-qualite">Politique Qualité</a></li>
                     <li><a href="/processus-de-fabrication">Processus de Fabrication</a></li>
-                    <li><a href="/carrieres">Carrière</a></li>
+                    <li><a href="/careeres">Carrière</a></li>
                     <li><a href="/contact">Contact</a></li>
                 </ul>
             </div>

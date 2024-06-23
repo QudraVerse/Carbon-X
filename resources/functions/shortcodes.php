@@ -18,7 +18,7 @@ function getShortcodeTypes() {
         'name' => 'projects',
         'view' => 'frontend.shortcodes.projects.admin-config',
     ],
-    
+    /// career
     'carrers' => [
         'name' => 'carrers',  
         'view' => 'frontend.shortcodes.carrers.admin-config',  
@@ -229,7 +229,7 @@ function getShortcodeindex() {
             'view' => 'frontend.shortcodes.projects.index',
             'attributes' => ['title','style']
         ],
-        
+        /// career 
         'carrers' => [
             'name' => 'carrers',
             'view' => 'frontend.shortcodes.carrers.index', 

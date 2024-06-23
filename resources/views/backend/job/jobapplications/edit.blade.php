@@ -21,7 +21,7 @@
                 <label for="career_id" class="form-label">Select Career</label>
                 <select name="career_id" id="career_id" class="form-control" required>
                     <option value="">Select Career</option>
-                    @foreach($carriers as $career)
+                    @foreach($careers as $career)
                         <option value="{{ $career->id }}" {{ $career->id == $jobApplication->career_id ? 'selected' : '' }}>
                             {{ $career->title }}
                         </option>

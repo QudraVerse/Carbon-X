@@ -6,7 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\JobApplications;
 use App\Models\JobOffers;
-use App\Models\Carrier;
+use App\Models\career;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
 use App\Models\Pagesstyle;
@@ -19,13 +19,13 @@ class JobapplicationController extends Controller
 {
     public function index()
     {
-        $jobApplications = JobApplications::with('carrier')->get();
+        $jobApplications = JobApplications::with('career')->get();
         return view('backend.job.jobapplications.index', compact('jobApplications'));
     }
     public function create()
     {
-        $carriers = Carrier::all();
-        return view('backend.job.jobapplications.create', compact('carriers'));
+        $careers = career::all();
+        return view('backend.job.jobapplications.create', compact('careers'));
     }
 
     public function store(Request $request)
@@ -105,8 +105,8 @@ class JobapplicationController extends Controller
     public function edit($id)
     {
         $jobApplication = JobApplications::findOrFail($id);
-        $carriers = Carrier::all();
-        return view('backend.job.jobapplications.edit', compact('jobApplication', 'carriers'));
+        $careers = career::all();
+        return view('backend.job.jobapplications.edit', compact('jobApplication', 'careers'));
     }
 
     public function update(Request $request, $id)

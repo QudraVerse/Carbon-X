@@ -6,15 +6,15 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Carriers</span>
+        <span>careers</span>
     </div>
 
-    {{-- Actions for the carriers table --}}
+    {{-- Actions for the careers table --}}
     <div class="dashboard-main-container-actions">
         {{-- Main Button --}}
-        <a class="dashboard-main-button" href="{{ route('carrier.create') }}">
+        <a class="dashboard-main-button" href="{{ route('career.create') }}">
             <x-add-icon />
-            <span>Create New Carrier</span>
+            <span>Create New career</span>
         </a>
     </div>
 
@@ -29,37 +29,37 @@
                 <th>Time</th>
                 <th>Is Job Offer</th>
                 <th>Job Category</th>
-                <th>Carrier Category</th>
+                <th>career Category</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody>
-            @foreach($carrier as $carrier)
+            @foreach($career as $career)
             <tr>
-                <td>{{ $carrier->title }}</td>
-                <td>{{ $carrier->description }}</td>
-                <td>{{ $carrier->location }}</td>
-                <td>{{ $carrier->status }}</td>
-                <td>{{ $carrier->time }}</td>
-                <td>{{ $carrier->is_job_offer ? 'Yes' : 'No' }}</td>
-                <td>{{ $carrier->jobCategory->name }}</td>
-                <td>{{ $carrier->carrierCategory->name }}</td>
+                <td>{{ $career->title }}</td>
+                <td>{{ $career->description }}</td>
+                <td>{{ $career->location }}</td>
+                <td>{{ $career->status }}</td>
+                <td>{{ $career->time }}</td>
+                <td>{{ $career->is_job_offer ? 'Yes' : 'No' }}</td>
+                <td>{{ $career->jobCategory->name }}</td>
+                <td>{{ $career->careerCategory->name ?? 'Default Category Name' }}</td>
                 <td class="dashboard_main-table-actions">
-                    {{--<a href="{{ route('carrier.show', $item->id) }}" target="_blank">
+                    {{--<a href="{{ route('career.show', $item->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />
                         </button>
                     </a>--}}
-                    <a href="{{ route('carrier.edit', $carrier->id) }}">
+                    <a href="{{ route('career.edit', $career->id) }}">
                         <button class="dashboard-icon-button action-edit">
                             <x-edit-icon />
                         </button>
                     </a>
-                    <!-- Add your delete form for carrier here -->
-                    <form action="{{ route('carrier.destroy', $carrier->id) }}" method="POST">
+                    <!-- Add your delete form for career here -->
+                    <form action="{{ route('career.destroy', $career->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" onclick="confirmDelete({{ $carrier->id }})"
+                        <button type="submit" onclick="confirmDelete({{ $career->id }})"
                             class="dashboard-icon-button action-delete">
                             <x-trash-icon />
                         </button>
@@ -72,9 +72,9 @@
 </div>
 
 <script>
-    function confirmDelete(carrierId) {
-        if (confirm('Are you sure you want to delete this carrier?')) {
-            document.getElementById('deleteForm' + carrierId).submit();
+    function confirmDelete(careerId) {
+        if (confirm('Are you sure you want to delete this career?')) {
+            document.getElementById('deleteForm' + careerId).submit();
         }
     }
 </script>

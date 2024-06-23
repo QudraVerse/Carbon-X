@@ -6,13 +6,13 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <span>Carrier Categories</span>
+        <span>career Categories</span>
     </div>
 
     {{-- Actions for the blog categories table --}}
     <div class="dashboard-main-container-actions">
         {{-- Main Button --}}
-        <a class="dashboard-main-button" href="{{ route('carrier-categories.create') }}">
+        <a class="dashboard-main-button" href="{{ route('career-categories.create') }}">
             <x-add-icon />
             <span>Create New Category</span>
         </a>
@@ -29,7 +29,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($carrierCategories as $category)
+            @foreach($careerCategories as $category)
             <tr>
                 <td>{{ $category->name }}</td>
                 <td>{{ $category->description }}</td>
@@ -42,12 +42,12 @@
                         </button>
                     </a>--}}
 
-                    <a href="{{ route('carrier-categories.edit', $category->id) }}">
+                    <a href="{{ route('career-categories.edit', $category->id) }}">
                         <button class="dashboard-icon-button action-edit">
                             <x-edit-icon />
                         </button>
                     </a>
-                    <form action="{{ route('carrier-categories.destroy', $category->id) }}" method="POST">
+                    <form action="{{ route('career-categories.destroy', $category->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
                         <button type="submit" onclick="confirmDelete({{ $category->id }})"

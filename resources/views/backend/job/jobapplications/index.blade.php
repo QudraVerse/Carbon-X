@@ -26,7 +26,7 @@
         <tbody>
             @foreach($jobApplications as $application)
             <tr>
-                <td>{{ $application->carrier->title }}</td>
+                <td>{{ $application->career->title }}</td>
                 <td>{{ $application->name }}</td>
                 <td>{{ $application->email }}</td>
                 <td>{{ $application->phone }}</td>

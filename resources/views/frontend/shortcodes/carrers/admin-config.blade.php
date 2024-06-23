@@ -1,7 +1,7 @@
 {{-- Admin Config File --}}
 @php
     // Assuming $categories is an array of category objects passed from the controller
-    $Carrers = App\Models\Carrier::all(); // Example of fetching categories from the database
+    $Carrers = App\Models\career::all(); // Example of fetching categories from the database
 @endphp
 
 <section class="shortcode-editor">

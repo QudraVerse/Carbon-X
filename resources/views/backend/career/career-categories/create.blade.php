@@ -6,37 +6,35 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <a href="{{ route('carrier-categories.index') }}">Carrier Categories</a>
-        <x-arrow-icon />
-        <span>Edit Carrier Category</span>
+        <span>Create New career Category</span>
     </div>
 
-    {{-- Form for editing the carrier category --}}
+    {{-- Form for creating a new career category --}}
     <div class="dashboard-main-container-modules">
-        <form action="{{ route('carrier-categories.update', $carrierCategory->id) }}" method="POST">
+        <form action="{{ route('career-categories.store') }}" method="POST">
             @csrf
-            @method('PUT')
+
             <div class="node-input">
                 <label for="name" class="form-label">Name</label>
-                <input type="text" name="name" id="name" class="form-control" value="{{ $carrierCategory->name }}">
+                <input type="text" name="name" id="name" class="form-control" required>
             </div>
 
             <div class="node-input">
                 <label for="description" class="form-label">Description</label>
-                <textarea name="description" id="description" class="form-control" rows="4">{{ $carrierCategory->description }}</textarea>
+                <textarea name="description" id="description" class="form-control" rows="4"></textarea>
             </div>
 
             <div class="node-input">
                 <label for="status" class="form-label">Status</label>
                 <select name="status" id="status" class="form-control">
-                    <option value="active" {{ $carrierCategory->status == 'active' ? 'selected' : '' }}>Active</option>
-                    <option value="inactive" {{ $carrierCategory->status == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
                 </select>
             </div>
 
             <button class="dashboard-main-button" type="submit">
                 <x-save-icon />
-                <span>Update</span>
+                <span>Save</span>
             </button>
         </form>
     </div>

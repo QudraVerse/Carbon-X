@@ -1,6 +1,6 @@
 @php
     $jobcategories = App\Models\JobCategories::all();
-    $carriercategories = App\Models\CarrierCategories::all();
+    $careercategories = App\Models\careerCategories::all();
 @endphp
 
 <section class="featured_article_style1 global_container">
@@ -11,26 +11,26 @@
     </div>
 
     <div id="filtered_data">
-        @foreach($Carrerss as $carrier)
+        @foreach($Carrerss as $career)
         <div class="featured_article_style1-featured">          
             <div class="featured_article_style1-featured-text">
-                <h3>{{ $carrier->title }}</h3>
-                <p>description: {{ $carrier->description }}</p>
-                <p>requirements: {{ $carrier->requirements }}</p>
-                <p>location: {{ $carrier->location }}</p>
-                <p>time: {{ $carrier->time }}</p>
-                <p>jobCategory: {{ $carrier->jobCategory->name }}</p>
-                <p>carrierCategory: {{ $carrier->carrierCategory->name }}</p>
+                <h3>{{ $career->title }}</h3>
+                <p>description: {{ $career->description }}</p>
+                <p>requirements: {{ $career->requirements }}</p>
+                <p>location: {{ $career->location }}</p>
+                <p>time: {{ $career->time }}</p>
+                <p>jobCategory: {{ $career->jobCategory->name }}</p>
+                <p>careerCategory: {{ $career->careerCategory->name }}</p>
 
-                @if($carrier->is_job_offer)
-                    <button text='I am applying' onclick="showApplicationForm('{{ $carrier->id }}')">I am applying</button>
+                @if($career->is_job_offer)
+                    <button text='I am applying' onclick="showApplicationForm('{{ $career->id }}')">I am applying</button>
                 @endif
 
-                <div class="applicationForm" id="applicationForm{{ $carrier->id }}" style="display: none;">
+                <div class="applicationForm" id="applicationForm{{ $career->id }}" style="display: none;">
                     <form action="{{ route('jobapplication.userstore') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        <!-- Hidden input for the carrier ID -->
-                        <input type="hidden" name="career_id" value="{{ $carrier->id }}">
+                        <!-- Hidden input for the career ID -->
+                        <input type="hidden" name="career_id" value="{{ $career->id }}">
 
                         <div>
                             <label for="name">Name *</label>
@@ -69,13 +69,13 @@
     </div>
 
     <script>
-        // Function to display the job application form for a specific carrier
-        function showApplicationForm(carrierId) {
-            // Hide all existing application forms except the one for the selected carrier
+        // Function to display the job application form for a specific career
+        function showApplicationForm(careerId) {
+            // Hide all existing application forms except the one for the selected career
             document.querySelectorAll('.applicationForm').forEach(function(form) {
                 form.style.display = 'none';
             });
-            document.getElementById('applicationForm' + carrierId).style.display = 'block';
+            document.getElementById('applicationForm' + careerId).style.display = 'block';
         }
     
         // Function to handle file preview

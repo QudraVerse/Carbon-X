@@ -17,11 +17,11 @@
             class="node-form">
             @csrf
             <div class="node-input">
-                <label for="career_id" class="form-label">Select Carrier</label>
+                <label for="career_id" class="form-label">Select career</label>
                 <select name="career_id" id="career_id" class="form-control" required>
-                    <option value="">Select Carrier</option>
-                    @foreach($carriers as $carrier)
-                        <option value="{{ $carrier->id }}">{{ $carrier->title }}</option>
+                    <option value="">Select career</option>
+                    @foreach($careers as $career)
+                        <option value="{{ $career->id }}">{{ $career->title }}</option>
                     @endforeach
                 </select>
             </div>

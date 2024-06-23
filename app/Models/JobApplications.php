@@ -9,10 +9,10 @@ class JobApplications extends Model
 {
     use HasFactory;
     
-    protected $fillable = ['carrier_id', 'name', 'email', 'phone', 'cv', 'message', 'status'];
+    protected $fillable = ['career_id', 'name', 'email', 'phone', 'cv', 'message', 'status'];
 
-    public function carrier()
+    public function career()
     {
-        return $this->belongsTo(Carrier::class, 'career_id');
+        return $this->belongsTo(career::class, 'career_id');
     }
 }

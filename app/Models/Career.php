@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Carrier extends Model
+class Career extends Model
 {
     use HasFactory;
     protected $table = 'careers';
-    protected $fillable = ['title', 'description', 'requirements', 'location', 'status', 'time', 'is_job_offer', 'jobCategory_id','carrierCategory_id'];
+    protected $fillable = ['title', 'description', 'requirements', 'location', 'status', 'time', 'is_job_offer', 'jobCategory_id','careerCategory_id'];
 
     public function jobApplications()
     {
@@ -21,10 +21,10 @@ class Carrier extends Model
             return $this->belongsTo(JobCategories::class, 'jobCategory_id');
         }
     
-        // Define the relationship with the carrier category
-        public function carrierCategory()
+        // Define the relationship with the career category
+        public function careerCategory()
         {
-            return $this->belongsTo(CarrierCategories::class, 'carrierCategory_id');
+            return $this->belongsTo(CareerCategories::class, 'careerCategory_id');
         }
     
 

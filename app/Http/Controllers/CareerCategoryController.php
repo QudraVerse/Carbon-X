@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\CarrierCategories;
+use App\Models\Career;
+use App\Models\CareerCategories;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -12,20 +13,20 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\File;
 
 
-class CarrierCategoryController extends Controller
+class CareerCategoryController extends Controller
 {
     public function index()
     {
-        $carrierCategories = CarrierCategories::all();
-        return view('backend.carrier.carrier-categories.index', compact('carrierCategories'));
+        $careerCategories = CareerCategories::all();
+        return view('backend.career.career-categories.index', compact('careerCategories'));
 
     } 
-        // Display the form to create a new carrier category
+        // Display the form to create a new career category
         public function create()
         {
-            return view('backend.carrier.carrier-categories.create');
+            return view('backend.career.career-categories.create');
         }
-          // Store a newly created carrier category in storage
+          // Store a newly created career category in storage
     public function store(Request $request)
     {
         $request->validate([
@@ -34,25 +35,25 @@ class CarrierCategoryController extends Controller
             'status' => 'required|string|in:active,inactive',
         ]);
 
-        // Create a new carrier category instance
-        $category = new CarrierCategories();
+        // Create a new career category instance
+        $category = new CareerCategories();
         $category->name = $request->input('name');
         $category->description = $request->input('description');
         $category->status = $request->input('status') ?? 'active'; // Adjust the default status as needed
 
-        // Save the carrier category
+        // Save the career category
         $category->save();
 
-        return redirect()->route('carrier-categories.index')->with('success', 'Carrier Category created successfully.');
+        return redirect()->route('career-categories.index')->with('success', 'career Category created successfully.');
     }
 
     public function edit($id)
     {
-        $carrierCategory = CarrierCategories::findOrFail($id);
-        return view('backend.carrier.carrier-categories.edit', compact('carrierCategory'));
+        $careerCategory = CareerCategories::findOrFail($id);
+        return view('backend.career.career-categories.edit', compact('careerCategory'));
     }
     
-    // Update the specified carrier category in storage
+    // Update the specified career category in storage
         public function update(Request $request, $id)
         {
             $request->validate([
@@ -61,8 +62,8 @@ class CarrierCategoryController extends Controller
                 'status' => 'required|string|in:active,inactive',
             ]);
 
-            // Find the carrier category by ID
-            $category = CarrierCategories::findOrFail($id);
+            // Find the career category by ID
+            $category = CareerCategories::findOrFail($id);
 
             // Update the fields
             $category->name = $request->input('name');
@@ -72,15 +73,15 @@ class CarrierCategoryController extends Controller
             // Save the changes
             $category->save();
 
-            return redirect()->route('carrier-categories.index')->with('success', 'Carrier Category updated successfully.');
+            return redirect()->route('career-categories.index')->with('success', 'career Category updated successfully.');
         }
-        // Remove the specified carrier category from storage
+        // Remove the specified career category from storage
         public function destroy($id)
         {
-            // Find the carrier category by ID and delete it
-            CarrierCategories::findOrFail($id)->delete();
+            // Find the career category by ID and delete it
+            CareerCategories::findOrFail($id)->delete();
 
-            return redirect()->route('carrier-categories.index')->with('success', 'Carrier Category deleted successfully.');
+            return redirect()->route('career-categories.index')->with('success', 'career Category deleted successfully.');
         }
 
 }
