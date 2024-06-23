@@ -6,7 +6,13 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
+<<<<<<< HEAD:resources/views/backend/career/career-categories/create.blade.php
         <span>Create New career Category</span>
+=======
+        <a href="{{ route('carrier-categories.index') }}">Career Categories</a>
+        <x-arrow-icon />
+        <a href="{{ route('carrier-categories.create') }}">Create Career Category</a>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877:resources/views/backend/carrier/carrier-categories/create.blade.php
     </div>
 
     {{-- Form for creating a new career category --}}

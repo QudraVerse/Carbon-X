@@ -45,7 +45,7 @@
                 <td>{{ $page->name }}</td>
                 <td>{{ $page->description }}</td>
                 <td>{{ $page->content }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <a href="{{ config('app.url') }}{{ $page->slug->key }}" target="_blank">
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />

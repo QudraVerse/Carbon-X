@@ -38,7 +38,7 @@
                 <td>{{ $jobOffer->requirements }}</td>
                 <td>{{ $jobOffer->location }}</td>
                 <td>{{ $jobOffer->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <!-- Add button for viewing job offer details -->
                     <a href="{{ route('job-offers.show', $jobOffer->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

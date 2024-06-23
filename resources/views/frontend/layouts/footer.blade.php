@@ -3,24 +3,33 @@
         <img src="./logos/primary-logo.png" alt="">
         <div class="footer-content">
             <div class="footer-column">
-                <h4>About {{ $company_name }}</h4>
+                <h4>À Propos de {{ $company_name }}</h4>
                 <p>{{ $company_description }}</p>
             </div>
             <div class="footer-column">
-                <h4>Quick Links</h4>
+                <h4>Liens Rapides</h4>
                 <ul>
                     <li><a href="/">Accueil</a></li>
+<<<<<<< HEAD
                     <li><a href="/a-propos">À Propos</a></li>
                     <li><a href="/nos-domaines">Nos Domaines</a></li>
                     <li><a href="/nos-realisations">Nos Réalisations</a></li>
                     <li><a href="/politique-qualite">Politique Qualité</a></li>
                     <li><a href="/processus-de-fabrication">Processus de Fabrication</a></li>
                     <li><a href="/careeres">Carrière</a></li>
+=======
+                    <li><a href="/entreprise">À Propos</a></li>
+                    <li><a href="/products-categories-list">Catalogue</a></li>
+                    <li><a href="/services">Nos Services</a></li>
+                    <li><a href="/products-categories-list">Nos Réalisations</a></li>
+                    <li><a href="/blog">Nos Actualités</a></li>
+                    <li><a href="/careers">Carrière</a></li>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877
                     <li><a href="/contact">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-column">
-                <h4>Follow Us</h4>
+                <h4>Abonnez-vous</h4>
                 <ul class="social-links">
                     <li><a target="_blank" rel="noreferrer" href="{{ $social_facebook_link }}"><svg
                                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -73,7 +82,7 @@
                                 </path>
                             </svg></a></li>
                 </ul>
-                <div class="hashtag">
+                {{-- <div class="hashtag">
                     <span>#HighTurboServices</span>
                     <span>#HTSMaroc</span>
                     <span>#ClimatisationHTS</span>
@@ -84,10 +93,10 @@
                     <span>#ServiceDeQualité</span>
                     <span>#HVACMaroc</span>
                     <span>#ClimatisationMaroc</span>
-                </div>
+                </div> --}}
             </div>
             <div class="footer-column">
-                <h4>Contact Us</h4>
+                <h4>Contactez-Nous</h4>
                 <p>Email: {{$contact_email_1}}</p>
                 <p>Phone: {{$contact_number_1}}</p>
                 <p>whatsapp: {{$contact_whatsapp_1}}</p>

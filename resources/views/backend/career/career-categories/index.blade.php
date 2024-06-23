@@ -6,7 +6,11 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
+<<<<<<< HEAD:resources/views/backend/career/career-categories/index.blade.php
         <span>career Categories</span>
+=======
+        <a href="{{ route('carrier-categories.index') }}">Career Categories</a>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877:resources/views/backend/carrier/carrier-categories/index.blade.php
     </div>
 
     {{-- Actions for the blog categories table --}}
@@ -22,6 +26,7 @@
     <table class="dashboard-main-container-table">
         <thead>
             <tr>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Description</th>
                 <th>Status</th>
@@ -31,10 +36,11 @@
         <tbody>
             @foreach($careerCategories as $category)
             <tr>
+                <td>{{ $category->id }}</td>
                 <td>{{ $category->name }}</td>
                 <td>{{ $category->description }}</td>
                 <td>{{ $category->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
 
                     {{-- <a href="{{ route('blogs-categories.show', $category->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

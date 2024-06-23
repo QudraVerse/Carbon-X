@@ -217,6 +217,10 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
         return view('backend.generator.shortcode_editor');
     })->name('shortcode_editor');  
     
+    Route::get('/admin/ecommerce/invoices', function () {
+        return view('backend.invoices.view');
+    })->name('invoice_view');  
+    
      
      /************************* Settings ROUTES************************/
                  /************************

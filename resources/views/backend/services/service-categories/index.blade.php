@@ -42,7 +42,7 @@
                     @endif
                 </td>
                 <td>{{ $category->description }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
 
                     <a href="{{ route('service-categories.show', $category->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

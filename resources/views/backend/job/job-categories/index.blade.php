@@ -34,7 +34,7 @@
                 <td>{{ $jobCategory->name }}</td>
                 <td>{{ $jobCategory->description }}</td>
                 <td>{{ $jobCategory->status }}</td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <!-- Add button for viewing job category details -->
                     {{-- Commented out for now --}}
                     {{--

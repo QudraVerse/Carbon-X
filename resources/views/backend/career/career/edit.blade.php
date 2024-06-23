@@ -6,9 +6,15 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
+<<<<<<< HEAD:resources/views/backend/career/career/edit.blade.php
         <a href="{{ route('career.index') }}">careers</a>
         <x-arrow-icon />
         <span>Edit career</span>
+=======
+        <a href="{{ route('carrier.index') }}">Careers</a>
+        <x-arrow-icon />
+        <a href="{{ route('carrier.index') }}">Edit Career</a>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877:resources/views/backend/carrier/carrier/edit.blade.php
     </div>
 
     {{-- Form for editing the career --}}

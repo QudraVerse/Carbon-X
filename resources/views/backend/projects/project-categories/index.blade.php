@@ -6,7 +6,7 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
-        <a href="/admin/prokects-categories">Project Categories</a>
+        <a href="/admin/projects-categories">Project Categories</a>
     </div>
 
     {{-- Actions for the product categories table --}}
@@ -23,8 +23,9 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Category Name</th>
-                <th>Category Image</th>
+                <th>Project Category Name</th>
+                <th>Project Category Description</th>
+                <th>Project Category Image</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -33,6 +34,7 @@
             <tr>
                 <td>{{ $category->id }}</td>
                 <td>{{ $category->category_name }}</td>
+                <td>{{ $category->description }}</td>
 
                 <td>
                     @if($category->image)
@@ -42,7 +44,7 @@
                     @endif
                 </td>
                 
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <a href="{{ route('projects-categories.show', $category->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">
                             <x-eye-icon />

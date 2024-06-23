@@ -61,7 +61,7 @@
                 <td>{{ $product->seo_title }}</td>
                 <td>{{ optional($product->category)->category_name ?? 'null' }}</td>
                 </td>
-                <td class="dashboard_main-table-actions">
+                <td class="dashboard-main-table-actions">
                     <!-- Add button for viewing product details -->
                     <a href="{{ route('products.show', $product->id) }}" target="_blank">
                         <button class="dashboard-icon-button action-view">

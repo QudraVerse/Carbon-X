@@ -249,8 +249,9 @@ function getShortcodeindex() {
         'hero_section' => [
             'name' => 'hero_section',
             'view' => 'frontend.shortcodes.hero_section.index',
-            'attributes' => ['section_tag', 'title', 'subtitle', 'description', 'primary_button_label', 'secondary_button_label','style']
+            'attributes' => ['section_tag', 'title', 'subtitle', 'description', 'primary_button_label', 'primary_button_link', 'secondary_button_label', 'secondary_button_link', 'keyword','style']
         ],
+        
         'brands' => [
             'name' => 'brands',
             'view' => 'frontend.shortcodes.brands.index', 

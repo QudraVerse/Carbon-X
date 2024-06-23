@@ -6,9 +6,15 @@
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
         <x-arrow-icon />
+<<<<<<< HEAD:resources/views/backend/career/career/create.blade.php
         <a href="{{ route('career.index') }}">careers</a>
         <x-arrow-icon />
         <span>Create New career</span>
+=======
+        <a href="{{ route('carrier.index') }}">Carrers</a>
+        <x-arrow-icon />
+        <a href="{{ route('carrier.create') }}">Create Career</a>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877:resources/views/backend/carrier/carrier/create.blade.php
     </div>
 
     {{-- Form for creating a new career --}}
@@ -69,7 +75,7 @@
                 </select>
             </div>
 
-            <div class="node-input">
+            <div class="node-checkbox">
                 <label for="is_job_offer" class="form-label">Is Job Offer</label>
                 <input type="checkbox" name="is_job_offer" id="is_job_offer" value="1">
             </div>

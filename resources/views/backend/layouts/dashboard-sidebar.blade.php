@@ -271,8 +271,13 @@
             <a href="/admin/career">
                 <span>Career</span>
             </a>
+<<<<<<< HEAD
             <a href="/admin/career-categories">
                 <span>career Categories</span>
+=======
+            <a href="/admin/carrier-categories">
+                <span>Career Categories</span>
+>>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877
             </a>
             <a href="/admin/jobapplication">
                 <span>Job Application</span>
