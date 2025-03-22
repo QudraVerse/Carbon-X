@@ -18,12 +18,19 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'username',
+        'name',
         'email',
         'password',
-        'firstname',
-        'lastname',
-        'super_user',
+        'phone_number',
+        'register',
+        'mobile',
+        'accountType',
+        'introduction',
+        'descriptionorgeneral',
+        'experienceormission',
+        'addPreferences',
+        'verification',
+        'premium',
     ];
 
     /**

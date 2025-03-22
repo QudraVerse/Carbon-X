@@ -36,9 +36,13 @@ return [
     */
 
     'guards' => [
-        'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
+    'web' => [
+        'driver' => 'session',
+        'provider' => 'users',
+    ],
+    'seniop' => [
+        'driver' => 'session',
+        'provider' => 'users',
         ],
     ],
 

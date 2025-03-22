@@ -16,5 +16,15 @@ protected function redirectTo(Request $request): ?string
 {
     return $request->expectsJson() ? null : route('login');
 }
+protected function unauthenticated($request, array $guards)
+{
+    if ($request->expectsJson()) {
+        throw new AuthenticationException(
+            'Unauthenticated.', $guards, $this->redirectTo($request)
+        );
+    }
+
+    abort(response()->json(['message' => 'Unauthenticated.'], 401));
+}
 
 }

@@ -28,6 +28,7 @@ use App\Http\Controllers\careerController;
 use App\Http\Controllers\careerCategoryController;
 use App\Http\Controllers\JobofferController;
 use App\Http\Controllers\JobapplicationController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\JobCategoryController;
 /*
 |--------------------------------------------------------------------------
@@ -307,7 +308,15 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/job-categories/{id}/edit', [JobCategoryController::class, 'edit'])->name('job-categories.edit');
     Route::put('/admin/job-categories/{id}', [JobCategoryController::class, 'update'])->name('job-categories.update');
     Route::delete('/admin/job-categories/{id}', [JobCategoryController::class, 'destroy'])->name('job-categories.destroy');
-
+    /************************
+     * payment ROUTES 
+     ************************/
+    Route::get('/admin/payment', [PaymentController::class, 'index'])->name('payment.index');
+    Route::get('/admin/payment/create', [PaymentController::class, 'create'])->name('payment.create');
+    Route::post('/admin/payment/store', [PaymentController::class, 'store'])->name('payment.store');
+    Route::get('/admin/payment/{id}/edit', [PaymentController::class, 'edit'])->name('payment.edit');
+    Route::put('/admin/payment/{id}', [PaymentController::class, 'update'])->name('payment.update');
+    Route::delete('/admin/payment/{id}', [PaymentController::class, 'destroy'])->name('payment.destroy');
 
 });
 
@@ -316,6 +325,8 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     /************************ ****************************************
         * ************************ publig routing  ************************
     ************************ ****************************************/
+
+    Route::post('/userstorepayment', [PaymentController::class, 'userstorepayment'])->name('userstorepayment');
 
     /************************
         * Slug ROUTES

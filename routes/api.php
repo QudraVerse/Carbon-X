@@ -1,7 +1,22 @@
 <?php
-
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SENIOP\Auth\RegisterController;
+use App\Http\Controllers\SENIOP\CandidatController;
+use App\Http\Controllers\SENIOP\ExperiencecandidatesController;
+use App\Http\Controllers\SENIOP\RecruiterController;
+use App\Http\Controllers\SENIOP\AddskillsController;
+use App\Http\Controllers\SENIOP\PreferencesController;
+use App\Http\Controllers\SENIOP\CompaniesController;
+use App\Http\Controllers\SENIOP\MissionController;
+use App\Http\Controllers\SENIOP\GenralskillsController;
+use App\Http\Controllers\SENIOP\Auth\LoginController;
+use App\Http\Controllers\SENIOP\LikesController;
+use App\Http\Controllers\SENIOP\MatchsController;
+use App\Http\Controllers\SENIOP\CitysController;
+use App\Http\Controllers\SENIOP\IndustryController;
+use App\Http\Controllers\SENIOP\TagsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,3 +37,53 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+
+Route::post('/SENIOP/register', [RegisterController::class, 'register']);
+Route::post('/SENIOP/login', [LoginController::class, 'doLogin']);
+Route::post('/SENIOP/loginWithLastUser', [LoginController::class, 'loginWithLastUser']);
+Route::post('/SENIOP/candidat', [CandidatController::class, 'store']);
+Route::post('/SENIOP/recruiter', [RecruiterController::class, 'store']);
+
+
+Route::get('/SENIOP/getUserCredentials/{user_id}', [CandidatController::class, 'getUserCredentials']);
+
+
+Route::middleware('auth:sanctum')->post('/SENIOP/registernumber', [RegisterController::class, 'registernumber']);
+Route::middleware('auth:sanctum')->post('/SENIOP/introduction', [CandidatController::class, 'introduction']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updateDescription', [CandidatController::class, 'updateDescription']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updateExperience', [CandidatController::class, 'updateExperience']);
+Route::middleware('auth:sanctum')->post('/SENIOP/AddExperience', [ExperiencecandidatesController::class, 'AddExperience']);
+Route::middleware('auth:sanctum')->put('/SENIOP/EditExperience/{experienceId}', [ExperiencecandidatesController::class, 'EditExperience']);
+Route::middleware('auth:sanctum')->get('/SENIOP/candidateshow', [CandidatController::class, 'show']);
+Route::middleware('auth:sanctum')->get('/SENIOP/experiencecandidatesshow', [ExperiencecandidatesController::class, 'show']);
+Route::middleware('auth:sanctum')->get('/SENIOP/experiencecandidatesshow/{experienceId}', [ExperiencecandidatesController::class, 'showbyid']);
+Route::middleware('auth:sanctum')->post('/SENIOP/addskills', [AddskillsController::class, 'addskills']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updatePreferences', [PreferencesController::class, 'updatePreferences']);
+Route::middleware('auth:sanctum')->post('/SENIOP/AddCandidateCv', [CandidatController::class, 'AddCandidateCv']);
+Route::middleware('auth:sanctum')->get('/SENIOP/getCandidateCv', [CandidatController::class, 'getCandidateCv']);
+Route::middleware('auth:sanctum')->get('/SENIOP/data', [CandidatController::class, 'getCandidateData']);
+Route::middleware('auth:sanctum')->post('/SENIOP/Recruteurintroduction', [CompaniesController::class, 'createRecruteurProfile']);
+Route::get('/SENIOP/showCompanies', [CompaniesController::class, 'showCompanies']);
+Route::middleware('auth:sanctum')->post('/SENIOP/createGeneral', [RecruiterController::class, 'createGeneral']);
+Route::middleware('auth:sanctum')->post('/SENIOP/AddMission', [MissionController::class, 'AddMission']);
+Route::middleware('auth:sanctum')->get('/SENIOP/MissionshowID/{missionId}', [MissionController::class, 'showbyid']);
+Route::middleware('auth:sanctum')->put('/SENIOP/EditMission/{missionId}', [MissionController::class, 'EditMission']);
+Route::middleware('auth:sanctum')->post('/SENIOP/ADDGeneralSkills', [GenralskillsController::class, 'ADDGeneralSkills']);
+Route::get('/SENIOP/showGenralskills', [GenralskillsController::class, 'showGenralskills']);
+Route::middleware('auth:sanctum')->get('/SENIOP/Missionshow', [MissionController::class, 'Missionshow']);
+Route::middleware('auth:sanctum')->post('/SENIOP/addSkillsmission', [AddskillsController::class, 'addSkillsmission']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updateRecruiterPreferences', [PreferencesController::class, 'updateRecruiterPreferences']);
+Route::middleware('auth:sanctum')->get('/SENIOP/getRecruiterData', [RecruiterController::class, 'getRecruiterData']);
+Route::middleware('auth:sanctum')->post('/SENIOP/addSkillspermission', [AddskillsController::class, 'addSkillspermission']);
+/*MAtching*/
+
+Route::middleware('auth:sanctum')->get('/SENIOP/jobs', [MissionController::class, 'jobs']);
+Route::middleware('auth:sanctum')->post('/SENIOP/like', [LikesController::class, 'likeMission']);
+Route::middleware('auth:sanctum')->get('/SENIOP/matches/candidate/{candidate_id}', [MatchsController::class, 'getMatchesForCandidate']);
+Route::middleware('auth:sanctum')->get('/SENIOP/matches/mission/{mission_id}', [MatchsController::class, 'getMatchesForMission']);
+Route::middleware('auth:sanctum')->get('/SENIOP/CandidatesData/{missionId}', [CandidatController::class, 'CandidatesData']);
+Route::middleware('auth:sanctum')->get('/SENIOP/missionforyou', [CandidatController::class, 'missionforyou']);
+Route::middleware('auth:sanctum')->get('/SENIOP/ProfilCondi', [CandidatController::class, 'ProfilCondi']);
+Route::get('/SENIOP/showCitys', [CitysController::class, 'showCitys']);
+Route::get('/SENIOP/showIndustry', [IndustryController::class, 'showIndustry']);
+Route::get('/SENIOP/showTags', [TagsController::class, 'showTags']);

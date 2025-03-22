@@ -24,7 +24,12 @@ function getShortcodeTypes() {
         'view' => 'frontend.shortcodes.carrers.admin-config',  
     ],
     
-
+    /// payment
+    'payment' => [
+        'name' => 'payment',  
+        'view' => 'frontend.shortcodes.payment.admin-config',  
+    ],
+    
 
         /// Homepage
 
@@ -241,7 +246,13 @@ function getShortcodeindex() {
             'attributes' => ['title','carrers','style']      
         ],
         
-
+        /// payment 
+        'payment' => [
+            'name' => 'payment',
+            'view' => 'frontend.shortcodes.payment.index', 
+            'attributes' => ['title','payment','style']      
+        ],
+        
         // Homepage
 
         

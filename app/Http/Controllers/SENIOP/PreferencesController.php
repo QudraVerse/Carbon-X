@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Http\Controllers\SENIOP;
+
+use App\Http\Controllers\Controller;
+use App\Models\Preferences;
+use App\Models\Mission;
+use App\Models\User;
+use App\Models\Recruiter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+
+class PreferencesController extends Controller
+{
+    public function updatePreferences(Request $request)
+    {
+        // Validate the incoming request
+        $validatedData = $request->validate([
+            'temps_plein' => 'boolean',
+            'temps_partiel' => 'boolean',
+            'freelance' => 'boolean',
+            'presencial' => 'boolean',
+            'hybride' => 'boolean',
+            'a_distance' => 'boolean',
+            'commencer_immediatement' => 'boolean',
+            'mobility' => 'boolean',
+            'preavis' => 'nullable|string',
+            'salarytemps_plein' => 'nullable|json',
+            'salarytemps_partiel' => 'nullable|json',
+            'salaryfreelance' => 'nullable|json',
+            'currency' => 'nullable|string|max:3', // Validation for currency
+        ]);
+
+        try {
+            // Log the request header
+            Log::info('Authorization Header: ' . $request->header('Authorization'));
+            
+            // Confirm the authenticated user
+            $user = auth()->user();
+            if (!$user) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+
+            // Find or create the preferences record for the user
+            $preferences = Preferences::firstOrNew(['user_id' => $user->id]);
+            
+            // Assign values from validated data
+            $preferences->temps_plein = $validatedData['temps_plein'];
+            $preferences->temps_partiel = $validatedData['temps_partiel'];
+            $preferences->freelance = $validatedData['freelance'];
+            $preferences->presencial = $validatedData['presencial'];
+            $preferences->hybride = $validatedData['hybride'];
+            $preferences->a_distance = $validatedData['a_distance'];
+            $preferences->commencer_immediatement = $validatedData['commencer_immediatement'];
+            $preferences->mobility = $validatedData['mobility'];
+            // Handle 'preavis' field
+            if ($preferences->commencer_immediatement) {
+                $preferences->preavis = null; // Set preavis to null if starting immediately
+            } else {
+                $preferences->preavis = $validatedData['preavis'] ?? null; // Otherwise, set from request
+            }
+
+            // Handle salary fields
+            $preferences->salarytemps_plein = $validatedData['salarytemps_plein'];
+            $preferences->salarytemps_partiel = $validatedData['salarytemps_partiel'];
+            $preferences->salaryfreelance = $validatedData['salaryfreelance'];
+            $preferences->currency = $validatedData['currency'];
+            // Save the preferences
+            $preferences->save();
+            
+            $user->addPreferences = 1;
+            $user->save();
+
+
+            return response()->json([
+                'message' => 'Preferences updated successfully.',
+                'preferences' => $preferences,
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed to update preferences.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+
+
+    public function updateRecruiterPreferences(Request $request)
+{
+    // Validate the incoming request
+    $validatedData = $request->validate([
+        'temps_plein' => 'boolean',
+        'temps_partiel' => 'boolean',
+        'freelance' => 'boolean',
+        'presencial' => 'boolean',
+        'hybride' => 'boolean',
+        'a_distance' => 'boolean',
+        'commencer_immediatement' => 'boolean',
+        'mobility' => 'boolean',
+        'preavis' => 'nullable|string',
+        'mission_id' => 'nullable|integer', // Added validation for mission_id
+        'salarytemps_plein' => 'nullable|json',
+        'salarytemps_partiel' => 'nullable|json',
+        'salaryfreelance' => 'nullable|json',
+        'currency' => 'nullable|string|max:3', // Validation for currency
+    ]);
+
+    try {
+        // Log the request header
+        Log::info('Authorization Header: ' . $request->header('Authorization'));
+
+        // Confirm the authenticated user
+        $user = auth()->user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        // Find or create the preferences record for the user
+        $preferences = Preferences::firstOrNew(['user_id' => $user->id]);
+
+        // Assign values from validated data
+        $preferences->temps_plein = $validatedData['temps_plein'];
+        $preferences->temps_partiel = $validatedData['temps_partiel'];
+        $preferences->freelance = $validatedData['freelance'];
+        $preferences->presencial = $validatedData['presencial'];
+        $preferences->hybride = $validatedData['hybride'];
+        $preferences->a_distance = $validatedData['a_distance'];
+        $preferences->commencer_immediatement = $validatedData['commencer_immediatement'];
+        $preferences->mobility = $validatedData['mobility'];
+        // Handle 'preavis' field
+        if ($preferences->commencer_immediatement) {
+            $preferences->preavis = null; // Set preavis to null if starting immediately
+        } else {
+            $preferences->preavis = $validatedData['preavis'] ?? null; // Otherwise, set from request
+        }
+        $preferences->mission_id = $validatedData['mission_id'];
+
+        // Handle salary fields
+        $preferences->salarytemps_plein = $validatedData['salarytemps_plein'];
+        $preferences->salarytemps_partiel = $validatedData['salarytemps_partiel'];
+        $preferences->salaryfreelance = $validatedData['salaryfreelance'];
+        $preferences->currency = $validatedData['currency'];
+
+        // Save the preferences
+        $preferences->save();
+
+        $user->addPreferences = 1;
+        $user->verification = 1;
+        $user->save();
+
+        return response()->json([
+            'message' => 'Preferences updated successfully.',
+            'preferences' => $preferences,
+        ], 200);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Failed to update preferences.',
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+}
+
+    
+}
