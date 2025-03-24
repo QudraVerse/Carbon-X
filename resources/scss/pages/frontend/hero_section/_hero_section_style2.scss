@@ -22,7 +22,7 @@
     }
 
     &-left{
-        border-bottom-left-radius: 150px;
+        border-top-left-radius: 150px;  
         background-image: url("/public/bgs/hero_section/bg_left.png");
     }
         
@@ -43,8 +43,12 @@
 
         
         background-image: url("/public/bgs/hero_section/bg_middle.png");
+        
+        @media (max-width: 768px){
+            background-image: none;
+        }
 
-        color: var(--light);
+        color: var(--dark);
 
         h1{
             margin-bottom: 1rem;
@@ -53,6 +57,11 @@
             
             @media (max-width: 1024px) {
                 font-size: 20px;
+            }
+
+            span{
+                text-transform: uppercase;
+                color: var(--accent-color);
             }
         }
 

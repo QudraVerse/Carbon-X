@@ -1,0 +1,120 @@
+.hero-section-style3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 5%;
+    background-color: #f8f9fa;
+    
+    @media (max-width: 992px) {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 5%;
+    }
+
+    // Left Side Content
+    .hero-content {
+        max-width: 50%;
+        
+        @media (max-width: 992px) {
+            max-width: 100%;
+        }
+
+        .small-title {
+            font-size: 20px;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .big-title {
+            font-size: 90px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            
+            @media (max-width: 768px) {
+                font-size: 36px;
+            }
+        }
+
+        .short-description {
+            font-size: px;
+            color: #555;
+            margin-bottom: 15px;
+            
+            @media (max-width: 768px) {
+                font-size: 16px;
+            }
+        }
+
+        .small-description {
+            font-size: 20px;
+            color: #777;
+            margin-bottom: 25px;
+            
+            @media (max-width: 768px) {
+                font-size: 14px;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary {
+                background-color: #007bff;
+                color: white;
+                padding: 12px 24px;
+                font-size: 16px;
+                font-weight: 600;
+                border-radius: 8px;
+                text-decoration: none;
+                transition: 0.3s ease-in-out;
+
+                &:hover {
+                    background-color: #0056b3;
+                }
+            }
+
+            .btn-secondary {
+                background-color: transparent;
+                color: #007bff;
+                border: 2px solid #007bff;
+                padding: 12px 24px;
+                font-size: 16px;
+                font-weight: 600;
+                border-radius: 8px;
+                text-decoration: none;
+                transition: 0.3s ease-in-out;
+
+                &:hover {
+                    background-color: #007bff;
+                    color: white;
+                }
+            }
+        }
+    }
+
+    // Right Side Image
+    .hero-image {
+        max-width: 45%;
+        
+        @media (max-width: 992px) {
+            max-width: 80%;
+            margin-top: 30px;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    }
+}

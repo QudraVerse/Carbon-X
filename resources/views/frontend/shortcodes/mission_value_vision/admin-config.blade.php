@@ -64,6 +64,33 @@
     </div>
 
 
+    <div class="node-input">
+        <label>primary_button_label</label>
+        <input name="primary_button_label" value="" />
+    </div>
+    
+    
+    
+    <div class="node-input">
+        <label>primary_button_link</label>
+        <input name="primary_button_link" value="" />
+    </div>
+    
+    
+    
+    <div class="node-input">
+        <label>secondary_button_label</label>
+        <input name="secondary_button_label" value="" />
+    </div>
+    
+    
+    
+    <div class="node-input">
+        <label>secondary_button_link</label>
+        <input name="secondary_button_link" value="" />
+    </div>
+    
+    
 
     <div class="node-selector">
         <label>Style</label>

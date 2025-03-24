@@ -22,21 +22,27 @@
         <div class="mission_value_vision_style1-content-nodes">
 
             <div class="mission_value_vision_style1-content-nodes-node">
-                <img src="./icons/icon-mission.png" alt="icon">
+                <img src="./icons/icon-add-user.png" alt="icon">
                 <h3>{{ $node_title_1 }}</h3>
                 <p>{{ $node_description_1 }}</p>
             </div>
             
             <div class="mission_value_vision_style1-content-nodes-node">
-                <img src="./icons/icon-values.png" alt="icon">
+                <img src="./icons/icon-swipe.png" alt="icon">
                 <h3>{{ $node_title_2 }}</h3>
                 <p>{{ $node_description_2 }}</p>
             </div>
             
             <div class="mission_value_vision_style1-content-nodes-node">
-                <img src="./icons/icon-vision.png" alt="icon">
+                <img src="./icons/icon-collaboration.png" alt="icon">
                 <h3>{{ $node_title_3 }}</h3>
                 <p>{{ $node_description_3 }}</p>
+            </div>
+            
+            <div class="mission_value_vision_style1-content-nodes-node">
+                <img src="./icons/icon-quality.png" alt="icon">
+                <h3>Notre engagement</h3>
+                <p>SENIOP s’engage à offrir un espace fiable, intuitif et bienveillant, garantissant aux seniors et aux entreprises une expérience de qualité. Nous mettons un point d'honneur à écouter notre communauté et à adapter constamment notre plateforme aux besoins des utilisateurs pour une expérience enrichissante et durable.</p>
             </div>
 
         </div>

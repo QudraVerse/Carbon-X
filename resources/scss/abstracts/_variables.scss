@@ -1,13 +1,13 @@
-$Red50: #FEF2F2;
-$Red100: #FEE2E2;
-$Red200: #FECACA;
-$Red300: #FCA5A5;
-$Red400: #FCA5A5;
-$Red500: #EF4444;
-$Red600: #DC2626;
-$Red700: #B91C1C;
-$Red800: #991B1B;
-$Red900: #7F1D1D;
+$Red50: #fef2f2;
+$Red100: #fee2e2;
+$Red200: #fecaca;
+$Red300: #fca5a5;
+$Red400: #fca5a5;
+$Red500: #ef4444;
+$Red600: #dc2626;
+$Red700: #b91c1c;
+$Red800: #991b1b;
+$Red900: #7f1d1d;
 
 $Pink50: #fce4ec;
 $Pink100: #f8bbd0;
@@ -102,7 +102,7 @@ $Green100: #c8e6c9;
 $Green200: #a5d6a7;
 $Green300: #81c784;
 $Green400: #66bb6a;
-$Green500: #22C55E;
+$Green500: #22c55e;
 $Green600: #43a047;
 $Green700: #15803d;
 $Green800: #166534;
@@ -185,24 +185,22 @@ $Brown700: #5d4037;
 $Brown800: #4e342e;
 $Brown900: #3e2723;
 
-$Gray50: #F9FAFB;
-$Gray100: #F3F4F6;
-$Gray200: #E5E7EB;
-$Gray300: #D2D5DA;
-$Gray400: #9CA3AF;
-$Gray500: #6D7280;
-$Gray600: #4B5563;
+$Gray50: #f9fafb;
+$Gray100: #f3f4f6;
+$Gray200: #e5e7eb;
+$Gray300: #d2d5da;
+$Gray400: #9ca3af;
+$Gray500: #6d7280;
+$Gray600: #4b5563;
 $Gray700: #374151;
-$Gray800: #1F2937;
+$Gray800: #1f2937;
 $Gray900: #111827;
 
-
-
 ////
-/// 
-/// 
-/// 
-/// 
+///
+///
+///
+///
 
 /// FRONTEND
 
@@ -221,22 +219,20 @@ $Gray900: #111827;
     // --db-red: #ffac7c8a;
     // --db-green: #cbd62e80;
 
-
     /// Light Mode
 
     --db-light: #111827;
-    --db-dark: #F9FAFB;
-    --db-gray: #D2D5DA;
+    --db-dark: #f9fafb;
+    --db-gray: #d2d5da;
     --db-dark-gray: #1f29371c;
-    --db-accent: #DC2626;
+    --db-accent: #dc2626;
 
     --db-blue: #93c5fd;
     --db-purple: #d8b4fe;
-    --db-red: #FCA5A5;
+    --db-red: #fca5a5;
 
     /// Invoice Accent
     --invoice-accent: #3f51b5;
-
 
     /// WEBSITE
 
@@ -246,19 +242,17 @@ $Gray900: #111827;
     --primary-color: #111827;
     --secondary-color: #111827;
 
-    --accent-color: hsl(0, 72%, 51%);
-    --accent-color-half: hsl(0, 72%, 51%, 0.5);
-    --accent-color-barely:hsl(0, 72%, 51%, 0.25);
+    --accent-color: hsl(44, 83%, 50%);
+    --accent-color-half: hsl(44, 100%, 58%, 0.5);
+    --accent-color-barely: hsl(44, 100%, 58%, 0.25);
 
-    --accent-color-1: #EF4444;
-
-
+    --accent-color-1: #ef4444;
 
     /// SHADOWS
-    
-    --shadow-s: 0 1px 3px hsla(0, 0%, 0%, .2); 
-    --shadow-m: 0 4px 6px hsla(0,0%,0%, .2); 
-    --shadow-l: 0 5px 15px hsla(0,0%,0%, .2); 
-    --shadow-xl: 0 10px 24px hsla(0,0%,0%, .2); 
-    --shadow-xxl: 0 15px 35px hsla(0,0%,0%, .2); 
+
+    --shadow-s: 0 1px 3px hsla(0, 0%, 0%, 0.2);
+    --shadow-m: 0 4px 6px hsla(0, 0%, 0%, 0.2);
+    --shadow-l: 0 5px 15px hsla(0, 0%, 0%, 0.2);
+    --shadow-xl: 0 10px 24px hsla(0, 0%, 0%, 0.2);
+    --shadow-xxl: 0 15px 35px hsla(0, 0%, 0%, 0.2);
 }

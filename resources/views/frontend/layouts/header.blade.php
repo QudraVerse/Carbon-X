@@ -1,6 +1,6 @@
 <header id="header" class="header">
 
-    <div class="header__info">
+    {{-- <div class="header__info">
         <div class="global_container">
 
             <div class="header__info-node">
@@ -18,7 +18,7 @@
                 <h3>{{ $contact_email_1 }} </h3>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <div class="global_container">
 
@@ -54,135 +54,25 @@
                             <a href="/entreprise">Entreprise</a>
                         </li>
 
-                        {{--<li class="menu-item-has-children">
-                            <a href="/catalogue">Catalogue <i class="fa fa-angle-down"></i></a>
-                            <div class="sub-menu mega-menu mega-menu-column-4">
-                                <div class="list-item">
-                                    <a href="/product-categories/20" class="title">Fournitures Indutrielles</a>
-                                    <ul>
-                                        <li><a href="/products/45">Bandes Industrielles</a></li>
-                                        <li><a href="/products/46">Chaines Industrielles</a></li>
-                                        <li><a href="/products/47">Courroies Industrielles</a></li>
-                                        <li><a href="/products/48">Coussinets Industriels</a></li>
-                                        <li><a href="/products/49">Embouts Industriels</a></li>
-                                        <li><a href="/products/50">Etancheité Industrielle</a></li>
-                                        <li><a href="/products/51">Huiles Et Graisses</a></li>
-                                        <li><a href="/products/52">Paliers Industriels</a></li>
-                                        <li><a href="/product-categories/21">Découvrir Plus...</a></li>
-                                    </ul>
-                                </div>
-                                <div class="list-item">
-                                    <a href="/product-categories/21" class="title">Matériaux Industrielles</a>
-                                    <ul>
-                                        <li><a href="/products/57">Chariot D'atelier</a></li>
-                                        <li><a href="/products/58">Chariot de magasin</a></li>
-                                        <li><a href="/products/59">Diable à Dossier</a></li>
-                                        <li><a href="/products/60">Diable à Fut</a></li>
-                                        <li><a href="/products/61">Gerbeur Manuel</a></li>
-                                        <li><a href="/products/62">Grue Mobile</a></li>
-                                        <li><a href="/products/63">Palan Et Treuil</a></li>
-                                        <li><a href="/products/64">Remorque à Main</a></li>
-                                        <li><a href="/product-categories/21">Découvrir Plus...</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </li>--}}
-
-                        <li class="menu-item-has-children">
-                            <a href="/products-categories-list">Nos Produits <i class="fas fa-angle-down"></i></a>
-                            {{-- <div class="sub-menu single-column-menu">
-                                <ul>
-                                    <li><a href="/product-categories/1">Gamme Climatisation</a></li>
-                                    <li><a href="product-categories/2">Gamme Ventillation Et Froid</a></li>
-                                    <li><a href="/product-categories/22">Gamme Accesoires</a></li>
-                                </ul>
-                            </div> --}}
-                        </li>
-
-                        <li class="menu-item-has-children">
-                            <a href="/services">Nos Services​ <i class="fas fa-angle-down"></i></a>
-                             {{-- <div class="sub-menu single-column-menu">
-                                <ul>
-                                    <li><a href="/services/2">Etude</a></li>
-                                    <li><a href="/services/3">Installation et Solution</a></li>
-                                </ul>
-                            </div>  --}}
-                        </li>
-                        
-                        <li class="menu-item-has-children">
-                            <a href="/projects-categories-list">Nos Projets <i class="fas fa-angle-down"></i></a>
-                             {{-- <div class="sub-menu single-column-menu">
-                                <ul>
-                                    <li><a href="/services/2">Etude</a></li>
-                                    <li><a href="/services/3">Installation et Solution</a></li>
-                                </ul>
-                            </div>  --}}
-                        </li>
-                        {{--<li class="menu-item-has-children">
-                            <a href="/projects-categories-list">Projets <i class="fa fa-angle-down"></i></a>
-                            <div class="sub-menu mega-menu mega-menu-column-4">
-                                <div class="list-item">
-                                    <h4 class="title">Pharmaceutiques</h4>
-                                    <ul>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                    </ul>
-                                    <h4 class="title">Minières</h4>
-                                    <ul>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                    </ul>
-                                </div>
-                                <div class="list-item">
-                                    <h4 class="title">Plasturgie</h4>
-                                    <ul>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                    </ul>
-                                    <h4 class="title">Ceramique</h4>
-                                    <ul>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                    </ul>
-                                </div>
-                                <div class="list-item">
-                                    <h4 class="title">Agro-Alimentaires</h4>
-                                    <ul>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                        <li><a href="#">Project List</a></li>
-                                    </ul>
-                                </div>
-                                <div class="list-item">
-                                    <img src={{@asset('./blanks/500x500.png')}} alt="shop">
-                                </div>
-                            </div>
-                        </li>
-                        --}}
-
                         <li>
                             <a href="/blog">Actualités</a>
+                        </li>
+
+                        <li>
+                            <a href="/contact">Contact</a>
                         </li>
                     </ul>
                 </nav>
 
             </div>
-            <x-primary_button path="/contact" text="Contactez Nous"></x-primary_button>
-            <!-- menu end here -->
+
+            <div class="row disappear-on-phone" style="gap: 1rem">
+                    <a href="#"><img width="112px" class="maut_button-appstore-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/360px-Google_Play_Store_badge_EN.svg.png" alt="Get it on Google Play"></a>
+                    <a href="#"> <img width="100px" class="maut_button-appstore-logo" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Get it on the app store"> </a>
+                </div>
+
+            {{-- <x-primary_button path="/contact" text="Télécharger Application"></x-primary_button>
+            <!-- menu end here --> --}}
 
             {{-- <div class="header-item item-right">
                 <div class="mobile-menu-trigger">
@@ -204,28 +94,15 @@
             </svg>
             <p>Accueil</p>
         </a>
-        <a href="/services">
-            <svg width="20" height="20" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path stroke="white"
-                    d="M13.5 6H14.25C15.0456 6 15.8087 6.31607 16.3713 6.87868C16.9339 7.44129 17.25 8.20435 17.25 9C17.25 9.79565 16.9339 10.5587 16.3713 11.1213C15.8087 11.6839 15.0456 12 14.25 12H13.5"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path stroke="white"
-                    d="M1.5 6H13.5V12.75C13.5 13.5456 13.1839 14.3087 12.6213 14.8713C12.0587 15.4339 11.2956 15.75 10.5 15.75H4.5C3.70435 15.75 2.94129 15.4339 2.37868 14.8713C1.81607 14.3087 1.5 13.5456 1.5 12.75V6Z"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path stroke="white" d="M4.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path stroke="white" d="M7.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path stroke="white" d="M10.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            <p>Services</p>
+        <a href="/entreprise">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-info"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <p>Entreprise</p>
         </a>
     </div>
     <div class="BottomNav__middle">
         <button>
             <a href="tel: {{ $contact_number_1 }}">
-                <x-call-icon />
+                <svg data-testid="geist-icon" height="16" stroke-linejoin="round" viewBox="0 0 16 16" width="16" style="color: white; stroke: transparent"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.75 1V1.75V8.68934L10.7197 6.71967L11.25 6.18934L12.3107 7.25L11.7803 7.78033L8.70711 10.8536C8.31658 11.2441 7.68342 11.2441 7.29289 10.8536L4.21967 7.78033L3.68934 7.25L4.75 6.18934L5.28033 6.71967L7.25 8.68934V1.75V1H8.75ZM13.5 9.25V13.5H2.5V9.25V8.5H1V9.25V14C1 14.5523 1.44771 15 2 15H14C14.5523 15 15 14.5523 15 14V9.25V8.5H13.5V9.25Z" fill="currentColor"></path></svg>
             </a>
         </button>
     </div>
@@ -239,7 +116,7 @@
             </svg>
             <p>Contact</p>
         </a>
-        <a href="/a-propos">
+        <a href="/blog">
             <svg width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M12.1667 1.66666H5.50001C5.05798 1.66666 4.63406 1.84225 4.3215 2.15481C4.00894 2.46737 3.83334 2.8913 3.83334 3.33332V16.6667C3.83334 17.1087 4.00894 17.5326 4.3215 17.8452C4.63406 18.1577 5.05798 18.3333 5.50001 18.3333H15.5C15.942 18.3333 16.366 18.1577 16.6785 17.8452C16.9911 17.5326 17.1667 17.1087 17.1667 16.6667V6.66666L12.1667 1.66666Z"
@@ -253,7 +130,7 @@
                 <path d="M8.83332 7.5H7.16666" stroke="white" stroke-width="1.5" stroke-linecap="round"
                     stroke-linejoin="round" />
             </svg>
-            <p>Entreprise</p>
+            <p>Actualités</p>
         </a>
     </div>
 </div>

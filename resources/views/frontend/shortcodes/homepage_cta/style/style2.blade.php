@@ -2,6 +2,9 @@
     <div class="homepage_cta_style2-content global_container">
         <h2>{{$title}}</h2>
         <p>{{ $description }}</p>
-        <x-primary_button path='/contact' text="{{$primary_button_label}}"></x-primary_button>
+        <div class="row" style="gap: 2rem">
+            <a href="#"><img width="200px" class="maut_button-appstore-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/360px-Google_Play_Store_badge_EN.svg.png" alt="Get it on Google Play"></a>
+            <a href="#"> <img width="180px" class="maut_button-appstore-logo" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Get it on the app store"> </a>
+        </div>
     </div>
 </section>

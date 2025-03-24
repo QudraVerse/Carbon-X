@@ -252,7 +252,7 @@ a{
     background: var(--accent-color);
     border: none;
     border-radius: 8px;
-
+    padding: 12px 24px;
     margin-right: 1rem;
 
     @include Interactable;
@@ -292,10 +292,10 @@ a{
 }
 
 .action_button-secondary {
-    background: var(--secondary-color);
-    border: none;
+    background: transparent;
+    border: 2px solid var(--accent-color);
     border-radius: 8px;
-
+    padding: 12px 24px;
     margin-right: 1rem;
 
     @include Interactable;
@@ -319,7 +319,7 @@ a{
 
 
         span {
-            color: var(--light);
+            color: #333;
             font-size: 16px;
         }
 

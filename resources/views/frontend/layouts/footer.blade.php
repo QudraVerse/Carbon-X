@@ -10,21 +10,12 @@
                 <h4>Liens Rapides</h4>
                 <ul>
                     <li><a href="/">Accueil</a></li>
-<<<<<<< HEAD
-                    <li><a href="/a-propos">À Propos</a></li>
-                    <li><a href="/nos-domaines">Nos Domaines</a></li>
-                    <li><a href="/nos-realisations">Nos Réalisations</a></li>
-                    <li><a href="/politique-qualite">Politique Qualité</a></li>
-                    <li><a href="/processus-de-fabrication">Processus de Fabrication</a></li>
-                    <li><a href="/careeres">Carrière</a></li>
-=======
                     <li><a href="/entreprise">À Propos</a></li>
                     <li><a href="/products-categories-list">Catalogue</a></li>
                     <li><a href="/services">Nos Services</a></li>
                     <li><a href="/products-categories-list">Nos Réalisations</a></li>
                     <li><a href="/blog">Nos Actualités</a></li>
                     <li><a href="/careers">Carrière</a></li>
->>>>>>> 4337db2904f7eb4a1f652efe5aad22aeb92f8877
                     <li><a href="/contact">Contact</a></li>
                 </ul>
             </div>
@@ -104,15 +95,4 @@
         </div>
     </div>
 
-    {{--
-    Holy Throne of Earth
-
-    In faith we are preserved
-
-    Across the whole of space
-
-    No shameful thought, no unclean deed
-
-    Obscures the glory of our race
-    --}}
 </footer>
