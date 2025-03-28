@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     use HasFactory;
-    protected $table = 'Payments';
+    protected $table = 'payments';
     protected $fillable = [
         'user_name',
         'email',

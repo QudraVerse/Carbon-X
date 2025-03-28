@@ -177,75 +177,185 @@ class CandidatController extends Controller
                 }
             }
             
-    
-    public function CandidatesData(int $missionId)
-    {
-        try {
-            $userId = Auth::id(); // Ensure user is authenticated
-            if (!$userId) {
-                Log::error('Unauthorized access attempt. User ID is missing.');
-                return response()->json(['error' => 'Unauthorized'], 401);
-            }
-    
-            // Fetch recruiter missions based on the logged-in user
-            $missions = \App\Models\Mission::whereHas('recruiter', function ($query) use ($userId) {
-                $query->where('user_id', $userId);
-            })->pluck('title')->toArray(); // Get all mission titles as an array
-    
-            // Fetch all candidates with related user data
-            $candidates = Candidat::with('user')->get();
-    
-            // Prepare the response data
-            $candidatesData = $candidates->map(function ($candidate) use ($missions) {
-                $user = $candidate->user; // Access the related user data
-                $skills = Skills::where('user_id', $candidate->user_id)->pluck('name')->toArray(); // Convert to an array of strings
-    
-                // Ensure the skills arrays are cast to strings if necessary
-                $highlightedSkills = array_map('strval', array_slice($skills, 0, 4)); // Take first 4 items
-                $normalSkills = array_map('strval', array_slice($skills, 4)); // Take items from index 4 onwards
-    
-                // Provide default values if skills arrays are empty
-                if (empty($highlightedSkills)) {
-                    $highlightedSkills = ['Photoshop', 'Figma', 'UX Design', 'UI Design'];
-                }
-                if (empty($normalSkills)) {
-                    $normalSkills = ['HTML', 'CSS'];
-                }
-    
-                $candidateImage = $candidate->profile_photo
-                    ? env('APP_URL').'storage/app/public/'. $candidate->profile_photo
-                    : env('APP_URL').'storage/storage/app/public/default.png';
-    
-                return [
-                    'id' => $user->id,
-                    'name' => $user->name,
-                    'role' => $candidate->title ?? 'Unknown Role',
-                    'experience' => $candidate->experience_time ?? 0,
-                    'location' => $candidate->location ?? 'Unknown Location',
-                    'mission' => $candidate->title ?? 'No Mission Specified',
-                    'allMissions' => $missions, // Use dynamic missions from recruiter
-                    'titles' => ['Expérience', 'Psychologique', 'Fonctionnels', 'Comportements', 'Langues'], // Static
-                    'candidatePoints' => [4.0, 3.5, 3.0, 4.5, 2.5], // Static placeholder
-                    'jobPoints' => [5.0, 4.0, 3.5, 4.0, 3.0], // Static placeholder
-                    'description' => $candidate->description ?? 'No description provided.',
-                    'highlightedSkills' => $highlightedSkills,
-                    'normalSkills' => $normalSkills,
-                    'matchRate' => 75, // Static placeholder
-                    'image' => $candidateImage,
-                ];
-            });
-    
-            return response()->json([
-                'candidatesData' => $candidatesData
-            ], 200, [], JSON_PRETTY_PRINT);
-        } catch (\Exception $e) {
-            Log::error('Error fetching candidates: ' . $e->getMessage());
-            return response()->json(['error' => $e->getMessage()], 500);
-        }
-    }
-    
-    
+            public function CandidatesData(int $missionId)
+            {
+                try {
+                    $userId = Auth::id();
+                    if (!$userId) {
+                        Log::error('Unauthorized access attempt. User ID is missing.');
+                        return response()->json(['error' => 'Unauthorized'], 401);
+                    }
+            
+                    // Get mission details
+                    $mission = Mission::find($missionId);
+                    if (!$mission) {
+                        return response()->json(['error' => 'Mission not found'], 404);
+                    }
+            
+                    $experienceLevel = $mission->experienceLevel ?? "0 à 2 ans";
+            
+                    $missions = Mission::whereHas('recruiter', function ($query) use ($userId) {
+                        $query->where('user_id', $userId);
+                    })->pluck('title')->toArray();
+            
+                    $candidates = Candidat::with('user')->get();
+            
+                    $candidatesData = $candidates->map(function ($candidate) use ($missions, $experienceLevel, $missionId) {
+                        $user = $candidate->user;
+            
+                        // Fetch all skills for this candidate
+                        $skills = Skills::where('user_id', $candidate->user_id)->get();
+            
+                        // Categorize skills
+                        $psychologiqueSkills = $skills->where('category', 'Competences_Psycho_Socio');
+                        $fonctionnelsSkills = $skills->where('category', 'Competences_Techniques');
+                        $comportementsSkills = $skills->where('category', 'Comportement');
+                        $languesSkills = $skills->where('category', 'Langues');
+            
+                        // Fetch skills required for the mission
+                        $missionSkills = Skills::where('mission_id', $missionId)->get();
+                        $psychologiqueSkillsMission = $missionSkills->where('category', 'Competences_Psycho_Socio');
+                        $fonctionnelsSkillsMission = $missionSkills->where('category', 'Competences_Techniques');
+                        $comportementsSkillsMission = $missionSkills->where('category', 'Comportement');
+                        $languesSkillsMission = $missionSkills->where('category', 'Langues');
+            
+                        // Calculate Points
+                        $candidatePoints = [
+                            $this->calculateExperienceScore($candidate->experience_time ?? 0),
+                            $this->calculateSkillsScore($psychologiqueSkills),
+                            $this->calculateSkillsScore($fonctionnelsSkills),
+                            $this->calculateSkillsScore($comportementsSkills),
+                            $this->calculateSkillsScore($languesSkills),
+                        ];
+            
+                        $jobPoints = [
+                            $this->calculateExperienceScoreMission($experienceLevel),
+                            $this->calculateSkillsScore($psychologiqueSkillsMission),
+                            $this->calculateSkillsScore($fonctionnelsSkillsMission),
+                            $this->calculateSkillsScore($comportementsSkillsMission),
+                            $this->calculateSkillsScore($languesSkillsMission),
+                        ];
 
+                        // Calculate match rate dynamically
+                        $matchRate = $this->calculateMatchRate($candidatePoints, $jobPoints);
+                        $skillsResult = $this->normalSkillshighlightedSkills($missionSkills, $skills);
+                        
+                        $candidateImage = $candidate->profile_photo
+                            ? env('APP_URL') . 'storage/app/public/' . $candidate->profile_photo
+                            : env('APP_URL') . 'storage/app/public/default.png';
+            
+                        return [
+                            'id' => $user->id,
+                            'name' => $user->name,
+                            'role' => $candidate->title ?? 'Unknown Role',
+                            'experience' => $candidate->experience_time ?? 0,
+                            'location' => $candidate->location ?? 'Unknown Location',
+                            'mission' => $candidate->title ?? 'No Mission Specified',
+                            'allMissions' => $missions,
+                            'titles' => ['Expérience', 'Psychologique', 'Fonctionnels', 'Comportements', 'Langues'],
+                            'candidatePoints' => $candidatePoints,
+                            'jobPoints' => $jobPoints,
+                            'description' => $candidate->description ?? 'No description provided.',
+                            'highlightedSkills' => $skillsResult['highlightedSkills'] ?: [''],
+                            'normalSkills' => $normalSkills = $skillsResult['normalSkills'] ?: [''],
+                            'matchRate' => $matchRate ?? 10,
+                            'image' => $candidateImage,
+                        ];
+                    });
+            
+                    return response()->json(['candidatesData' => $candidatesData], 200, [], JSON_PRETTY_PRINT);
+                } catch (\Exception $e) {
+                    Log::error('Error fetching candidates: ' . $e->getMessage());
+                    return response()->json(['error' => $e->getMessage()], 500);
+                }
+            }
+            
+            private function calculateMatchRate(array $candidatePoints, array $jobPoints)
+            {
+                if (empty($candidatePoints) || empty($jobPoints)) {
+                    return 0; // No data available, return 0% match
+                }
+            
+                $totalWeight = count($jobPoints);
+                $scoreSum = 0;
+            
+                foreach ($candidatePoints as $index => $candidateScore) {
+                    $jobScore = $jobPoints[$index] ?? 0;
+                    
+                    if ($jobScore > 0) {
+                        $scoreSum += min($candidateScore / $jobScore, 1); // Normalize and cap at 1
+                    }
+                }
+            
+                return round(($scoreSum / $totalWeight) * 100, 2); // Convert to percentage
+            }
+            
+            private function normalSkillshighlightedSkills($missionSkills, $candidateSkills)
+            {
+                $missionSkillNames = $missionSkills->pluck('name')->toArray();
+                $candidateSkillNames = $candidateSkills->pluck('name')->toArray();
+
+                // Identify highlighted skills (skills that exist in both mission and candidate)
+                $highlightedSkills = array_intersect($missionSkillNames, $candidateSkillNames);
+
+                // Identify normal skills (skills that exist only in candidate but not in mission)
+                $normalSkills = array_diff($candidateSkillNames, $highlightedSkills);
+
+                return [
+                    'highlightedSkills' => array_values($highlightedSkills), // Ensure indexed array
+                    'normalSkills' => array_values($normalSkills),
+                ];
+            }
+
+            /**
+             * Calculate experience score for a candidate based on years of experience.
+             */
+            private function calculateExperienceScore($experience)
+            {
+                return match (true) {
+                    $experience >= 26 => 5.0,
+                    $experience >= 16 => 4.5,
+                    $experience >= 8 => 4.0,
+                    $experience >= 3 => 3.0,
+                    default => 1.5
+                };
+            }
+            
+            /**
+             * Calculate experience score for a mission.
+             */
+            private function calculateExperienceScoreMission($experienceLevel)
+            {
+                return match ($experienceLevel) {
+                    "+26 ans" => 5.0,
+                    "16 à 25 ans" => 4.5,
+                    "8 à 15 ans" => 4.0,
+                    "3 à 7 ans" => 3.0,
+                    "0 à 2 ans" => 1.5,
+                    default => 1.5
+                };
+            }
+            
+            /**
+             * Calculate skills score based on levels.
+             */
+            private function calculateSkillsScore($skills)
+            {
+                if ($skills->isEmpty()) {
+                    return 2.5; // Default if no skills
+                }
+            
+                $totalScore = $skills->reduce(function ($sum, $skill) {
+                    return $sum + match ($skill->level) {
+                        2 => 5.0,
+                        1 => 3.8,
+                        default => 2.5
+                    };
+                }, 0);
+            
+                return $totalScore / max(1, $skills->count()); // Average score
+            }
+            
     /*
     'id' => $user->id,
     'name' => $user->name,

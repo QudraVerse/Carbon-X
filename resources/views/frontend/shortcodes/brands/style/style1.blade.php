@@ -11,7 +11,7 @@
         @endphp
 
         @if($firstImage)
-        <img src="{{ asset('storage/Images/general/' . $firstImage) }}" alt="Brand Image">
+        <img src="{{ asset('storage/app/public/Images/general/' . $firstImage) }}" alt="Brand Image">
         @else
         No image available
         @endif

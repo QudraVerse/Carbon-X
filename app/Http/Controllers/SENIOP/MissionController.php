@@ -242,9 +242,10 @@ public function _parseArray($input)
             $mission->title = $validatedData['title'];
             $mission->description = $validatedData['description'];
             $mission->exigences = $validatedData['exigences'];
-            $mission->benefits = isset($validatedData['benefits']) 
-                        ? json_encode($validatedData['benefits']) 
-                        : null;
+            $mission->benefits = is_array($validatedData['benefits']) 
+            ? json_encode($validatedData['benefits'], JSON_UNESCAPED_UNICODE) 
+            : null;
+
             $mission->experienceLevel = $validatedData['experienceLevel'] ?? null;
             $mission->date_debut = $validatedData['date_debut'];
             $mission->multipleHires = $validatedData['multipleHires'];
