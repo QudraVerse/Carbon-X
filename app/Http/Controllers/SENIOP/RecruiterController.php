@@ -14,6 +14,60 @@ use Illuminate\Support\Facades\Auth;
 class RecruiterController extends Controller
 {
 
+    public function getRecruiterPLAN(Request $request)
+        {
+            try {
+                // Get the authenticated user's ID
+                $userId = Auth::id();
+                if (!$userId) {
+                    return response()->json(['error' => 'Unauthorized'], 401); // Debug unauthorized access
+                }
+
+                // Fetch User
+                $user = User::find($userId);
+                if (!$user) {
+                    return response()->json(['error' => 'User not found'], 404);
+                }
+
+                // Fetch Recruiter details
+                $recruiter = Recruiter::where('user_id', $userId)->first();
+                if (!$recruiter) {
+                    return response()->json(['error' => 'Recruiter not found'], 404);
+                }
+
+                // Define the plan attributes dynamically
+                $plans = [
+                    'acces_limite' => ['messages_directs' => 'messages_directs_acces_limite', 'swipes' => 'swipes_acces_limite'],
+                    'basic'        => ['messages_directs' => 'messages_directs_basic', 'swipes' => 'swipes_acces_basic'],
+                    'premium'      => ['messages_directs' => 'messages_directs_premium', 'swipes' => 'swipes_acces_premium'],
+                ];
+
+                // Check if the plan exists
+                if (!isset($plans[$recruiter->plan])) {
+                    return response()->json(['error' => 'Invalid plan type'], 400);
+                }
+
+                // Dynamically build response
+                $planData = $plans[$recruiter->plan];
+
+                $response = [
+                    'plan' => $recruiter->plan,
+                    'messages_directs' => (int)$recruiter->{$planData['messages_directs']},
+                    'swipes' => (int)$recruiter->{$planData['swipes']},
+                ];
+
+                return response()->json($response, 200);
+
+            } catch (\Exception $e) {
+                // Log the exception
+                Log::error("Error in getRecruiterPLAN: " . $e->getMessage());
+                
+                return response()->json(['error' => 'Server Error', 'message' => $e->getMessage()], 500);
+            }
+        }
+
+    
+
     public function getRecruiterData(Request $request)
     {
         

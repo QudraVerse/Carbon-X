@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Models\Candidat;
 use App\Models\Skills;
 use App\Models\Preferences;
+use App\Models\likes;
+use App\Models\Matchs;
 use App\Models\Experiencecandidates;
 use Illuminate\Http\Request;
 use App\Models\Mission;
@@ -18,6 +20,163 @@ use Illuminate\Support\Facades\Log;  // Add this line
 
 class CandidatController extends Controller
 {
+    public function getCandidatPLAN(Request $request)
+    {
+        try {
+            // Get the authenticated user's ID
+            $userId = Auth::id();
+            if (!$userId) {
+                return response()->json(['error' => 'Unauthorized'], 401); // Debug unauthorized access
+            }
+
+            // Fetch User
+            $user = User::find($userId);
+            if (!$user) {
+                return response()->json(['error' => 'User not found'], 404);
+            }
+
+            // Fetch candidate details
+            $candidate = Candidat::where('user_id', $userId)->first();
+            if (!$candidate) {
+                return response()->json(['error' => 'candidate not found'], 404);
+            }
+
+            // Define the plan attributes dynamically
+            $plans = [
+                'acces_limite' => ['messages_directs' => 'messages_directs_acces_limite', 'swipes' => 'swipes_acces_limite'],               
+                'premium'      => ['messages_directs' => 'messages_directs_premium', 'swipes' => 'swipes_acces_premium'],
+            ];
+
+            // Check if the plan exists
+            if (!isset($plans[$candidate->plan])) {
+                return response()->json(['error' => 'Invalid plan type'], 400);
+            }
+
+            // Dynamically build response
+            $planData = $plans[$candidate->plan];
+
+            $response = [
+                'plan' => $candidate->plan,
+                'messages_directs' => (int)$candidate->{$planData['messages_directs']},
+                'swipes' => (int)$candidate->{$planData['swipes']},
+            ];
+
+            return response()->json($response, 200);
+
+        } catch (\Exception $e) {
+            // Log the exception
+            Log::error("Error in getcandidatePLAN: " . $e->getMessage());
+            
+            return response()->json(['error' => 'Server Error', 'message' => $e->getMessage()], 500);
+        }
+    }
+
+    public function Candidatesforu(int $missionId)
+    {
+        try {
+            $userId = Auth::id();
+            if (!$userId) {
+                Log::error('Unauthorized access attempt. User ID is missing.');
+                return response()->json(['error' => 'Unauthorized'], 401);
+            }
+    
+            // Get mission details
+            $mission = Mission::find($missionId);
+            if (!$mission) {
+                return response()->json(['error' => 'Mission not found'], 404);
+            }
+    
+            $experienceLevel = $mission->experienceLevel ?? "0 à 2 ans";
+    
+            $missions = Mission::whereHas('recruiter', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })->pluck('title')->toArray();
+    
+            $candidates = Candidat::with('user')
+                ->whereNotIn('user_id', function ($query) use ($missionId) {
+                    $query->select('candidate_id')
+                          ->from('likes')
+                          ->where('mission_id', $missionId);
+                })
+                ->whereNotIn('user_id', function ($query) use ($missionId) {
+                    $query->select('candidate_id')
+                          ->from('matches')
+                          ->where('mission_id', $missionId);
+                })
+                ->get(); 
+    
+            // Filter candidates where matchRate > 90
+            $candidatesData = $candidates->map(function ($candidate) use ($missions, $experienceLevel, $missionId) {
+                $user = $candidate->user;
+    
+                // Fetch all skills for this candidate
+                $skills = Skills::where('user_id', $candidate->user_id)->get();
+    
+                // Categorize skills
+                $psychologiqueSkills = $skills->where('category', 'Competences_Psycho_Socio');
+                $fonctionnelsSkills = $skills->where('category', 'Competences_Techniques');
+                $comportementsSkills = $skills->where('category', 'Comportement');
+                $languesSkills = $skills->where('category', 'Langues');
+    
+                // Fetch skills required for the mission
+                $missionSkills = Skills::where('mission_id', $missionId)->get();
+                $psychologiqueSkillsMission = $missionSkills->where('category', 'Competences_Psycho_Socio');
+                $fonctionnelsSkillsMission = $missionSkills->where('category', 'Competences_Techniques');
+                $comportementsSkillsMission = $missionSkills->where('category', 'Comportement');
+                $languesSkillsMission = $missionSkills->where('category', 'Langues');
+    
+                // Calculate Points
+                $candidatePoints = [
+                    $this->calculateExperienceScore($candidate->experience_time ?? 0),
+                    $this->calculateSkillsScore($psychologiqueSkills),
+                    $this->calculateSkillsScore($fonctionnelsSkills),
+                    $this->calculateSkillsScore($comportementsSkills),
+                    $this->calculateSkillsScore($languesSkills),
+                ];
+    
+                $jobPoints = [
+                    $this->calculateExperienceScoreMission($experienceLevel),
+                    $this->calculateSkillsScore($psychologiqueSkillsMission),
+                    $this->calculateSkillsScore($fonctionnelsSkillsMission),
+                    $this->calculateSkillsScore($comportementsSkillsMission),
+                    $this->calculateSkillsScore($languesSkillsMission),
+                ];
+    
+                // Calculate match rate dynamically
+                $matchRate = $this->calculateMatchRate($candidatePoints, $jobPoints);
+                $skillsResult = $this->normalSkillshighlightedSkills($missionSkills, $skills);
+    
+                $candidateImage = $candidate->profile_photo
+                    ? env('APP_URL') . 'storage/app/public/' . $candidate->profile_photo
+                    : env('APP_URL') . 'storage/app/public/default.png';
+    
+                // Only return candidates with matchRate greater than 90
+                if ($matchRate > 90) {
+                    return [
+                        'id' => $user->id,
+                        'image' => $candidateImage,
+                        'name' => $user->name,             
+                        'title' => $candidate->title ?? 'Unknown Role',
+                        'experience' => $candidate->experience_time ?? 0,   
+                        'location' => $candidate->location ?? 'Unknown Location',                    
+                        'description' => $candidate->description ?? 'No description provided.',
+                        'highlightedSkills' => $skillsResult['highlightedSkills'] ?: [''],
+                        'normalSkills' => $normalSkills = $skillsResult['normalSkills'] ?: [''],
+                        'matchRate' => $matchRate ?? 10,
+                    ];
+                }
+    
+                return null; // Skip candidates with matchRate <= 90
+            })->filter()->values(); // Remove null values from the list
+    
+            return response()->json(['candidatesData' => $candidatesData], 200, [], JSON_PRETTY_PRINT);
+        } catch (\Exception $e) {
+            Log::error('Error fetching candidates: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+    
+
     public function missionforyou()
     {
         try {
@@ -71,21 +230,28 @@ class CandidatController extends Controller
                     ($candidatePreferences->a_distance ?? false) == ($missionPreferences->a_distance ?? false) ||
                     ($candidatePreferences->preavis ?? '') == ($missionPreferences->preavis ?? '')
                 );
-    
+                $companyImage = $mission->recruiter->company->logo
+                    ? env('APP_URL').'storage/app/public/'. $mission->recruiter->company->logo
+                    : env('APP_URL').'storage/storage/app/public/default.png';
+                
                 // Ensure no division by zero
                 $totalSkills = max(count($missionSkills), 1);
                 $matchPercentage = (count($matchingSkills) / $totalSkills) * 100;
+                $formattedMatchPercentage = number_format($matchPercentage, 2, '.', '');
+
     
                 if ($matchPercentage >= 90 || $preferenceMatch) { 
                     $matchingMissions[] = [
-                        "title" => $mission->title,
-                        "company" => optional($mission->recruiter->company)->company_name,
-                        "from" => $mission->date_debut,
-                        "to" => $mission->date_debut,
-                        "description" => $mission->description,
-                        "skills" => $matchingSkills,
+                        "image" => $companyImage,
+                        "title" => (string) ($mission->title ?? "NO TITLE"),
+                        "company" => (string) (optional($mission->recruiter->company)->company_name ?? "NO COMPANY"),
+                        "location" => (string) ($mission->location ?? "NO location"),
+                        "date_debut" => (string) ($mission->date_debut ?? "N/A"),
+                        "description" => (string) ($mission->description ?? "No description available"),
+                        "skills" => array_values($matchingSkills ?? []), // ensure array index is clean
                         "premium" => !empty($user->premium) && $user->premium == 1,
-                    ];
+                        "MatchRAITE" => $formattedMatchPercentage ?? 15,
+                    ];                                       
                 }
             }
     
@@ -94,6 +260,7 @@ class CandidatController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
     }
+    
     
 
             public function ProfilCondi()
@@ -145,7 +312,11 @@ class CandidatController extends Controller
                             
                         ];
                     });
-            
+
+                    $candidateImage = $candidate->profile_photo
+                    ? env('APP_URL') . 'storage/app/public/' . $candidate->profile_photo
+                    : env('APP_URL') . 'storage/app/public/default.png';
+
                     // Build response
                     return response()->json([
                         'name' => $user->name,
@@ -156,6 +327,7 @@ class CandidatController extends Controller
                         'description' => $candidate->description,
                         'missions' => $missions,
                         'skills' => $skills, // This will now return ["HTML", "Java", "Kotlin", ...]
+                        'image' => $candidateImage,
                         'preferences' => [
                             'typesEmploi' => [
                                 ['label' => 'Temps plein', 'checked' => $preferences->temps_plein ? true : false],
@@ -169,6 +341,7 @@ class CandidatController extends Controller
                             ],
                             'commencerImmediatement' => $preferences->commencer_immediatement ? 'Oui' : 'Non',
                             'preavis' => $preferences->preavis ? $preferences->preavis : 'Non',
+                
                         ]
                     ]);
             
@@ -198,14 +371,28 @@ class CandidatController extends Controller
                         $query->where('user_id', $userId);
                     })->pluck('title')->toArray();
             
-                    $candidates = Candidat::with('user')->get();
-            
+                    $candidates = Candidat::with('user')
+                    ->whereNotIn('user_id', function ($query) use ($missionId) {
+                        $query->select('candidate_id')
+                              ->from('likes')
+                              ->where('mission_id', $missionId)
+                              ->where('type', 'recruiter');
+                    })
+                    ->whereNotIn('user_id', function ($query) use ($missionId) {
+                        $query->select('candidate_id')
+                              ->from('matches')
+                              ->where('mission_id', $missionId);
+                    })
+                    ->get();
+                              
+                          
                     $candidatesData = $candidates->map(function ($candidate) use ($missions, $experienceLevel, $missionId) {
                         $user = $candidate->user;
             
                         // Fetch all skills for this candidate
                         $skills = Skills::where('user_id', $candidate->user_id)->get();
             
+                        
                         // Categorize skills
                         $psychologiqueSkills = $skills->where('category', 'Competences_Psycho_Socio');
                         $fonctionnelsSkills = $skills->where('category', 'Competences_Techniques');
@@ -281,6 +468,7 @@ class CandidatController extends Controller
             
                 foreach ($candidatePoints as $index => $candidateScore) {
                     $jobScore = $jobPoints[$index] ?? 0;
+                    
                     
                     if ($jobScore > 0) {
                         $scoreSum += min($candidateScore / $jobScore, 1); // Normalize and cap at 1

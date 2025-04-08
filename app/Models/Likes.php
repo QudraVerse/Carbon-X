@@ -15,6 +15,7 @@ class Likes extends Model
     protected $fillable = [
         'candidate_id',
         'mission_id',
+        'type',
     ];
 
     // Relationship to Candidate

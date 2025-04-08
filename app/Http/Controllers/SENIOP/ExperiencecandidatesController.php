@@ -174,5 +174,35 @@ class ExperiencecandidatesController extends Controller
         }
     }
 
- 
+    public function DeleteExperience(int $experienceId)
+    {
+        try {
+            // Confirm the authenticated user
+            $user = auth()->user();
+            if (!$user) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+    
+            // Find the experience by ID and user ID
+            $experience = Experiencecandidates::where('id', $experienceId)
+                ->where('user_id', $user->id)
+                ->first();
+    
+            if (!$experience) {
+                return response()->json(['message' => 'Experience not found.'], 404);
+            }
+    
+            // Delete the experience
+            $experience->delete();
+    
+            return response()->json(['message' => 'Experience deleted successfully.'], 200);
+    
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed to delete experience.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+    
 }    

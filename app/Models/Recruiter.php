@@ -13,7 +13,26 @@ class Recruiter extends Model
     use HasApiTokens, HasFactory, Notifiable;
     protected $table = "recruiters";
 
-    protected $fillable = ['user_id','company_id','phone_number', 'status', 'registration_date','last_login','location','industrie','type_company','ice','social_media',];
+    protected $fillable = [
+        'user_id',
+        'company_id',
+        'phone_number',
+        'status',
+        'registration_date',
+        'last_login',
+        'location',
+        'industrie',
+        'type_company',
+        'ice',
+        'social_media',
+        'plan',
+        'messages_directs_acces_limite',
+        'swipes_acces_limite',
+        'messages_directs_basic',
+        'swipes_acces_basic',
+        'messages_directs_premium',
+        'swipes_acces_premium',
+    ];
     
 // In Recruiter model
 public function user()

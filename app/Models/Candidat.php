@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
+use App\Models\likes;
+use App\Models\Matchs;
 use Laravel\Sanctum\HasApiTokens;
 
 class Candidat extends Model
@@ -30,6 +32,11 @@ class Candidat extends Model
         'CIN',
         'price_range',
         'tags',
+        'plan',
+        'messages_directs_acces_limite',
+        'swipes_acces_limite',
+        'messages_directs_premium',
+        'swipes_acces_premium',
 
     ];
 
@@ -40,4 +47,17 @@ class Candidat extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+
+        // Relationship to Likes
+        public function likes()
+        {
+            return $this->hasMany(Likes::class, 'candidate_id');
+        }
+    
+        // Relationship to Matchs
+        public function matches()
+        {
+            return $this->hasMany(Matchs::class, 'candidate_id');
+        }
 }
