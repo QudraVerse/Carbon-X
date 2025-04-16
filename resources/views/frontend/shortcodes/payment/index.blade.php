@@ -7,6 +7,9 @@ $viewName = "frontend.shortcodes.payment.style.$style";
 {{-- Render the corresponding view --}}
 @includeIf($viewName, [
 'title' => $title,
-'title' => $RIB,
-'title' => $Bank_Name,
+'subtitle' => $subtitle,
+'price' => $price,
+'details' => $details,
+'RIB' => $RIB,
+'Bank_Name' => $Bank_Name,
 ])

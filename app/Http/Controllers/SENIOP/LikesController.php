@@ -7,7 +7,7 @@ use App\Models\User;
 use App\Models\Recruiter;
 use App\Models\Companies;
 use App\Models\Candidat;
-use App\Models\likes;
+use App\Models\Likes;
 use App\Models\Matchs;
 use App\Models\ChatMessage;
 use App\Models\ChatNotification;

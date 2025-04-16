@@ -90,7 +90,7 @@ if (closeDbNotification) {
  */
 
 
-const dropdowns = ["nav-products", "nav-ecommerce", "nav-generator", "nav-projects", "nav-Settings", "nav-Services", "nav-Blogs", "nav-Careers", "username"];
+const dropdowns = ["nav-products", "nav-ecommerce", "nav-generator","nav-Support", "nav-Advanced","nav-Advertising","nav-projects", "nav-Message","nav-Match","nav-Settings", "nav-Services", "nav-Jobs", "nav-Blogs","nav-Users","nav-website", "nav-Careers", "username"];
 
 for (let element of dropdowns) {
     const dropdownButton = document.getElementById(`dropdown-${element}`);

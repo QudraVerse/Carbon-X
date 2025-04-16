@@ -6,87 +6,106 @@ $user = auth()->user();
 @extends('backend.layouts.admin-dashboard')
 
 @section('content')
-<div class="dashboard-main-container dashboard_home">
+<div class="dashboard_wrapper" style="height: 100vh; overflow-y: auto;">
+    <div class="dashboard_home">
+        {{-- Welcome --}}
+        <div class="dashboard_home-welcome">
+            <h2>Welcome back, <span>{{ Auth::user()->name }}</span> 👋</h2>
+            <p>Here is an overview of your platform statistics:</p>
+        </div>
 
-    {{-- Breadcrumbs --}}
-    <div class="dashboard-main-container-breadcrumbs">
-        <a href='/admin'>Home</a>
-    </div>
+        {{-- Stats Section --}}
+        <div class="dashboard_home-stats">
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Users</h3>
+                <p>{{ $totalUsers }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Recruiters</h3>
+                <p>{{ $recruiters }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Candidates</h3>
+                <p>{{ $candidates }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Users with Plans</h3>
+                <p>{{ $usersWithPlans }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Matches</h3>
+                <p>{{ $matches }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Skills</h3>
+                <p>{{ $skills }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Missions</h3>
+                <p>{{ $missions }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Tags</h3>
+                <p>{{ $tags }}</p>
+            </div>
+            <div class="dashboard_home-stats-card">
+                <h3>Number of Companies</h3>
+                <p>{{ $companies }}</p>
+            </div>
+        </div>
 
-    {{-- Welcome message --}}
-    <div class="dashboard_home-welcome">
-        <h2>Welcome to the Admin Dashboard, <span>{{ $user->name }}</span></h2>
-        <p>This is the home page of your admin dashboard. </p>
-    </div>
+        {{-- Analytics Graphs --}}
+        <div class="dashboard_home-analytics">
+            <div class="dashboard_home-analytics-section">
+                <h4>User Registrations by Date</h4>
+                <canvas id="userRegistrationChart"></canvas>
+            </div>
 
-    <div class="dashboard_home-information">
-        <h2>Site General Informations: </h2>
-        <div class="dashboard_home-information-table">
-            <ul>
-                <li>Company Name</li>
-                <li>Page Title</li>
-                <br />
-                <li>Contact Number #1</li>
-                <li>Contact Number #2</li>
-                <li>Contact Email #1</li>
-                <li>Contact Email #2</li>
-                <li>Contact Whatsapp #1</li>
-                <li>Contact Whatsapp #2</li>
-                <li>Location:</li>
-                <br />
-                <li>Social Link Facebook</li>
-                <li>Social Link Instagram</li>
-                <li>Social Link Tiktok</li>
-                <li>Social Link Linkedin</li>
-                <li>Social Link Twitter</li>
-                <li>Social Link Youtube</li>
-                <br />
-                <li>Company Description</li>
-            </ul>
-            <ul>
-                <li>:</li>
-                <li>:</li>
-                <br />
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <br />
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <li>:</li>
-                <br />
-                <li>:</li>
-            </ul>
-            <ul>
-                <li>{{$company_name}}</li>
-                <li>{{$page_title}}</li>
-                <br />
-                <li>{{$contact_number_1}}</li>
-                <li>{{$contact_number_2}}</li>
-                <li>{{$contact_email_1}}</li>
-                <li>{{$contact_email_2}}</li>
-                <li>{{$contact_whatsapp_1}}</li>
-                <li>{{$contact_whatsapp_2}}</li>
-                <li>{{$physical_address}}</li>
-                <br />
-                <li>{{$social_facebook_link}}</li>
-                <li>{{$social_instagram_link}}</li>
-                <li>{{$social_tiktok_link}}</li>
-                <li>{{$social_linkedin_link}}</li>
-                <li>{{$social_twitter_link}}</li>
-                <li>{{$social_youtube_link}}</li>
-                <br />
-                <li>{{$company_description}}</li>
-            </ul>
+            <div class="dashboard_home-analytics-section">
+                <h4>Recruiters vs Candidates Created</h4>
+                <canvas id="userTypeChart"></canvas>
+            </div>
         </div>
     </div>
+</div>
+{{-- Include chart.js --}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Dummy data, replace with real data from controller if needed
+    const userRegistrationChart = new Chart(document.getElementById('userRegistrationChart'), {
+        type: 'line',
+        data: {
+            labels: {!! json_encode($dates ?? []) !!},
+            datasets: [{
+                label: 'Users Created',
+                data: {!! json_encode($counts ?? []) !!},
+                borderColor: '#36A2EB',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
 
+    const userTypeChart = new Chart(document.getElementById('userTypeChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Recruiters', 'Candidates'],
+            datasets: [{
+                label: 'Users by Type',
+                data: [{{ $recruiters }}, {{ $candidates }}],
+                backgroundColor: ['#4BC0C0', '#FF6384']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
 
-    @endsection
+@endsection

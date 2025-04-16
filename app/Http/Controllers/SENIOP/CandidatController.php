@@ -320,7 +320,7 @@ class CandidatController extends Controller
                     // Build response
                     return response()->json([
                         'name' => $user->name,
-                        'age' => $age,
+                        'age' => $candidate->experience_time,
                         'experienceTitle' => $candidate->title,
                         'currentPlan' => $user->premium == 0 ? 'Plan Gratuit' : 'Premium+',
                         'upgradePlan' => $user->premium == 1 ? 'Premium+' : 'Upgrade to Premium+',

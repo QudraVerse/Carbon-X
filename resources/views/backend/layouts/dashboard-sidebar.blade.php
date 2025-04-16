@@ -37,17 +37,57 @@
             <span>Home</span>
         </a>
 
-
-        <a href="{{ route('pages.index') }}">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <button id="dropdown-nav-website">
+         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M9.75 1.5H4.5C4.10218 1.5 3.72064 1.65804 3.43934 1.93934C3.15804 2.22064 3 2.60218 3 3V15C3 15.3978 3.15804 15.7794 3.43934 16.0607C3.72064 16.342 4.10218 16.5 4.5 16.5H13.5C13.8978 16.5 14.2794 16.342 14.5607 16.0607C14.842 15.7794 15 15.3978 15 15V6.75L9.75 1.5Z"
                     stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M9.75 1.5V6.75H15" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
                     stroke-linejoin="round" />
             </svg>
-            <span>Pages</span>
-        </a>
+            <span>Website</span>
+
+
+            <svg id="dropdown-nav-website-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+
+        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-website">
+            <a href="{{ route('pages.index') }}">
+                <span>Pages</span>
+            </a>
+
+            <a href="{{ route('testimonials.index') }}">
+                <span>Testimonial</span>
+            </a>
+
+            <a href="{{ route('brands.index') }}">
+                <span>Brands & Sponsors</span>
+            </a>
+
+            <a id="dropdown-nav-Blogs">
+                <span>Blogs</span>
+
+                <svg id="dropdown-nav-Blogs-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+
+            <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Blogs">
+                <a href="{{ route('blogs.index') }}">
+                    <span>Blog</span>
+                </a>
+                <a href="{{ route('blogs-categories.index') }}">
+                    <span>Blog categories</span>
+                </a>
+            </div>
+        </div>
+        
 
         <a href="{{ route('payment.index') }}">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -59,142 +99,6 @@
             </svg>
             <span>Payment</span>
         </a>
-
-        <button id="dropdown-nav-products">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12.375 7.04997L5.625 3.15747" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path
-                    d="M15.75 11.9999V5.99993C15.7497 5.73688 15.6803 5.47853 15.5487 5.2508C15.417 5.02306 15.2278 4.83395 15 4.70243L9.75 1.70243C9.52197 1.57077 9.2633 1.50146 9 1.50146C8.7367 1.50146 8.47803 1.57077 8.25 1.70243L3 4.70243C2.7722 4.83395 2.58299 5.02306 2.45135 5.2508C2.31971 5.47853 2.25027 5.73688 2.25 5.99993V11.9999C2.25027 12.263 2.31971 12.5213 2.45135 12.7491C2.58299 12.9768 2.7722 13.1659 3 13.2974L8.25 16.2974C8.47803 16.4291 8.7367 16.4984 9 16.4984C9.2633 16.4984 9.52197 16.4291 9.75 16.2974L15 13.2974C15.2278 13.1659 15.417 12.9768 15.5487 12.7491C15.6803 12.5213 15.7497 12.263 15.75 11.9999Z"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M2.45251 5.21997L9.00001 9.00747L15.5475 5.21997" stroke-opacity="0.75" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M9 16.56V9" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            <span>Products</span>
-
-
-            <svg id="dropdown-nav-products-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-products">
-            <a href="{{ route('products.index') }}">
-                <span>Product Items</span>
-            </a>
-
-            <a href="{{ route('product-categories.index') }}">
-                <span>Product Categories</span>
-            </a>
-        </div>
-
-
-        <button id="dropdown-nav-Services">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                    d="M13.5 6H14.25C15.0456 6 15.8087 6.31607 16.3713 6.87868C16.9339 7.44129 17.25 8.20435 17.25 9C17.25 9.79565 16.9339 10.5587 16.3713 11.1213C15.8087 11.6839 15.0456 12 14.25 12H13.5"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path
-                    d="M1.5 6H13.5V12.75C13.5 13.5456 13.1839 14.3087 12.6213 14.8713C12.0587 15.4339 11.2956 15.75 10.5 15.75H4.5C3.70435 15.75 2.94129 15.4339 2.37868 14.8713C1.81607 14.3087 1.5 13.5456 1.5 12.75V6Z"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M4.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path d="M7.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path d="M10.5 0.75V3" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            <span>Services</span>
-
-
-            <svg id="dropdown-nav-Services-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Services">
-            <a href="{{ route('services.index') }}">
-                <span>Services Items</span>
-            </a>
-
-            <a href="{{ route('service-categories.index') }}">
-                <span>Services Categories</span>
-            </a>
-        </div>
-
-
-
-        <a href="{{ route('testimonials.index') }}">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">;
-                <path stroke-opacity="0.75"
-                    d="M14.25 8.66668C14.2523 9.54659 14.0467 10.4146 13.65 11.2C13.1796 12.1412 12.4565 12.9328 11.5616 13.4862C10.6668 14.0396 9.63548 14.3329 8.58332 14.3333C7.70341 14.3356 6.8354 14.13 6.04999 13.7333L2.25 15L3.51666 11.2C3.11995 10.4146 2.91437 9.54659 2.91667 8.66668C2.91707 7.61452 3.21041 6.58325 3.76381 5.68838C4.31721 4.79352 5.10883 4.0704 6.04999 3.60002C6.8354 3.20331 7.70341 2.99772 8.58332 3.00002H8.91666C10.3062 3.07668 11.6187 3.66319 12.6027 4.64726C13.5868 5.63132 14.1733 6.94378 14.25 8.33334V8.66668Z"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <g clip-path="url(#clip0_123_733)">
-                    <path stroke-opacity="0.75"
-                        d="M13.125 0.8125L14.3803 3.35562L17.1875 3.76594L15.1562 5.74437L15.6356 8.53937L13.125 7.21906L10.6144 8.53937L11.0938 5.74437L9.0625 3.76594L11.8697 3.35562L13.125 0.8125Z"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-                <defs>
-                    <clipPath id="clip0_123_733">
-                        <rect width="9.75" height="9.75" fill="none" transform="translate(8.25)" />
-                    </clipPath>
-                </defs>
-            </svg>
-            <span>Testimonial</span>
-        </a>
-
-
-
-        <button id="dropdown-nav-projects">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2.25 2.25H7.5V7.5H2.25V2.25Z" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                <path d="M10.5 2.25H15.75V7.5H10.5V2.25Z" stroke-opacity="0.75" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M10.5 10.5H15.75V15.75H10.5V10.5Z" stroke-opacity="0.75" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M2.25 10.5H7.5V15.75H2.25V10.5Z" stroke-opacity="0.75" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>projects</span>
-
-
-            <svg id="dropdown-nav-projects-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-projects">
-            <a href="{{ route('projects.index') }}">
-                <span>Projects Items</span>
-            </a>
-
-            <a href="{{ route('projects-categories.index') }}">
-                <span>Projects Categories</span>
-            </a>
-        </div>
-
-        <a href="/admin/contact">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                    d="M3 3H15C15.825 3 16.5 3.675 16.5 4.5V13.5C16.5 14.325 15.825 15 15 15H3C2.175 15 1.5 14.325 1.5 13.5V4.5C1.5 3.675 2.175 3 3 3Z"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M16.5 4.5L9 9.75L1.5 4.5" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-            <span>Contact</span>
-        </a>
-
-
-
         <button id="dropdown-nav-ecommerce">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0_62_639)">
@@ -224,9 +128,66 @@
         </button>
 
         <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-ecommerce">
-            <a href="{{ route('brands.index') }}">
-                <span>Brands & Sponsors</span>
-            </a>
+            <button id="dropdown-nav-products">        
+                <span>Products</span>
+                <svg id="dropdown-nav-products-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-products">
+                <a href="{{ route('products.index') }}">
+                    <span>Product Items</span>
+                </a>
+
+                <a href="{{ route('product-categories.index') }}">
+                    <span>Product Categories</span>
+                </a>
+            </div>
+            <button id="dropdown-nav-Services">        
+            <span>Services</span>
+
+
+                <svg id="dropdown-nav-Services-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Services">
+                <a href="{{ route('services.index') }}">
+                    <span>Services Items</span>
+                </a>
+
+                <a href="{{ route('service-categories.index') }}">
+                    <span>Services Categories</span>
+                </a>
+            </div>
+
+            <button id="dropdown-nav-projects">
+          
+                <span>projects</span>
+
+
+                <svg id="dropdown-nav-projects-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-projects">
+                <a href="{{ route('projects.index') }}">
+                    <span>Projects Items</span>
+                </a>
+
+                <a href="{{ route('projects-categories.index') }}">
+                    <span>Projects Categories</span>
+                </a>
+            </div>
             <a href="/admin/ecommerce/discounts">
                 <span>Discounts</span>
             </a>
@@ -234,33 +195,6 @@
                 <span>Invoices</span>
             </a>
         </div>
-
-        <button id="dropdown-nav-Blogs">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                    d="M5.30162 16.1999H12.1642C14.098 16.1999 15.6659 14.6319 15.6659 12.6983V4.40153C15.6659 2.46795 14.098 0.899902 12.1642 0.899902H5.30162C3.36804 0.899902 1.79999 2.46795 1.79999 4.40153V12.6983C1.79999 14.6319 3.36804 16.1999 5.30162 16.1999Z"
-                    stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M11.5459 11.8814H5.91882M11.5459 8.4337H5.91882M8.06624 4.9939H5.91923" stroke-opacity="0.75"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Blogs</span>
-
-            <svg id="dropdown-nav-Blogs-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Blogs">
-            <a href="{{ route('blogs.index') }}">
-                <span>Blog</span>
-            </a>
-            <a href="{{ route('blogs-categories.index') }}">
-                <span>Blog categories</span>
-            </a>
-        </div>
-        
         <button id="dropdown-nav-Careers">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -295,15 +229,6 @@
             </a>
         </div>
 
-
-        <a href="/admin/activity">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16.5 9H13.5L11.25 15.75L6.75 2.25L4.5 9H1.5" stroke-opacity="0.75" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Activity</span>
-        </a>
-
         <a href="{{ route('media.index') }}">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">;
                 <path stroke-opacity="0.75"
@@ -316,15 +241,115 @@
                     stroke-linejoin="round" />
             </svg>
             <span>Media</span>
-        </a>
+        </a> 
+ 
+        <button id="dropdown-nav-Users">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                
+                
+            <span>User Management</span>
 
-        {{-- Dashboard Links that lead to accessibility: Settings, documentation... --}}
+            <svg id="dropdown-nav-Users-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>  
+
+            <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Users">
+                <a href="{{ route('projects.index') }}">
+                    <span>Candidates</span>
+                </a>
+
+                <a href="{{ route('projects-categories.index') }}">
+                    <span>Recruiters</span>
+                </a>
+                <a href="{{ route('projects-categories.index') }}">
+                    <span>Staff</span>
+                </a>                
+            </div>
 
 
 
+            <button id="dropdown-nav-Jobs">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Jobs</span>
 
-        </a>
-        <button id="dropdown-nav-Settings">
+                <svg id="dropdown-nav-Jobs-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Jobs">
+                    <a href="{{ route('projects.index') }}">
+                        <span>Mission</span>
+                    </a>
+
+                </div>
+
+                <button id="dropdown-nav-Match">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Match Management</span>
+
+                <svg id="dropdown-nav-Match-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Match">
+                    <a href="{{ route('projects.index') }}">
+                        <span>Matches</span>
+                    </a>
+
+                    <a href="{{ route('projects-categories.index') }}">
+                        <span>Likes</span>
+                    </a>
+                </div>
+
+                <button id="dropdown-nav-Message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Chat Management</span>
+
+                <svg id="dropdown-nav-Message-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Message">
+                    <a href="{{ route('projects.index') }}">
+                        <span>Chat Messages</span>
+                    </a>
+
+                    <a href="{{ route('projects-categories.index') }}">
+                        <span>Subscription</span>
+                    </a>
+                </div>
+
+           <button id="dropdown-nav-Settings">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clip-path="url(#clip0_53_1199)">
                     <path
@@ -362,51 +387,128 @@
             <a href="{{ route('pagesstyle.index') }}">
                 <span>Pages style</span>
             </a>
-        </div>
+            <a href="{{ route('pagesstyle.index') }}">
+                <span>Companies</span>
+            </a>
+            <a href="{{ route('pagesstyle.index') }}">
+                <span>Cities</span>
+            </a>
+            <a href="{{ route('pagesstyle.index') }}">
+                <span>General Skills</span>
+            </a>
+            <a href="{{ route('pagesstyle.index') }}">
+                <span>Industries</span>
+            </a>
+            <a href="{{ route('pagesstyle.index') }}">
+                <span>Tags</span>
+            </a>
+        </div>                
 
-        <a href="/admin/documnentation">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g clip-path="url(#clip0_58_1243)">
-                    <path
-                        d="M9 16.5C13.1421 16.5 16.5 13.1421 16.5 9C16.5 4.85786 13.1421 1.5 9 1.5C4.85786 1.5 1.5 4.85786 1.5 9C1.5 13.1421 4.85786 16.5 9 16.5Z"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75" />
-                    <path
-                        d="M6.8175 6.74994C6.99383 6.24869 7.34187 5.82602 7.79997 5.55679C8.25807 5.28756 8.79668 5.18914 9.32039 5.27897C9.8441 5.3688 10.3191 5.64108 10.6613 6.04758C11.0035 6.45409 11.1908 6.96858 11.19 7.49994C11.19 8.99994 8.94 9.74994 8.94 9.74994"
-                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.75" />
-                    <path d="M9 12.75H9.0075" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                        stroke-opacity="0.75" />
-                </g>
-                <defs>
-                    <clipPath id="clip0_58_1243">
-                        <rect width="18" height="18" fill="white" />
-                    </clipPath>
-                </defs>
-            </svg>
-            <span>Documentation</span>
+
+        <button id="dropdown-nav-Support">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Support Chat</span>
+
+                <svg id="dropdown-nav-Support-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Support">
+                    <a href="{{ route('projects.index') }}">
+                        <span>User Message Reports</span>
+                    </a>
+
+                    <a href="{{ route('projects-categories.index') }}">
+                        <span>User Plans</span>
+                    </a>
+                </div>
+
+
+        <button id="dropdown-nav-Advertising">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Advertising</span>
+
+                <svg id="dropdown-nav-Advertising-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Advertising">
+                    <a href="{{ route('projects.index') }}">
+                        <span>Support</span>
+                    </a>
+
+                    <a href="{{ route('projects-categories.index') }}">
+                        <span>Website Popups</span>
+                    </a>
+                </div>
+
+
+       
+                <button id="dropdown-nav-Advanced">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"  stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    
+                    
+                <span>Advanced Settings</span>
+
+                <svg id="dropdown-nav-Advanced-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>  
+
+                <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Advanced">
+                <a href="/admin/activity">
+                    <span>Activity</span>
+                </a>
+
+                    <button id="dropdown-nav-generator">
+                        <span>Generator</span>
+
+                        <svg id="dropdown-nav-generator-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+
+                    <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-generator">
+                        <a href="{{ route('shortcode_generator') }}">
+                            <span>Shortcode Generator</span>
+                        </a>
+                        <a href="{{ route('shortcode_editor') }}">
+                            <span>Shortcode Editor</span>
+                        </a>
+                    </div>
+
+                    <a href="/admin/documnentation">
+                        <span>Documentation</span>
+                    </a>
+                    <a href="/admin/documnentation">
+                        <span>Leads Generator</span>
+                    </a>
+                </div> 
+
         </a>
-
-        <button id="dropdown-nav-generator">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 13.5L16.5 9L12 4.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M6 4.5L1.5 9L6 13.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Generator</span>
-
-            <svg id="dropdown-nav-generator-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke-opacity="0.75" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-generator">
-            <a href="{{ route('shortcode_generator') }}">
-                <span>Shortcode Generator</span>
-            </a>
-            <a href="{{ route('shortcode_editor') }}">
-                <span>Shortcode Editor</span>
-            </a>
-        </div>
     </div>
 </div>
 
@@ -414,3 +516,5 @@
     <x-menu-icon />
 </button>
 
+
+<br><br>

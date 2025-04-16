@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\User;
+use App\Models\Recruiter;
+use App\Models\Candidat;
+use App\Models\Companies;
+use App\Models\Matchs;
+use App\Models\Genralskills;
+use App\Models\Mission;
+use App\Models\Tags;
+use App\Models\Likes;
 use Illuminate\Support\Facades\Validator;
 
 class HomeController extends Controller
@@ -15,8 +23,26 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('backend.home.index');
+        // Only count users where accountType is NOT 'candidat' AND NOT 'recruiter'
+        $totalUsers = User::count();
+    
+        $recruiters = Recruiter::count();
+        $candidates = Candidat::count();
+        $matches = Matchs::count();
+        $skills = Genralskills::count();
+        $missions = Mission::count();
+        $tags = Tags::count();
+        $companies = Companies::count();
+    
+        // Count users where 'premium' is set to 1
+        $usersWithPlans = User::where('premium', 1)->count();
+    
+        return view('backend.home.index', compact(
+            'totalUsers', 'recruiters', 'candidates', 'matches', 'skills', 
+            'missions', 'tags', 'companies', 'usersWithPlans'
+        ));
     }
+    
 
     /**
      * Show the form for creating a new resource.

@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;  // Add this line
+
 
 class RegisterController extends Controller
 {
@@ -62,5 +64,26 @@ class RegisterController extends Controller
         return response()->json(['message' => 'Phone number updated successfully.'], 200);
     }
 
-
+    public function deleteAccount()
+    {
+        try {
+            Log::info('Authorization Header: ' . request()->header('Authorization'));
+    
+            $user = auth()->user();
+            if (!$user) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+    
+            $user->delete();
+            
+            return response()->json(['message' => 'Account deleted successfully.'], 200);
+    
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed to delete Account.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+    
 }

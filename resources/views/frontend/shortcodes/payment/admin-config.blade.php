@@ -6,13 +6,23 @@
 
 <section class="shortcode-editor" style="height: 400px;">
     <div class="node-selector">
-        <div class="node-input">
-            
+        <div class="node-input">            
             <label>title</label>
             <input name="title" value="" />
         </div>
-        <div class="node-input">
-            
+        <div class="node-input">            
+            <label>Sub-title</label>
+            <input name="subtitle" value="" />
+        </div>
+        <div class="node-input">            
+            <label>Price</label>
+            <input name="price" value="" />
+        </div>
+        <div class="node-input">            
+            <label>Details</label>
+            <input name="details" value="" />
+        </div>
+        <div class="node-input">      
             <label>RIB</label>
             <input name="RIB" value="" />
         </div>

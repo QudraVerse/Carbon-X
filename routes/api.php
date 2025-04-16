@@ -95,6 +95,7 @@ Route::middleware('auth:sanctum')->post('/SENIOP/sendMessage', [ChatController::
 Route::middleware('auth:sanctum')->get('/SENIOP/missionforyou', [CandidatController::class, 'missionforyou']);
 Route::middleware('auth:sanctum')->get('/SENIOP/ProfilCondi', [CandidatController::class, 'ProfilCondi']);
 Route::middleware('auth:sanctum')->get('/SENIOP/matches/getMissionsByCandidate',[ChatController::class, 'getMissionsByCandidate']);
+Route::middleware('auth:sanctum')->delete('/SENIOP/deleteAccount', [RegisterController::class, 'deleteAccount']);
 Route::get('/SENIOP/showCitys', [CitysController::class, 'showCitys']);
 Route::get('/SENIOP/showIndustry', [IndustryController::class, 'showIndustry']);
 Route::get('/SENIOP/showTags', [TagsController::class, 'showTags']);

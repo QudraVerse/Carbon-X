@@ -2,6 +2,32 @@
     <div class="payment-title">
         <h2>{{ $title }}</h2>
     </div>
+    <div class="payment-subtitle">
+        <h3>{{ $subtitle }}</h2>
+    </div>
+    <div class="payment-price">
+        <h3>{{ $price }}</h2>
+    </div>
+    <div class="payment-details">
+    <p>{{ $details }}</p>
+    </div> 
+    <div class="form-group">
+    <label>Choose Payment Method *</label>
+    <div class="payment-options">
+        <label class="payment-option active">
+            <input type="radio" name="payment_method" value="virement_bancaire" checked>
+            Virement bancaire
+        </label>
+        <label class="payment-option disabled">
+            <input type="radio" name="payment_method" value="carte" disabled>
+            Paiement par Carte
+        </label>
+        <label class="payment-option disabled">
+            <input type="radio" name="payment_method" value="paypal" disabled>
+            Paiement par PayPal
+        </label>
+        </div>
+    </div>
 
     <div class="payment-details">
         <p><strong>RIB:</strong>{{ $RIB }}</p>
@@ -91,4 +117,44 @@
     .payment-form .btn-primary:hover {
         background-color: #2980b9;
     }
+
+    .payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-option {
+    background-color: #fff;
+    border: 2px solid #bdc3c7;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.payment-option input[type="radio"] {
+    accent-color: #3498db;
+}
+
+.payment-option.active {
+    border-color: #3498db;
+    background-color: #ecf6fc;
+}
+
+.payment-option.disabled {
+    background-color: #e0e0e0;
+    border-color: #ccc;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.payment-option.disabled input {
+    cursor: not-allowed;
+}
+
 </style>
