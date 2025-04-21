@@ -3,6 +3,7 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SENIOP\Auth\RegisterController;
+use App\Http\Controllers\SENIOP\Auth\SENIOPForgotPasswordController;
 use App\Http\Controllers\SENIOP\CandidatController;
 use App\Http\Controllers\SENIOP\ExperiencecandidatesController;
 use App\Http\Controllers\SENIOP\RecruiterController;
@@ -34,6 +35,7 @@ If you want to display the products in an HTML view, you should use web routes
 (web.php) instead of API routes. Here's how you can modify your code
 |
 */
+
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
@@ -44,8 +46,9 @@ Route::post('/SENIOP/login', [LoginController::class, 'doLogin']);
 Route::post('/SENIOP/loginWithLastUser', [LoginController::class, 'loginWithLastUser']);
 Route::post('/SENIOP/candidat', [CandidatController::class, 'store']);
 Route::post('/SENIOP/recruiter', [RecruiterController::class, 'store']);
-
-
+Route::post('/SENIOP/forgetpassword', [SENIOPForgotPasswordController::class, 'forgetpassword']);
+Route::post('/SENIOP/validationemail', [SENIOPForgotPasswordController::class, 'validationemail']);
+Route::post('/SENIOP/validatecode', [SENIOPForgotPasswordController::class, 'validatecode']);
 Route::get('/SENIOP/getUserCredentials/{user_id}', [CandidatController::class, 'getUserCredentials']);
 
 

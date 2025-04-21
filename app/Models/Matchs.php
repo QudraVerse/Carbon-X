@@ -29,4 +29,8 @@ class Matchs extends Model
     {
         return $this->belongsTo(Mission::class, 'mission_id');
     }
+    public function userrr()
+    {
+        return $this->belongsTo(User::class, 'candidate_id', 'id');
+    }
 }

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Candidat;
 class Likes extends Model
 {
     use HasFactory;
@@ -28,5 +28,10 @@ class Likes extends Model
     public function mission()
     {
         return $this->belongsTo(Mission::class, 'mission_id');
+    }
+
+    public function userrr()
+    {
+        return $this->belongsTo(User::class, 'candidate_id', 'id');
     }
 }

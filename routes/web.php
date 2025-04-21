@@ -3,6 +3,17 @@
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
+use App\Http\Controllers\CandidatController;
+use App\Http\Controllers\RecruiterController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\MissionController;
+use App\Http\Controllers\LikesController;
+use App\Http\Controllers\MatchsController;
+use App\Http\Controllers\CompaniesController;
+use App\Http\Controllers\CitysController;
+use App\Http\Controllers\GenralskillsController;
+use App\Http\Controllers\IndustryController;
+use App\Http\Controllers\TagsController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\BrandsController;
@@ -30,6 +41,8 @@ use App\Http\Controllers\JobofferController;
 use App\Http\Controllers\JobapplicationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\JobCategoryController;
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -89,6 +102,122 @@ Route::redirect('/', '/accueil');
     * ADMIN ROUTES
 ************************/
 Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () {
+
+
+    /************************
+        * candidates ROUTES
+    ************************/
+    Route::get('/admin/candidates', [CandidatController::class, 'index'])->name('candidates.index');
+    Route::get('/admin/candidates/create', [CandidatController::class, 'create'])->name('candidates.create');
+    Route::post('/admin/candidates', [CandidatController::class, 'store'])->name('candidates.store');
+    Route::get('/admin/candidates/{id}/edit', [CandidatController::class, 'edit'])->name('candidates.edit');
+    Route::put('/admin/candidates/{id}', [CandidatController::class, 'update'])->name('candidates.update');
+    Route::delete('/admin/candidates/{id}', [CandidatController::class, 'destroy'])->name('candidates.destroy');
+
+    /************************
+        * recruiters ROUTES
+    ************************/
+    Route::get('/admin/recruiters', [RecruiterController::class, 'index'])->name('recruiters.index');
+    Route::get('/admin/recruiters/create', [RecruiterController::class, 'create'])->name('recruiters.create');
+    Route::post('/admin/recruiters', [RecruiterController::class, 'store'])->name('recruiters.store');
+    Route::get('/admin/recruiters/{id}/edit', [RecruiterController::class, 'edit'])->name('recruiters.edit');
+    Route::put('/admin/recruiters/{id}', [RecruiterController::class, 'update'])->name('recruiters.update');
+    Route::delete('/admin/recruiters/{id}', [RecruiterController::class, 'destroy'])->name('recruiters.destroy');
+
+        /************************
+        * missions ROUTES
+    ************************/
+    Route::get('/admin/missions', [MissionController::class, 'index'])->name('missions.index');
+    Route::get('/admin/missions/create', [MissionController::class, 'create'])->name('missions.create');
+    Route::post('/admin/missions', [MissionController::class, 'store'])->name('missions.store');
+    Route::get('/admin/missions/{id}/edit', [MissionController::class, 'edit'])->name('missions.edit');
+    Route::put('/admin/missions/{id}', [MissionController::class, 'update'])->name('missions.update');
+    Route::delete('/admin/missions/{id}', [MissionController::class, 'destroy'])->name('missions.destroy');
+
+   /************************
+        * users ROUTES
+    ************************/
+    Route::get('/admin/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/admin/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/admin/users', [UserController::class, 'store'])->name('users.store');
+    Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    /************************
+        * likes ROUTES
+    ************************/
+    Route::get('/admin/likes', [LikesController::class, 'index'])->name('likes.index');
+    Route::get('/admin/likes/create', [LikesController::class, 'create'])->name('likes.create');
+    Route::post('/admin/likes', [LikesController::class, 'store'])->name('likes.store');
+    Route::get('/admin/likes/{id}/edit', [LikesController::class, 'edit'])->name('likes.edit');
+    Route::put('/admin/likes/{id}', [LikesController::class, 'update'])->name('likes.update');
+    Route::delete('/admin/likes/{id}', [LikesController::class, 'destroy'])->name('likes.destroy');
+
+    /************************
+        * matchs ROUTES
+    ************************/
+    Route::get('/admin/matches', [MatchsController::class, 'index'])->name('matches.index');
+    Route::get('/admin/matches/create', [MatchsController::class, 'create'])->name('matches.create');
+    Route::post('/admin/matches', [MatchsController::class, 'store'])->name('matches.store');
+    Route::get('/admin/matches/{id}/edit', [MatchsController::class, 'edit'])->name('matches.edit');
+    Route::put('/admin/matches/{id}', [MatchsController::class, 'update'])->name('matches.update');
+    Route::delete('/admin/matches/{id}', [MatchsController::class, 'destroy'])->name('matches.destroy');
+
+
+       /************************
+        * companies ROUTES
+    ************************/
+    Route::get('/admin/companies', [CompaniesController::class, 'index'])->name('companies.index');
+    Route::get('/admin/companies/create', [CompaniesController::class, 'create'])->name('companies.create');
+    Route::post('/admin/companies', [CompaniesController::class, 'store'])->name('companies.store');
+    Route::get('/admin/companies/{id}/edit', [CompaniesController::class, 'edit'])->name('companies.edit');
+    Route::put('/admin/companies/{id}', [CompaniesController::class, 'update'])->name('companies.update');
+    Route::delete('/admin/companies/{id}', [CompaniesController::class, 'destroy'])->name('companies.destroy');
+
+
+       /************************
+        * citys ROUTES
+    ************************/
+    Route::get('/admin/citys', [CitysController::class, 'index'])->name('citys.index');
+    Route::get('/admin/citys/create', [CitysController::class, 'create'])->name('citys.create');
+    Route::post('/admin/citys', [CitysController::class, 'store'])->name('citys.store');
+    Route::get('/admin/citys/{id}/edit', [CitysController::class, 'edit'])->name('citys.edit');
+    Route::put('/admin/citys/{id}', [CitysController::class, 'update'])->name('citys.update');
+    Route::delete('/admin/citys/{id}', [CitysController::class, 'destroy'])->name('citys.destroy');
+
+       /************************
+        * genralskills ROUTES
+    ************************/
+    Route::get('/admin/genralskills', [GenralskillsController::class, 'index'])->name('genralskills.index');
+    Route::get('/admin/genralskills/create', [GenralskillsController::class, 'create'])->name('genralskills.create');
+    Route::post('/admin/genralskills', [GenralskillsController::class, 'store'])->name('genralskills.store');
+    Route::get('/admin/genralskills/{id}/edit', [GenralskillsController::class, 'edit'])->name('genralskills.edit');
+    Route::put('/admin/genralskills/{id}', [GenralskillsController::class, 'update'])->name('genralskills.update');
+    Route::delete('/admin/genralskills/{id}', [GenralskillsController::class, 'destroy'])->name('genralskills.destroy');
+ 
+           /************************
+        * industry ROUTES
+    ************************/
+    Route::get('/admin/industry', [IndustryController::class, 'index'])->name('industry.index');
+    Route::get('/admin/industry/create', [IndustryController::class, 'create'])->name('industry.create');
+    Route::post('/admin/industry', [IndustryController::class, 'store'])->name('industry.store');
+    Route::get('/admin/industry/{id}/edit', [IndustryController::class, 'edit'])->name('industry.edit');
+    Route::put('/admin/industry/{id}', [IndustryController::class, 'update'])->name('industry.update');
+    Route::delete('/admin/industry/{id}', [IndustryController::class, 'destroy'])->name('industry.destroy');
+  
+    
+               /************************
+        * tags ROUTES
+    ************************/
+    Route::get('/admin/tags', [TagsController::class, 'index'])->name('tags.index');
+    Route::get('/admin/tags/create', [TagsController::class, 'create'])->name('tags.create');
+    Route::post('/admin/tags', [TagsController::class, 'store'])->name('tags.store');
+    Route::get('/admin/tags/{id}/edit', [TagsController::class, 'edit'])->name('tags.edit');
+    Route::put('/admin/tags/{id}', [TagsController::class, 'update'])->name('tags.update');
+    Route::delete('/admin/tags/{id}', [TagsController::class, 'destroy'])->name('tags.destroy');
+
+    
     //Route::get('/admin-home', function () { return view('welcome');} );
     Route::get('/dashboard', [DashboardController::class, 'index']);
 
@@ -163,6 +292,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/media', [ImageController::class, 'index'])->name('media.index');
     Route::get('/admin/media/upload', [ImageController::class, 'showUploadForm'])->name('media.uploadForm');
     Route::post('/admin/media/upload', [ImageController::class, 'upload'])->name('media.upload');
+
 
  /************************
      * brands ROUTES

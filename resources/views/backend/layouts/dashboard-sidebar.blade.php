@@ -260,14 +260,14 @@
         </button>  
 
             <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Users">
-                <a href="{{ route('projects.index') }}">
+                <a href="{{ route('candidates.index') }}">
                     <span>Candidates</span>
                 </a>
 
-                <a href="{{ route('projects-categories.index') }}">
+                <a href="{{ route('recruiters.index') }}">
                     <span>Recruiters</span>
                 </a>
-                <a href="{{ route('projects-categories.index') }}">
+                <a href="{{ route('users.index') }}">
                     <span>Staff</span>
                 </a>                
             </div>
@@ -291,7 +291,7 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Jobs">
-                    <a href="{{ route('projects.index') }}">
+                    <a href="{{ route('missions.index') }}">
                         <span>Mission</span>
                     </a>
 
@@ -314,11 +314,11 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Match">
-                    <a href="{{ route('projects.index') }}">
+                    <a href="{{ route('matches.index') }}">
                         <span>Matches</span>
                     </a>
 
-                    <a href="{{ route('projects-categories.index') }}">
+                    <a href="{{ route('likes.index') }}">
                         <span>Likes</span>
                     </a>
                 </div>
@@ -387,16 +387,16 @@
             <a href="{{ route('pagesstyle.index') }}">
                 <span>Pages style</span>
             </a>
-            <a href="{{ route('pagesstyle.index') }}">
+            <a href="{{ route('companies.index') }}">
                 <span>Companies</span>
             </a>
-            <a href="{{ route('pagesstyle.index') }}">
+            <a href="{{ route('citys.index') }}">
                 <span>Cities</span>
             </a>
-            <a href="{{ route('pagesstyle.index') }}">
+            <a href="{{ route('genralskills.index') }}">
                 <span>General Skills</span>
             </a>
-            <a href="{{ route('pagesstyle.index') }}">
+            <a href="{{ route('industry.index') }}">
                 <span>Industries</span>
             </a>
             <a href="{{ route('pagesstyle.index') }}">

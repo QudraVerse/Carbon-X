@@ -244,13 +244,13 @@ class CandidatController extends Controller
                     $matchingMissions[] = [
                         "image" => $companyImage,
                         "title" => (string) ($mission->title ?? "NO TITLE"),
-                        "company" => (string) (optional($mission->recruiter->company)->company_name ?? "NO COMPANY"),
+                        "name" => (string) (optional($mission->recruiter->company)->company_name ?? "NO COMPANY"),
                         "location" => (string) ($mission->location ?? "NO location"),
                         "date_debut" => (string) ($mission->date_debut ?? "N/A"),
                         "description" => (string) ($mission->description ?? "No description available"),
                         "skills" => array_values($matchingSkills ?? []), // ensure array index is clean
                         "premium" => !empty($user->premium) && $user->premium == 1,
-                        "MatchRAITE" => $formattedMatchPercentage ?? 15,
+                        "matchRate" => $formattedMatchPercentage ?? 15,
                     ];                                       
                 }
             }

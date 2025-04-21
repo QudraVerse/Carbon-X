@@ -1,4 +1,5 @@
 <?php
+use Illuminate\Support\Facades\Cache;
 
 if (!function_exists('processShortcodes')) {
     function processShortcodes($content) {
@@ -54,3 +55,24 @@ function renderViewWithAttributes($view, $attributes) {
     return view($view, $attributes)->render();
 }
 
+if (!function_exists('store_verification_code')) {
+    function store_verification_code($identifier, $code)
+    {
+        // Store code in cache for 10 minutes (adjust as needed)
+        Cache::put('verification_code_' . $identifier, $code, now()->addMinutes(10));
+    }
+}
+
+if (!function_exists('get_verification_code')) {
+    function get_verification_code($identifier)
+    {
+        return Cache::get('verification_code_' . $identifier);
+    }
+}
+
+if (!function_exists('clear_verification_code')) {
+    function clear_verification_code($identifier)
+    {
+        Cache::forget('verification_code_' . $identifier);
+    }
+}
