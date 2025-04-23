@@ -83,6 +83,9 @@ Route::middleware('auth:sanctum')->get('/SENIOP/getRecruiterData', [RecruiterCon
 Route::middleware('auth:sanctum')->post('/SENIOP/addSkillspermission', [AddskillsController::class, 'addSkillspermission']);
 Route::middleware('auth:sanctum')->get('/SENIOP/getRecruiterPLAN', [RecruiterController::class, 'getRecruiterPLAN']);
 Route::middleware('auth:sanctum')->get('/SENIOP/getCandidatPLAN', [CandidatController::class, 'getCandidatPLAN']);
+Route::middleware('auth:sanctum')->post('/SENIOP/Rupdateswipnumber', [RecruiterController::class, 'Rupdateswipnumber']);
+Route::middleware('auth:sanctum')->post('/SENIOP/Cupdateswipnumber', [CandidatController::class, 'Cupdateswipnumber']);
+
 /*MAtching*/
 
 Route::middleware('auth:sanctum')->get('/SENIOP/jobs', [MissionController::class, 'jobs']);

@@ -20,6 +20,38 @@ use Illuminate\Support\Facades\Log;  // Add this line
 
 class CandidatController extends Controller
 {
+
+    public function Cupdateswipnumber(Request $request)
+    {
+        try {
+            $userId = Auth::id();
+            if (!$userId) return response()->json(['error' => 'Unauthorized'], 401);
+
+            $user = User::find($userId);
+            if (!$user) return response()->json(['error' => 'User not found'], 404);
+
+            $candidate = Candidat::where('user_id', $userId)->first();
+            if (!$candidate) return response()->json(['error' => 'Candidate not found'], 404);
+
+            $plans = [
+                'acces_limite' => 'swipes_acces_limite',
+                'premium' => 'swipes_acces_premium',
+            ];
+
+            if (!isset($plans[$candidate->plan])) {
+                return response()->json(['error' => 'Invalid plan type'], 400);
+            }
+
+            $fieldToUpdate = $plans[$candidate->plan];
+            $candidate->$fieldToUpdate = $request->input('remaining_swipes');
+            $candidate->save();
+
+            return response()->json(['message' => 'Swipe count updated successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Server error', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     public function getCandidatPLAN(Request $request)
     {
         try {

@@ -14,6 +14,38 @@ use Illuminate\Support\Facades\Auth;
 class RecruiterController extends Controller
 {
 
+    public function Rupdateswipnumber(Request $request)
+    {
+        try {
+            $userId = Auth::id();
+            if (!$userId) return response()->json(['error' => 'Unauthorized'], 401);
+
+            $user = User::find($userId);
+            if (!$user) return response()->json(['error' => 'User not found'], 404);
+
+            $recruiter = Recruiter::where('user_id', $userId)->first();
+            if (!$recruiter) return response()->json(['error' => 'Recruiter not found'], 404);
+
+            $plans = [
+                'acces_limite' => 'swipes_acces_limite',
+                'basic' => 'swipes_acces_basic',
+                'premium' => 'swipes_acces_premium',
+            ];
+
+            if (!isset($plans[$recruiter->plan])) {
+                return response()->json(['error' => 'Invalid plan type'], 400);
+            }
+
+            $fieldToUpdate = $plans[$recruiter->plan];
+            $recruiter->$fieldToUpdate = $request->input('remaining_swipes');
+            $recruiter->save();
+
+            return response()->json(['message' => 'Swipe count updated successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Server error', 'details' => $e->getMessage()], 500);
+        }
+    }
+
     public function getRecruiterPLAN(Request $request)
         {
             try {
