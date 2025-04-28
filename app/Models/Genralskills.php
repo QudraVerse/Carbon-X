@@ -13,7 +13,7 @@ class Genralskills extends Model
 
     protected $table = "genralskills";
 
-    protected $fillable = ['name','category',];
+    protected $fillable = ['name','category','en','fr','ar',];
 
     public $timestamps = true; // Enable automatic timestamps
 }

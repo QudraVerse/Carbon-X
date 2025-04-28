@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\Recruiter;
 use App\Models\Companies;
 use App\Models\Tags;
+use App\Models\Industry;
 use App\Models\Citys;
 use App\Models\Preferences;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class RecruiterController extends Controller
     public function create()
     {
         $companies = Companies::whereNotNull('company_name')->get(['id', 'company_name']);
-        $industries =  Tags::whereNotNull('name')->get(['name']);
+        $industries =  Industry::whereNotNull('name')->get(['name']);
         $locations = Citys::whereNotNull('name')->get(['name']);
         $type_companies = [
             "Entreprise Individuelle (EI)",
@@ -132,7 +133,7 @@ class RecruiterController extends Controller
     {
         $recruiter = Recruiter::with('user')->findOrFail($id);
         $companies = Companies::whereNotNull('company_name')->get(['id', 'company_name']);
-        $industries = Tags::whereNotNull('name')->get(['name']);
+        $industries = Industry::whereNotNull('name')->get(['name']);
         $locations = Citys::whereNotNull('name')->get(['name']);
         $type_companies = [
             "Entreprise Individuelle (EI)",

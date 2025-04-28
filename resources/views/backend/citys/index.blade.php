@@ -9,10 +9,11 @@
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
+    <div class="alert alert-success" style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+        {{ session('success') }}
+    </div>
     @endif
+
 
     <div class="dashboard-main-container-actions">
         <a class="dashboard-main-button" href="{{ route('citys.create') }}">
@@ -20,6 +21,26 @@
             <span>Create New City</span>
         </a>
     </div>
+    
+    <form method="GET" action="{{ route('citys.index') }}" class="filter-form">
+        <div class="filter-group">
+            <label for="search">Search</label>
+            <input type="text" id="search" name="search" placeholder="Search by city name..." value="{{ request('search') }}">
+        </div>
+
+        <div class="filter-group">
+            <label for="per_page">Show</label>
+            <select name="per_page" id="per_page" onchange="this.form.submit()">
+                <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
+                <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
+                <option value="{{ $citys->total() }}" {{ request('per_page') == $citys->total() ? 'selected' : '' }}>All</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-apply">Apply</button>
+    </form>
+
 
     <table class="dashboard-main-container-table">
         <thead>
@@ -53,4 +74,6 @@
         </tbody>
     </table>
 </div>
+
+
 @endsection

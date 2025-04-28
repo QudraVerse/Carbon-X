@@ -12,7 +12,7 @@ class Citys extends Model
     use HasApiTokens, HasFactory, Notifiable;
     protected $table = "citys";
 
-    protected $fillable = ['name',];
+    protected $fillable = ['name','country',];
     
 
 }

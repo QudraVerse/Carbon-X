@@ -774,6 +774,8 @@ input[type="file"]::file-selector-button:hover {
             margin-bottom: 0.5rem;
         }
 
+        
+
     }
 
 
@@ -1022,3 +1024,118 @@ input[type="file"]::file-selector-button:hover {
     }
 }
 
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+  
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+        color: #555;
+      }
+  
+      input,
+      select {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.95rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        width: 200px;
+        transition: all 0.3s ease;
+  
+        &:focus {
+          border-color: var(--accent-color);
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+        }
+      }
+    }
+  
+    .btn-apply {
+      background-color: var(--accent-color);
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+  
+      &:hover {
+        background-color: var(--accent-color);
+      }
+    }
+  }
+  
+
+  
+.chat-container {
+    background: #f0f2f5;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 800px;
+    margin: auto;
+}
+.chat-message {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 15px;
+}
+.chat-message.candidate {
+    justify-content: flex-start;
+}
+.chat-message.recruiter {
+    justify-content: flex-end;
+}
+.chat-bubble {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+    word-wrap: break-word;
+    word-break: break-word;
+    font-size: 14px;
+}
+.chat-message.candidate .chat-bubble {
+    background-color: #e1ffc7; /* Light green for candidate */
+}
+.chat-message.recruiter .chat-bubble {
+    background-color: #cce5ff; /* Light blue for recruiter */
+}
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ccc;
+    display: inline-block;
+    overflow: hidden;
+    margin: 0 10px;
+    position: relative;
+}
+.profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.chat-message.candidate .profile-icon {
+    order: 0;
+}
+.chat-message.recruiter .profile-icon {
+    order: 1;
+}
+.chat-timestamp {
+    font-size: 0.7rem;
+    color: #777;
+    margin-top: 5px;
+}

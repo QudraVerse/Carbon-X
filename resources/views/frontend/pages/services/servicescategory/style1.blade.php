@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $page_title }}</title>
     @vite(['resources/css/app.css', 'resources/scss/style.scss', 'resources/js/app.js'])
+
+<!--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="/build/assets/style-C6YLlj4G.css">
+    <script src="/build/assets/app-BXbflWup.js"></script> -->
 </head>
 
 

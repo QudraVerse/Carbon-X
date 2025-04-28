@@ -340,7 +340,7 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Message">
-                    <a href="{{ route('projects.index') }}">
+                    <a href="{{ route('chatthreads.index') }}">
                         <span>Chat Messages</span>
                     </a>
 
@@ -399,7 +399,7 @@
             <a href="{{ route('industry.index') }}">
                 <span>Industries</span>
             </a>
-            <a href="{{ route('pagesstyle.index') }}">
+            <a href="{{ route('tags.index') }}">
                 <span>Tags</span>
             </a>
         </div>                

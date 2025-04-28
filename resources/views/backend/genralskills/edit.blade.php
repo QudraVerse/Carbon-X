@@ -10,19 +10,40 @@
         <span>Edit</span>
     </div>
 
-    <form action="{{ route('genralskills.update', $skill->id) }}" method="POST" class="dashboard-main-form">
+    <form action="{{ route('genralskills.update', $genralskill->id) }}" method="POST" class="dashboard-main-form">
         @csrf
         @method('PUT')
 
-        <div class="form-group">
+        <div class="node-input">
             <label for="name">Skill Name</label>
-            <input type="text" name="name" class="form-control" value="{{ old('name', $skill->name) }}">
-            @error('name')
-                <div class="error">{{ $message }}</div>
-            @enderror
+            <input type="text" name="name" class="form-control" value="{{ $genralskill->name }}">
         </div>
 
-        <button type="submit" class="dashboard-main-button">Update</button>
-    </form>
+        <div class="node-input">
+            <label for="category">Category</label>
+            <select name="category" class="form-control">
+                @foreach($categories as $key => $value)
+                    <option value="{{ $key }}" {{ $genralskill->category == $key ? 'selected' : '' }}>{{ $value }}</option>
+                @endforeach
+            </select>
+        </div>
+
+            <div class="node-input">
+                <label for="en">EN</label>
+                <input type="text" name="en" class="form-control" value="{{ $genralskill->en }}">
+            </div>
+
+            <div class="node-input">
+                <label for="fr">FR</label>
+                <input type="text" name="fr" class="form-control" value="{{ $genralskill->fr }}">
+            </div>
+
+            <div class="node-input">
+                <label for="ar">AR</label>
+                <input type="text" name="ar" class="form-control" value="{{ $genralskill->ar }}">
+            </div>
+
+            <button type="submit" class="dashboard-main-button">Save</button>
+        </form>
 </div>
 @endsection

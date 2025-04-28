@@ -34,10 +34,16 @@
             <input type="text" name="phone_number" class="form-control">
         </div>
 
-        <div class="node-input">
-            <label>Industry</label>
-            <input type="text" name="industry" class="form-control">
-        </div>
+            <!-- industry Dropdown -->
+            <div class="node-input">
+                <label for="industry">Industry</label>
+                <select name="industry" id="industry" class="form-control">
+                    <option value="">-- Select Industry --</option>
+                    @foreach($industries as $tag)
+                        <option value="{{ $tag->name }}">{{ ucfirst($tag->name) }}</option>
+                    @endforeach
+                </select>
+            </div>
 
         <div class="node-input">
             <label>Status</label>

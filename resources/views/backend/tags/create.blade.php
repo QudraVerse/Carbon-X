@@ -2,26 +2,15 @@
 
 @section('content')
 <div class="dashboard-main-container">
-    <div class="dashboard-main-container-breadcrumbs">
-        <a href='/admin'>Home</a>
-        <x-arrow-icon />
-        <a href="{{ route('industry.index') }}">Industries</a>
-        <x-arrow-icon />
-        <span>Create</span>
-    </div>
-
-    <form action="{{ route('industry.store') }}" method="POST">
+    <h3>Create Tag</h3>
+    <form method="POST" action="{{ route('tags.store') }}">
         @csrf
-
-        <div class="form-group">
-            <label for="name">Industry Name</label>
+        <div class="node-input">
+            <label for="name">Tag Name</label>
             <input type="text" name="name" class="form-control" required>
-            @error('name')
-                <small class="text-danger">{{ $message }}</small>
-            @enderror
         </div>
 
-        <button type="submit" class="dashboard-main-button">Save</button>
+        <button type="submit" class="dashboard-main-button">Create Tag</button>
     </form>
 </div>
 @endsection

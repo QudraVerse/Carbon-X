@@ -10,6 +10,7 @@ use App\Models\Companies;
 use App\Models\Candidat;
 use App\Models\Skills;
 use App\Models\Tags;
+use App\Models\Industry;
 use App\Models\Preferences;
 use App\Models\likes;
 use App\Models\Matchs;
@@ -30,12 +31,14 @@ class CompaniesController extends Controller
     public function index()
     {
         $companies = Companies::latest()->get();
-        return view('backend.companies.index', compact('companies'));
+        $industries =  Industry::whereNotNull('name')->get(['name']);
+        return view('backend.companies.index', compact('companies','industries',));
     }
 
-    public function create()
+    public function create() 
     {
-        return view('backend.companies.create');
+        $industries =  Industry::whereNotNull('name')->get(['name']);
+        return view('backend.companies.create', compact('industries',));
     }
 
     public function store(Request $request)
@@ -60,7 +63,8 @@ class CompaniesController extends Controller
     public function edit($id)
     {
         $company = Companies::findOrFail($id);
-        return view('backend.companies.edit', compact('company'));
+        $industries =  Industry::whereNotNull('name')->get(['name']);
+        return view('backend.companies.edit', compact('company','industries'));
     }
 
     public function update(Request $request, $id)

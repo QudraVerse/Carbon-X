@@ -15,6 +15,7 @@ use App\Models\Matchs;
 use App\Models\Experiencecandidates;
 use App\Models\Mission;
 use App\Models\Tags;
+use App\Models\Industry;
 use App\Models\Citys;
 use App\Models\Recruiter;
 use App\Models\Companies;
@@ -32,7 +33,7 @@ class CandidatController extends Controller
     
     public function create()
     {
-        $tags = Tags::whereNotNull('name')->get(['name']);
+        $tags = Industry::whereNotNull('name')->get(['name']);
         $citys = Citys::whereNotNull('name')->get(['name']);
         return view('backend.candidates.create', compact('tags','citys'));
     }
@@ -121,7 +122,7 @@ class CandidatController extends Controller
     {
         // Find the candidate and the associated user
         $candidate = Candidat::findOrFail($id);
-        $tags = Tags::whereNotNull('name')->get(['name']);
+        $tags = Industry::whereNotNull('name')->get(['name']);
         $citys = Citys::whereNotNull('name')->get(['name']);
     
         return view('backend.candidates.edit', compact('candidate', 'tags', 'citys'));

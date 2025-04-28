@@ -27,55 +27,85 @@ use Illuminate\Support\Facades\Validator; // Add this line to import the Validat
 
 class GenralskillsController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $skills = Genralskills::all();
-        return view('backend.genralskills.index', compact('skills'));
+        $query = Genralskills::query();
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $perPage = $request->get('per_page', 10);
+        $genralskills = $query->paginate($perPage);
+
+        return view('backend.genralskills.index', compact('genralskills'));
     }
 
-    public function create()
-    {
-        return view('backend.genralskills.create');
-    }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-        ]);
+   // Create - Show the form to create a new skill
+   public function create()
+   {
+       $categories = [
+           'Competences_Techniques' => 'Competences Techniques',
+           'Comportement' => 'Comportement',
+           'Competences_Psycho_Socio' => 'Competences Psycho Socio',
+           'Competences_Linguistiques' => 'Competences Linguistiques'
+       ];
 
-        Genralskills::create([
-            'name' => $request->name,
-        ]);
+       return view('backend.genralskills.create', compact('categories'));
+   }
 
-        return redirect()->route('genralskills.index')->with('success', 'Skill added successfully!');
-    }
+   // Store - Save a new skill to the database
+   public function store(Request $request)
+   {
+       $request->validate([
+           'name' => 'required|string|max:255',
+           'category' => 'required|string|in:Competences_Techniques,Comportement,Competences_Psycho_Socio,Competences_Linguistiques',
+           'en' => 'required|string|max:255',
+           'fr' => 'required|string|max:255',
+           'ar' => 'required|string|max:255',
+       ]);
 
-    public function edit($id)
-    {
-        $skill = Genralskills::findOrFail($id);
-        return view('backend.genralskills.edit', compact('skill'));
-    }
+       Genralskills::create($request->all());
 
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-        ]);
+       return redirect()->route('genralskills.index')->with('success', 'General Skill created successfully!');
+   }
 
-        $skill = Genralskills::findOrFail($id);
-        $skill->update([
-            'name' => $request->name,
-        ]);
+   // Edit - Show the form to edit a skill
+   public function edit($id)
+   {
+       $genralskill = Genralskills::findOrFail($id);
+       $categories = [
+           'Competences_Techniques' => 'Competences Techniques',
+           'Comportement' => 'Comportement',
+           'Competences_Psycho_Socio' => 'Competences Psycho Socio',
+           'Competences_Linguistiques' => 'Competences Linguistiques'
+       ];
 
-        return redirect()->route('genralskills.index')->with('success', 'Skill updated successfully!');
-    }
+       return view('backend.genralskills.edit', compact('genralskill', 'categories'));
+   }
 
-    public function destroy($id)
-    {
-        $skill = Genralskills::findOrFail($id);
-        $skill->delete();
+   // Update - Update the skill in the database
+   public function update(Request $request, $id)
+   {
+       $request->validate([
+           'name' => 'required|string|max:255',
+           'category' => 'required|string|in:Competences_Techniques,Comportement,Competences_Psycho_Socio,Competences_Linguistiques',
+           'en' => 'required|string|max:255',
+           'fr' => 'required|string|max:255',
+           'ar' => 'required|string|max:255',
+       ]);
 
-        return redirect()->route('genralskills.index')->with('success', 'Skill deleted successfully!');
-    }
+       $genralskill = Genralskills::findOrFail($id);
+       $genralskill->update($request->all());
+
+       return redirect()->route('genralskills.index')->with('success', 'General Skill updated successfully!');
+   }
+
+   // Destroy - Delete a skill
+   public function destroy($id)
+   {
+       Genralskills::destroy($id);
+       return redirect()->route('genralskills.index')->with('success', 'General Skill deleted successfully!');
+   }
 }

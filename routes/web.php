@@ -21,6 +21,7 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ShortcodeController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\TestimonialController;
@@ -207,7 +208,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::delete('/admin/industry/{id}', [IndustryController::class, 'destroy'])->name('industry.destroy');
   
     
-               /************************
+        /************************
         * tags ROUTES
     ************************/
     Route::get('/admin/tags', [TagsController::class, 'index'])->name('tags.index');
@@ -217,7 +218,14 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::put('/admin/tags/{id}', [TagsController::class, 'update'])->name('tags.update');
     Route::delete('/admin/tags/{id}', [TagsController::class, 'destroy'])->name('tags.destroy');
 
-    
+     
+    /************************
+     * ChatThread ROUTES
+    ************************/
+    Route::get('/admin/ChatThread', [ChatController::class, 'index'])->name('chatthreads.index');
+    Route::get('/admin/ChatThread/{id}', [ChatController::class, 'show'])->name('chatthreads.show');
+
+
     //Route::get('/admin-home', function () { return view('welcome');} );
     Route::get('/dashboard', [DashboardController::class, 'index']);
 

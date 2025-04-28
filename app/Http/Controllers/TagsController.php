@@ -21,53 +21,69 @@ class TagsController extends Controller
         return response()->json($tags);
     }
 
-    public function index()
+    // Display a listing of the tags
+    public function index(Request $request)
     {
-        $industries = Tags::all();
-        return view('backend.tags.index', compact('industries'));
+        $query = Tags::query();
+
+        // Search functionality
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $tags = $query->paginate($request->input('per_page', 10)); // Default per page to 10
+
+        return view('backend.tags.index', compact('tags'));
     }
 
+    // Show the form for creating a new tag
     public function create()
     {
         return view('backend.tags.create');
     }
 
+    // Store a newly created tag in storage
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255|unique:industries,name',
+            'name' => 'required|string|max:255',
         ]);
 
-        Tags::create(['name' => $request->name]);
+        Tags::create([
+            'name' => $request->name,
+        ]);
 
-        return redirect()->route('tags.index')->with('success', 'tags created successfully.');
+        return redirect()->route('tags.index')->with('success', 'Tag created successfully.');
     }
 
+    // Show the form for editing the specified tag
     public function edit($id)
     {
-        $tags = Tags::findOrFail($id);
-        return view('backend.tags.edit', compact('tags'));
+        $tag = Tags::findOrFail($id);
+        return view('backend.tags.edit', compact('tag'));
     }
 
+    // Update the specified tag in storage
     public function update(Request $request, $id)
     {
-        $tags = Tags::findOrFail($id);
-
         $request->validate([
-            'name' => 'required|string|max:255|unique:industries,name,' . $tags->id,
+            'name' => 'required|string|max:255',
         ]);
 
-        $tags->update(['name' => $request->name]);
+        $tag = Tags::findOrFail($id);
+        $tag->update([
+            'name' => $request->name,
+        ]);
 
-        return redirect()->route('tags.index')->with('success', 'tags updated successfully.');
+        return redirect()->route('tags.index')->with('success', 'Tag updated successfully.');
     }
 
+    // Remove the specified tag from storage
     public function destroy($id)
     {
-        $tags = Tags::findOrFail($id);
-        $tags->delete();
+        $tag = Tags::findOrFail($id);
+        $tag->delete();
 
-        return redirect()->route('tags.index')->with('success', 'tags deleted successfully.');
+        return redirect()->route('tags.index')->with('success', 'Tag deleted successfully.');
     }
-
 }

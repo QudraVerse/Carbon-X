@@ -20,12 +20,20 @@ class CitysController extends Controller
         $citys = Citys::whereNotNull('name')->get(['name']);
         return response()->json($citys);
     }
-
-    public function index()
+    
+    public function index(Request $request)
     {
-        $citys = Citys::all();
+        $query = Citys::query();
+    
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+    
+        $citys = $query->paginate($request->input('per_page', 10)); // Default 10
+    
         return view('backend.citys.index', compact('citys'));
     }
+    
     
     public function create()
     {
@@ -40,6 +48,7 @@ class CitysController extends Controller
     
         Citys::create([
             'name' => $request->name,
+            'country' => 1, // <- Here we set a static default country value
         ]);
     
         return redirect()->route('citys.index')->with('success', 'City created successfully.');

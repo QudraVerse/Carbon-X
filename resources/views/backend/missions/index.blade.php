@@ -53,7 +53,7 @@
                     @endif
                 </td>
                 <td>
-                    @if($mission->recruiter->company_photo)
+                    @if($mission->recruiter->company->logo)
                         <img src="{{ asset('storage/app/public/' . $mission->recruiter->company->logo) }}" alt="Company Photo" style="height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 8px;">
                     @else
                         <img src="https://img.icons8.com/ios-filled/100/company.png" alt="Default Company Icon" style="height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 8px;">
