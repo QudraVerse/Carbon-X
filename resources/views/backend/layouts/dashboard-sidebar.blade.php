@@ -344,7 +344,7 @@
                         <span>Chat Messages</span>
                     </a>
 
-                    <a href="{{ route('projects-categories.index') }}">
+                    <a  href="{{ route('subscription.show') }}">
                         <span>Subscription</span>
                     </a>
                 </div>
@@ -422,11 +422,11 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Support">
-                    <a href="{{ route('projects.index') }}">
+                    <a href="{{ route('contact.index') }}">
                         <span>User Message Reports</span>
                     </a>
 
-                    <a href="{{ route('projects-categories.index') }}">
+                    <a href="{{ route('userplanindex') }}">
                         <span>User Plans</span>
                     </a>
                 </div>
@@ -449,11 +449,11 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Advertising">
-                    <a href="{{ route('projects.index') }}">
+                    <a href="{{ route('Errorpage.underupdates') }}">
                         <span>Support</span>
                     </a>
 
-                    <a href="{{ route('projects-categories.index') }}">
+                    <a href="{{ route('Errorpage.underupdates') }}">
                         <span>Website Popups</span>
                     </a>
                 </div>
@@ -477,7 +477,7 @@
             </button>  
 
                 <div class="dashboard_sidebar__links-innerlink hide" id="dropdown-menu-nav-Advanced">
-                <a href="/admin/activity">
+                <a href="{{ route('Errorpage.underupdates') }}">
                     <span>Activity</span>
                 </a>
 
@@ -500,10 +500,10 @@
                         </a>
                     </div>
 
-                    <a href="/admin/documnentation">
+                    <a href="{{ route('Errorpage.underupdates') }}">
                         <span>Documentation</span>
                     </a>
-                    <a href="/admin/documnentation">
+                    <a href="{{ route('Errorpage.underupdates') }}">
                         <span>Leads Generator</span>
                     </a>
                 </div> 

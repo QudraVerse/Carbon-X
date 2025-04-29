@@ -94,4 +94,128 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'User deleted successfully.');
     }
 
+
+    public function userPlanIndex(Request $request)
+    {
+        // Initialize the query for users
+        $query = User::whereNotNull('accountType')
+                    ->where('super_user', 0);
+        
+        // Search functionality
+        if ($request->has('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+        
+        // Paginate the results based on the 'per_page' parameter, default to 10
+        $users = $query->paginate($request->input('per_page', 10));
+
+        // Fetch the plans for Candidat users
+        $candidatPlans = Candidat::whereIn('user_id', $users->pluck('id'))->pluck('plan', 'user_id');
+
+        // Fetch the plans for Recruiter users
+        $recruiterPlans = Recruiter::whereIn('user_id', $users->pluck('id'))->pluck('plan', 'user_id');
+        
+        // Return the view with the necessary data
+        return view('backend.users.userplanindex', compact('users', 'candidatPlans', 'recruiterPlans'));
+    }
+
+        
+    //  userPlanEdit
+
+    public function userPlanEdit($id)
+    {
+        $user = User::findOrFail($id);
+        $planOptions = [];
+        $planData = [];
+    
+        if ($user->accountType === 'candidat') {
+            $planOptions = ['acces_limite', 'premium'];
+            $candidat = Candidat::where('user_id', $user->id)->first();
+    
+            $planData = [
+                'acces_limite' => [
+                    'swipes' => $candidat->swipes_acces_limite,
+                    'messages_directs' => $candidat->messages_directs_acces_limite,
+                ],
+                'premium' => [
+                    'swipes' => $candidat->swipes_acces_premium,
+                    'messages_directs' => $candidat->messages_directs_premium,
+                ]
+            ];
+        } elseif ($user->accountType === 'recruiter') {
+            $planOptions = ['acces_limite', 'basic', 'premium'];
+            $recruiter = Recruiter::where('user_id', $user->id)->first();
+    
+            $planData = [
+                'acces_limite' => [
+                    'swipes' => $recruiter->swipes_acces_limite,
+                    'messages_directs' => $recruiter->messages_directs_acces_limite,
+                ],
+                'basic' => [
+                    'swipes' => $recruiter->swipes_acces_basic,
+                    'messages_directs' => $recruiter->messages_directs_basic,
+                ],
+                'premium' => [
+                    'swipes' => $recruiter->swipes_acces_premium,
+                    'messages_directs' => $recruiter->messages_directs_premium,
+                ]
+            ];
+        }
+    
+        return view('backend.users.userplanedit', compact('user', 'planOptions', 'planData'));
+    }
+    
+    // Inside UserController
+
+    public function userPlanUpdate(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        
+        $request->validate([
+            'plan' => 'required|string',
+            'messages_directs' => 'required|string',
+            'swipes' => 'required|string',
+        ]);
+        
+        // ✅ Only update premium in User table
+        $user->premium = $request->has('premium') ? 1 : 0;
+        $user->save();
+        
+        // ✅ Update plan fields in related table based on user type (candidat or recruiter)
+        if ($user->accountType === 'candidat') {
+            $candidat = Candidat::where('user_id', $user->id)->first();
+            if ($candidat) {
+                // Update plan-specific fields for candidat
+                if ($request->plan === 'acces_limite') {
+                    $candidat->swipes_acces_limite = $request->swipes;
+                    $candidat->messages_directs_acces_limite = $request->messages_directs;
+                } elseif ($request->plan === 'premium') {
+                    $candidat->swipes_acces_premium = $request->swipes;
+                    $candidat->messages_directs_premium = $request->messages_directs;
+                }
+                $candidat->save();
+            }
+        } elseif ($user->accountType === 'recruiter') {
+            $recruiter = Recruiter::where('user_id', $user->id)->first();
+            if ($recruiter) {
+                // Update plan-specific fields for recruiter
+                if ($request->plan === 'acces_limite') {
+                    $recruiter->swipes_acces_limite = $request->swipes;
+                    $recruiter->messages_directs_acces_limite = $request->messages_directs;
+                } elseif ($request->plan === 'basic') {
+                    $recruiter->swipes_acces_basic = $request->swipes;
+                    $recruiter->messages_directs_basic = $request->messages_directs;
+                } elseif ($request->plan === 'premium') {
+                    $recruiter->swipes_acces_premium = $request->swipes;
+                    $recruiter->messages_directs_premium = $request->messages_directs;
+                }
+                $recruiter->save();
+            }
+        }
+        
+        return redirect()->route('userplanindex')->with('success', 'User plan updated successfully.');
+    }
+    
+    
+
 }

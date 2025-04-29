@@ -42,7 +42,9 @@ use App\Http\Controllers\JobofferController;
 use App\Http\Controllers\JobapplicationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\JobCategoryController;
-
+use App\Http\Controllers\ErrorpageController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -104,6 +106,21 @@ Route::redirect('/', '/accueil');
 ************************/
 Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () {
 
+    /************************
+        * Errorpage ROUTES
+    ************************/
+    Route::get('/admin/underupdates', [ErrorpageController::class, 'underupdates'])->name('Errorpage.underupdates');
+    
+
+    /************************
+     *  * contact ROUTES
+    ************************/
+    Route::get('/admin/contact', [ContactController::class, 'index'])->name('contact.index');
+
+     /************************
+     ** subscription ROUTES
+    ************************/
+    Route::get('/admin/subscription', [SubscriptionController::class, 'show'])->name('subscription.show');
 
     /************************
         * candidates ROUTES
@@ -144,6 +161,10 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    // userplan in users
+    Route::get('/admin/users/userplanindex', [UserController::class, 'userPlanIndex'])->name('userplanindex');
+    Route::get('/admin/users/{id}/userplanedit', [UserController::class, 'userPlanEdit'])->name('userplanedit');
+    Route::put('/admin/users/{id}/userplanupdate', [UserController::class, 'userPlanUpdate'])->name('userplanupdate');
 
     /************************
         * likes ROUTES
@@ -463,8 +484,22 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     /************************ ****************************************
         * ************************ publig routing  ************************
     ************************ ****************************************/
+    /************************
+     * 
+        * userstorepayment ROUTES
+    ************************/
 
     Route::post('/userstorepayment', [PaymentController::class, 'userstorepayment'])->name('userstorepayment');
+
+    /************************
+     *  * contact ROUTES
+    ************************/
+    Route::post('/contact', [ContactController::class, 'store'])->name('contactstore');
+
+        /************************
+     * * subscription ROUTES
+    ************************/
+    Route::post('/subscription', [SubscriptionController::class, 'subscription'])->name('subscription');
 
     /************************
         * Slug ROUTES

@@ -1,11 +1,6 @@
 .homepage_cta_style2 {
     padding-block: 8rem;
-
-    // background: linear-gradient(-45deg,var(--primary-color), var(--accent-color), var(--primary-color));
-    // background: var(--accent-color);
-
     background-image: url('/public/bgs/homepage_cta/global_img.png');
-
     background-size: cover;
     animation: gradient 15s ease infinite;
     background-position-y: 0;
@@ -15,36 +10,82 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-
         text-align: center;
-
         color: var(--light);
 
         h2 {
             font-size: 48px;
             margin-bottom: 2.5rem;
             text-transform: capitalize;
-
             @media (max-width: 1024px) {
                 font-size: 32px;
             }
-
             @media (max-width: 768px) {
                 font-size: 24px;
             }
-
         }
 
         p {
             font-size: 20px;
             line-height: 1.5;
             width: 80%;
-
             margin-bottom: 2rem;
         }
 
-        button{
-            background-color: var(--accent-color);
+        .row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+
+            .maut_button-appstore-logo {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+        .subscription-form {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+
+            .email-input {
+                padding: 0.8rem;
+                font-size: 1rem;
+                border: 2px solid var(--primary-color);
+                border-radius: 8px;
+                width: 250px;
+                outline: none;
+                transition: border-color 0.3s ease-in-out;
+
+                &:focus {
+                    border-color: var(--accent-color);
+                }
+
+                @media (max-width: 768px) {
+                    width: 200px;
+                }
+            }
+
+            .subscribe-button {
+                padding: 0.8rem 2rem;
+                background-color: var(--accent-color);
+                border: none;
+                color: white;
+                font-size: 1rem;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+
+                &:hover {
+                    background-color: var(--primary-color);
+                }
+
+                @media (max-width: 768px) {
+                    font-size: 0.9rem;
+                    padding: 0.8rem 1.5rem;
+                }
+            }
         }
     }
 }
@@ -53,11 +94,9 @@
     0% {
         background-position: 0% 50%;
     }
-
     50% {
         background-position: 100% 50%;
     }
-
     100% {
         background-position: 0% 50%;
     }
