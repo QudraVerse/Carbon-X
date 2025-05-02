@@ -18,7 +18,7 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/accueil';
-    public const ADMINHOME = '/admin/pages';
+    public const ADMINHOME = '/admin/home';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.

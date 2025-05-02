@@ -78,6 +78,7 @@ Route::middleware('auth:sanctum')->post('/SENIOP/ADDGeneralSkills', [Genralskill
 Route::get('/SENIOP/showGenralskills', [GenralskillsController::class, 'showGenralskills']);
 Route::middleware('auth:sanctum')->get('/SENIOP/Missionshow', [MissionController::class, 'Missionshow']);
 Route::middleware('auth:sanctum')->post('/SENIOP/addSkillsmission', [AddskillsController::class, 'addSkillsmission']);
+Route::middleware('auth:sanctum')->post('/SENIOP/addRecruiterPreferences', [PreferencesController::class, 'addRecruiterPreferences']);
 Route::middleware('auth:sanctum')->post('/SENIOP/updateRecruiterPreferences', [PreferencesController::class, 'updateRecruiterPreferences']);
 Route::middleware('auth:sanctum')->get('/SENIOP/getRecruiterData', [RecruiterController::class, 'getRecruiterData']);
 Route::middleware('auth:sanctum')->post('/SENIOP/addSkillspermission', [AddskillsController::class, 'addSkillspermission']);

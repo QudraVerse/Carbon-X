@@ -4,7 +4,7 @@
 <div id="dashboard_sidebar" class="dashboard_sidebar">
     {{-- Logo Display in the Dashboard--}}
     <div class="dashboard_sidebar__logo">
-        <img src={{asset('/logos/carbon-icon.png')}} alt="logo">
+        <img src={{asset('/logos/primary-logo.png')}} alt="logo">
         {{-- <h1>{{$company_name}}</h1> --}}
     </div>
 
@@ -188,10 +188,10 @@
                     <span>Projects Categories</span>
                 </a>
             </div>
-            <a href="/admin/ecommerce/discounts">
+            <a href="{{ route('Errorpage.underupdates') }}">
                 <span>Discounts</span>
             </a>
-            <a href="/admin/ecommerce/invoices">
+            <a href="{{ route('Errorpage.underupdates') }}">
                 <span>Invoices</span>
             </a>
         </div>
