@@ -16,13 +16,37 @@
         </div>
     @endif
     {{-- Actions for the recruiters table --}}
-    <div class="dashboard-main-container-actions">
+    <div class="dashboard-main-container-actions" style="display: flex; gap: 10px;">
         {{-- Main Button --}}
         <a class="dashboard-main-button" href="{{ route('recruiters.create') }}">
             <x-add-icon />
             <span>Create New Recruiter</span>
         </a>
+        
+        <a class="dashboard-main-button" href="{{ route('recruiters.export', request()->all()) }}">
+            <x-eye-icon />
+            <span>Export CSV</span>
+        </a>
+
     </div>
+    <form method="GET" action="{{ route('recruiters.index') }}" class="filter-form">
+        <div class="filter-group">
+            <label for="search">Search</label>
+            <input type="text" id="search" name="search" placeholder="Search by name or title..." value="{{ request('search') }}">
+        </div>
+    
+        <div class="filter-group">
+            <label for="per_page">Show</label>
+            <select name="per_page" id="per_page" onchange="this.form.submit()">
+                <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
+                <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
+                <option value="{{ $recruiters->total() }}" {{ request('per_page') == $recruiters->total() ? 'selected' : '' }}>All</option>
+            </select>
+        </div>
+    
+        <button type="submit" class="btn-apply">Apply</button>
+    </form>
 
     {{-- Table --}}
     <table class="dashboard-main-container-table">

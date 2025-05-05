@@ -13,12 +13,35 @@
             {{ session('success') }}
         </div>
     @endif
-    <div class="dashboard-main-container-actions">
+    <div class="dashboard-main-container-actions" style="display: flex; gap: 10px;">
         <a class="dashboard-main-button" href="{{ route('users.create') }}">
             <x-add-icon />
             <span>Create New User</span>
         </a>
+        <a class="dashboard-main-button" href="{{ route('users.export', request()->query()) }}">
+            <x-eye-icon />
+            <span>Export Users</span>
+        </a>
+
     </div>
+    <form method="GET" action="{{ route('users.index') }}" class="filter-form" style="margin-bottom: 1rem; display: flex; gap: 1rem; align-items: center;">
+        <div class="filter-group">
+            <label for="search">Search</label>
+            <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Name or Email">
+        </div>
+    
+        <div class="filter-group">
+            <label for="per_page">Show</label>
+            <select name="per_page" id="per_page" onchange="this.form.submit()">
+                <option value="10" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
+                <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
+                <option value="{{ $users->total() }}" {{ request('per_page') == $users->total() ? 'selected' : '' }}>All</option>
+            </select>
+        </div>
+    
+        <button type="submit" class="btn-apply">Apply</button>
+    </form>
 
     <table class="dashboard-main-container-table">
         <thead>

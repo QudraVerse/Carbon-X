@@ -15,11 +15,16 @@
     @endif
 
 
-    <div class="dashboard-main-container-actions">
+    <div class="dashboard-main-container-actions" style="display: flex; gap: 10px;">
         <a class="dashboard-main-button" href="{{ route('citys.create') }}">
             <x-add-icon />
             <span>Create New City</span>
         </a>
+        <a class="dashboard-main-button" href="{{ route('citys.export', request()->query()) }}" >
+            <x-eye-icon />
+            <span>Export CSV</span>
+        </a>
+
     </div>
     
     <form method="GET" action="{{ route('citys.index') }}" class="filter-form">

@@ -1,6 +1,39 @@
 {{-- Style 1 File --}}
+<style>
+    
+.mission_value_vision_style3-content-text-title {
+    font-size: 64px;
+    margin-bottom: 2.5rem;
+    text-transform: capitalize;
+    text-align: center;
+}
 
-<section class="mission_value_vision_style3 ">
+@media (max-width: 1200px) {
+    .mission_value_vision_style3-content-text-title {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 992px) {
+    .mission_value_vision_style3-content-text-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mission_value_vision_style3-content-text-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 576px) {
+    .mission_value_vision_style3-content-text-title {
+            font-size: 2rem;
+    }
+}
+
+</style>
+<section id="mission_value_vision_style3" class="mission_value_vision_style3">
 
     <div class="mission_value_vision_style3-content">
 

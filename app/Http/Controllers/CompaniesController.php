@@ -24,16 +24,71 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
+use Illuminate\Support\Facades\Response;
 
 class CompaniesController extends Controller
 {
-    
-    public function index()
+    public function export(Request $request)
     {
-        $companies = Companies::latest()->get();
-        $industries =  Industry::whereNotNull('name')->get(['name']);
-        return view('backend.companies.index', compact('companies','industries',));
+        // Query with filtering based on the search
+        $query = Companies::query();
+    
+        // Filter by search (company name or industry)
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where('company_name', 'LIKE', "%$search%")
+                  ->orWhere('industry', 'LIKE', "%$search%");
+        }
+    
+        // Fetch companies with the current filter
+        $companies = $query->get();
+    
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="companies_export.csv"',
+        ];
+    
+        $columns = ['ID', 'Logo', 'Company Name', 'Industry', 'Description'];
+    
+        $callback = function () use ($companies, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+    
+            foreach ($companies as $company) {
+                fputcsv($file, [
+                    $company->id,
+                    $company->logo ? asset('storage/app/public/' . $company->logo) : 'No Logo', // Include the logo URL or default text
+                    $company->company_name,
+                    $company->industry,
+                    $company->description,
+                ]);
+            }
+    
+            fclose($file);
+        };
+    
+        return Response::stream($callback, 200, $headers);
     }
+    public function index(Request $request)
+    {
+        $query = Companies::latest();
+    
+        // Optional: search by name or description
+        if ($request->has('search') && $request->search != '') {
+            $query->where(function ($q) use ($request) {
+                $q->where('company_name', 'like', '%' . $request->search . '%')
+                  ->orWhere('description', 'like', '%' . $request->search . '%');
+            });
+        }
+    
+        $perPage = $request->input('per_page', 10); // default to 10
+        $companies = $query->paginate($perPage);
+    
+        $industries = Industry::whereNotNull('name')->get(['name']);
+    
+        return view('backend.companies.index', compact('companies', 'industries'));
+    }
+    
 
     public function create() 
     {

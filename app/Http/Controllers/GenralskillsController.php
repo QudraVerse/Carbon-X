@@ -24,9 +24,58 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class GenralskillsController extends Controller
 {
+        public function export(Request $request)
+    {
+        $query = Genralskills::query();
+
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', "%$search%")
+                ->orWhere('en', 'LIKE', "%$search%")
+                ->orWhere('fr', 'LIKE', "%$search%")
+                ->orWhere('ar', 'LIKE', "%$search%");
+            });
+        }
+
+        $skills = $query->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="genralskills_export.csv"',
+        ];
+
+        $columns = ['ID', 'Name', 'Category', 'EN', 'FR', 'AR'];
+
+        $callback = function () use ($skills, $columns) {
+            $file = fopen('php://output', 'w');
+            // Add UTF-8 BOM for proper encoding in Excel
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            fputcsv($file, $columns);
+
+            foreach ($skills as $skill) {
+                fputcsv($file, [
+                    $skill->id,
+                    $skill->name,
+                    Str::replace('_', ' ', $skill->category),
+                    $skill->en,
+                    $skill->fr,
+                    $skill->ar,
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return Response::stream($callback, 200, $headers);
+    }
+
     public function index(Request $request)
     {
         $query = Genralskills::query();

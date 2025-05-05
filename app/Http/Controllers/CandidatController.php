@@ -22,14 +22,70 @@ use App\Models\Companies;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;  // Add this line
+use Illuminate\Support\Facades\Response;
 
 class CandidatController extends Controller
 {
-    public function index()
+    
+    public function export(Request $request)
     {
-        $candidates = Candidat::with('user')->get();
+        $query = Candidat::with('user');
+    
+        if ($request->has('search')) {
+            $search = $request->search;
+            $query->where('title', 'like', "%$search%")
+                  ->orWhereHas('user', function ($q) use ($search) {
+                      $q->where('name', 'like', "%$search%");
+                  });
+        }
+    
+        $candidates = $query->get();
+    
+        $csvHeader = ['ID', 'User Name', 'Title', 'Location', 'Experience'];
+        $csvData = $candidates->map(function ($candidate) {
+            return [
+                $candidate->id,
+                $candidate->user->name ?? 'N/A',
+                $candidate->title,
+                $candidate->location,
+                $candidate->experience_time,
+            ];
+        });
+    
+        $filename = 'candidates_export_' . now()->format('Y-m-d_H-i-s') . '.csv';
+    
+        $handle = fopen('php://temp', 'r+');
+        fputcsv($handle, $csvHeader);
+        foreach ($csvData as $row) {
+            fputcsv($handle, $row);
+        }
+        rewind($handle);
+        $content = stream_get_contents($handle);
+        fclose($handle);
+    
+        return Response::make($content, 200, [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$filename",
+        ]);
+    }
+    public function index(Request $request)
+    {
+        $query = Candidat::with('user');
+    
+        // Search by candidate's title or user name
+        if ($request->has('search')) {
+            $search = $request->search;
+            $query->where('title', 'like', "%$search%")
+                  ->orWhereHas('user', function ($q) use ($search) {
+                      $q->where('name', 'like', "%$search%");
+                  });
+        }
+    
+        $candidates = $query->paginate($request->input('per_page', 10));
+    
         return view('backend.candidates.index', compact('candidates'));
     }
+    
     
     public function create()
     {

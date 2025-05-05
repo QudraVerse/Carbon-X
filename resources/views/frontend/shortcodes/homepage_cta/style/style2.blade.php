@@ -1,4 +1,4 @@
-<section class="homepage_cta_style2 ">
+<section id="homepage_cta_style2" class="homepage_cta_style2">
     <div class="homepage_cta_style2-content global_container">
         <h2>{{$title}}</h2>
         <p>{{ $description }}</p>

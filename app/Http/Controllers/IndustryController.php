@@ -23,9 +23,54 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class IndustryController extends Controller
 {
+    public function export(Request $request)
+    {
+        $query = Industry::query();
+    
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', "%$search%")
+                  ->orWhere('en', 'LIKE', "%$search%")
+                  ->orWhere('fr', 'LIKE', "%$search%")
+                  ->orWhere('ar', 'LIKE', "%$search%");
+            });
+        }
+    
+        $industries = $query->get();
+    
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="industries_export.csv"',
+        ];
+    
+        $columns = ['ID', 'Industry Name'];
+    
+        $callback = function () use ($industries, $columns) {
+            $file = fopen('php://output', 'w');
+            // UTF-8 BOM for Excel
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            fputcsv($file, $columns);
+    
+            foreach ($industries as $industry) {
+                fputcsv($file, [
+                    $industry->id,
+                    $industry->name,
+                ]);
+            }
+    
+            fclose($file);
+        };
+    
+        return Response::stream($callback, 200, $headers);
+    }
+
         // Display a listing of the industries
         public function index(Request $request)
         {

@@ -1,6 +1,13 @@
 @extends('backend.layouts.admin-dashboard')
 
 @section('content')
+<style>
+    select {
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    }
+</style>
 <div class="dashboard-main-container">
     <div class="dashboard-main-container-breadcrumbs">
         <a href='/admin'>Home</a>
@@ -13,7 +20,15 @@
         {{ session('success') }}
     </div>
     @endif
+    {{-- Actions --}}
+    <div class="dashboard-main-container-actions" style="display: flex; gap: 10px;">
 
+        <a class="dashboard-main-button" href="{{ route('subscription.export', request()->query()) }}" style="margin-bottom: 1rem;">
+            <x-eye-icon />
+            <span>Export CSV</span>
+        </a>
+
+    </div>
     <form method="GET" action="{{ route('subscription.show') }}" class="filter-form">
         <div class="filter-group">
             <label for="search">Search</label>
@@ -39,6 +54,7 @@
                 <th>ID</th>
                 <th>Email</th>
                 <th>Subscribed At</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -47,6 +63,16 @@
                 <td>{{ $subscription->id }}</td>
                 <td>{{ $subscription->email }}</td>
                 <td>{{ $subscription->created_at->format('d/m/Y H:i') }}</td>
+                <td>
+                    <form method="POST" action="{{ route('subscription.update', $subscription->id) }}">
+                        @csrf
+                        @method('PUT')
+                        <select name="Traite" onchange="this.form.submit()" style="color: white; background-color: {{ $subscription->Traite ? '#28a745' : '#dc3545' }}; padding: 5px; border-radius: 4px;">
+                            <option value="1" {{ $subscription->Traite ? 'selected' : '' }} style="color: #28a745;">Traité</option>
+                            <option value="0" {{ !$subscription->Traite ? 'selected' : '' }} style="color: #dc3545;">Non traité</option>
+                        </select>
+                    </form>
+                </td>
             </tr>
             @endforeach
         </tbody>

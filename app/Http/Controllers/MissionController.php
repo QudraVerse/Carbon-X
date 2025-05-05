@@ -23,13 +23,74 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
+
 
 class MissionController extends Controller
 {
-    // Show all missions
-    public function index()
+
+
+    public function export(Request $request)
     {
-        $missions = Mission::latest()->get();
+        $query = Mission::query()->with(['recruiter.user', 'recruiter.company']);
+    
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'LIKE', "%$search%")
+                  ->orWhere('description', 'LIKE', "%$search%");
+            });
+        }
+    
+        $missions = $query->get();
+    
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="missions_export.csv"',
+        ];
+    
+        $columns = ['ID', 'Title', 'Description', 'Recruiter Name', 'Company Name', 'Start Date', 'Multiple Hires'];
+    
+        $callback = function () use ($missions, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+    
+            foreach ($missions as $mission) {
+                fputcsv($file, [
+                    $mission->id,
+                    $mission->title,
+                    Str::limit(strip_tags($mission->description), 50),
+                    optional(optional($mission->recruiter)->user)->name ?? 'No Recruiter',
+                    optional(optional($mission->recruiter)->company)->company_name ?? 'No Company',
+                    $mission->date_debut,
+                    $mission->multipleHires ? 'Yes' : 'No',
+                ]);
+            }
+    
+            fclose($file);
+        };
+    
+        return Response::stream($callback, 200, $headers);
+    }
+
+    // Show all missions
+    public function index(Request $request)
+    {
+        $query = Mission::with(['recruiter.user', 'recruiter.company'])->latest();
+    
+        // Search by title or description
+        if ($request->has('search') && $request->search != '') {
+            $query->where(function ($q) use ($request) {
+                $q->where('title', 'like', '%' . $request->search . '%')
+                  ->orWhere('description', 'like', '%' . $request->search . '%');
+            });
+        }
+    
+        $perPage = $request->input('per_page', 10); // default 10
+        $missions = $query->paginate($perPage);
+    
         return view('backend.missions.index', compact('missions'));
     }
 

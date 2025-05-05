@@ -9,6 +9,6 @@ class Subscription extends Model
 {
     protected $table = 'subscription';
     use HasFactory;
-    protected $fillable = ['email'];
+    protected $fillable = ['email','Traite'];
 
 }

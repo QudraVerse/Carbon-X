@@ -121,6 +121,8 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
      ** subscription ROUTES
     ************************/
     Route::get('/admin/subscription', [SubscriptionController::class, 'show'])->name('subscription.show');
+    Route::get('/admin/subscription/export', [SubscriptionController::class, 'export'])->name('subscription.export');
+    Route::put('/admin/subscription/{id}', [SubscriptionController::class, 'update'])->name('subscription.update');
 
     /************************
         * candidates ROUTES
@@ -131,6 +133,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/candidates/{id}/edit', [CandidatController::class, 'edit'])->name('candidates.edit');
     Route::put('/admin/candidates/{id}', [CandidatController::class, 'update'])->name('candidates.update');
     Route::delete('/admin/candidates/{id}', [CandidatController::class, 'destroy'])->name('candidates.destroy');
+    Route::get('/admin/candidates/export', [CandidatController::class, 'export'])->name('candidates.export');
 
     /************************
         * recruiters ROUTES
@@ -141,7 +144,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/recruiters/{id}/edit', [RecruiterController::class, 'edit'])->name('recruiters.edit');
     Route::put('/admin/recruiters/{id}', [RecruiterController::class, 'update'])->name('recruiters.update');
     Route::delete('/admin/recruiters/{id}', [RecruiterController::class, 'destroy'])->name('recruiters.destroy');
-
+    Route::get('/admin/recruiters/export', [RecruiterController::class, 'export'])->name('recruiters.export');
         /************************
         * missions ROUTES
     ************************/
@@ -151,6 +154,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/missions/{id}/edit', [MissionController::class, 'edit'])->name('missions.edit');
     Route::put('/admin/missions/{id}', [MissionController::class, 'update'])->name('missions.update');
     Route::delete('/admin/missions/{id}', [MissionController::class, 'destroy'])->name('missions.destroy');
+    Route::get('/admin/missions/export', [MissionController::class, 'export'])->name('missions.export');
 
    /************************
         * users ROUTES
@@ -161,6 +165,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
     Route::put('/admin/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/admin/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/admin/users/export', [UserController::class, 'export'])->name('users.export');
     // userplan in users
     Route::get('/admin/users/userplanindex', [UserController::class, 'userPlanIndex'])->name('userplanindex');
     Route::get('/admin/users/{id}/userplanedit', [UserController::class, 'userPlanEdit'])->name('userplanedit');
@@ -196,7 +201,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/companies/{id}/edit', [CompaniesController::class, 'edit'])->name('companies.edit');
     Route::put('/admin/companies/{id}', [CompaniesController::class, 'update'])->name('companies.update');
     Route::delete('/admin/companies/{id}', [CompaniesController::class, 'destroy'])->name('companies.destroy');
-
+    Route::get('/admin/companies/export', [CompaniesController::class, 'export'])->name('companies.export');
 
        /************************
         * citys ROUTES
@@ -207,7 +212,8 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/citys/{id}/edit', [CitysController::class, 'edit'])->name('citys.edit');
     Route::put('/admin/citys/{id}', [CitysController::class, 'update'])->name('citys.update');
     Route::delete('/admin/citys/{id}', [CitysController::class, 'destroy'])->name('citys.destroy');
-
+    Route::get('/admin/citys/export', [CitysController::class, 'export'])->name('citys.export');
+    
        /************************
         * genralskills ROUTES
     ************************/
@@ -217,17 +223,19 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/genralskills/{id}/edit', [GenralskillsController::class, 'edit'])->name('genralskills.edit');
     Route::put('/admin/genralskills/{id}', [GenralskillsController::class, 'update'])->name('genralskills.update');
     Route::delete('/admin/genralskills/{id}', [GenralskillsController::class, 'destroy'])->name('genralskills.destroy');
+    Route::get('/admin/genralskills/export', [GenralskillsController::class, 'export'])->name('genralskills.export');
  
            /************************
         * industry ROUTES
     ************************/
+
     Route::get('/admin/industry', [IndustryController::class, 'index'])->name('industry.index');
     Route::get('/admin/industry/create', [IndustryController::class, 'create'])->name('industry.create');
     Route::post('/admin/industry', [IndustryController::class, 'store'])->name('industry.store');
     Route::get('/admin/industry/{id}/edit', [IndustryController::class, 'edit'])->name('industry.edit');
     Route::put('/admin/industry/{id}', [IndustryController::class, 'update'])->name('industry.update');
     Route::delete('/admin/industry/{id}', [IndustryController::class, 'destroy'])->name('industry.destroy');
-  
+    Route::get('/admin/industry/export', [IndustryController::class, 'export'])->name('industry.export');  
     
         /************************
         * tags ROUTES
@@ -238,7 +246,7 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/admin/tags/{id}/edit', [TagsController::class, 'edit'])->name('tags.edit');
     Route::put('/admin/tags/{id}', [TagsController::class, 'update'])->name('tags.update');
     Route::delete('/admin/tags/{id}', [TagsController::class, 'destroy'])->name('tags.destroy');
-
+    Route::get('/admin/tags/export', [TagsController::class, 'export'])->name('tags.export');  
      
     /************************
      * ChatThread ROUTES

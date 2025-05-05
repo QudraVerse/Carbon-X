@@ -19,17 +19,77 @@ use Illuminate\Support\Facades\Log;  // Add this line
 use Illuminate\Support\Facades\Auth; 
 use Illuminate\Support\Facades\Hash;
 use App\Models\Pagesstyle;
+use Illuminate\Support\Facades\Response;
 
 class RecruiterController extends Controller
 {
+    
+public function export(Request $request)
+{
+    $query = Recruiter::with(['user', 'company']);
+
+    // Optional: Apply search filters same as index
+    if ($request->has('search')) {
+        $search = $request->search;
+        $query->whereHas('user', function ($q) use ($search) {
+            $q->where('name', 'like', "%$search%");
+        })->orWhereHas('company', function ($q) use ($search) {
+            $q->where('company_name', 'like', "%$search%");
+        });
+    }
+
+    $recruiters = $query->get();
+
+    $csvData = [];
+    $csvData[] = ['ID', 'Name', 'Location', 'Company', 'Last Login'];
+
+    foreach ($recruiters as $recruiter) {
+        $csvData[] = [
+            $recruiter->id,
+            $recruiter->user->name ?? 'N/A',
+            $recruiter->location ?? 'N/A',
+            $recruiter->company->company_name ?? 'N/A',
+            $recruiter->last_login ?? 'N/A',
+        ];
+    }
+
+    // Convert to CSV string
+    $handle = fopen('php://temp', 'r+');
+    foreach ($csvData as $row) {
+        fputcsv($handle, $row);
+    }
+    rewind($handle);
+    $content = stream_get_contents($handle);
+    fclose($handle);
+
+    $filename = 'recruiters_export_' . now()->format('Y_m_d_H_i_s') . '.csv';
+
+    return Response::make($content, 200, [
+        'Content-Type' => 'text/csv',
+        'Content-Disposition' => "attachment; filename=\"$filename\"",
+    ]);
+}
+
+    
   /**
      * Display a listing of recruiters.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $recruiters = Recruiter::with('user')->get();// Or use pagination if the list is large
+        $query = Recruiter::with(['user', 'company']);
+    
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('name', 'like', "%$search%");
+            });
+        }
+    
+        $recruiters = $query->paginate($request->input('per_page', 10));
+    
         return view('backend.recruiters.index', compact('recruiters'));
     }
+
 
     /**
      * Show the form for creating a new recruiter.

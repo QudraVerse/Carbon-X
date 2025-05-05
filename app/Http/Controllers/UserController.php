@@ -23,15 +23,68 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator; // Add this line to import the Validator facade
+use Illuminate\Support\Facades\Response;
 
 class UserController extends Controller
 {
-
-    public function index()
+    public function export(Request $request)
     {
-        $users = User::whereNull('accountType')->get();
+        $query = User::whereNull('accountType'); // Filter for accountType null
+    
+        if ($request->has('search')) {
+            $search = $request->get('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', "%{$search}%")
+                  ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+    
+        $users = $query->get(['id', 'name', 'email', 'super_user']);
+    
+        $csvData = [];
+        $csvData[] = ['ID', 'Name', 'Email', 'Super Admin'];
+    
+        foreach ($users as $user) {
+            $csvData[] = [
+                $user->id,
+                $user->name,
+                $user->email,
+                $user->super_user ? 'Yes' : 'No'
+            ];
+        }
+    
+        $filename = 'users_export_' . now()->format('Ymd_His') . '.csv';
+    
+        $handle = fopen('php://temp', 'r+');
+        foreach ($csvData as $row) {
+            fputcsv($handle, $row);
+        }
+        rewind($handle);
+    
+        return Response::stream(function () use ($handle) {
+            fpassthru($handle);
+        }, 200, [
+            "Content-Type" => "text/csv",
+            "Content-Disposition" => "attachment; filename=\"$filename\"",
+        ]);
+    }
+    public function index(Request $request)
+    {
+        $query = User::whereNull('accountType');
+    
+        if ($request->has('search') && $request->search != '') {
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('email', 'like', '%' . $request->search . '%');
+            });
+        }
+    
+        $perPage = $request->input('per_page', 10);
+        $users = $query->paginate($perPage);
+    
         return view('backend.users.index', compact('users'));
     }
+
 
     public function create()
     {

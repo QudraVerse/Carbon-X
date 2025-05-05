@@ -14,11 +14,16 @@
     </div>
     @endif
 
-    <div class="dashboard-main-container-actions">
+    <div class="dashboard-main-container-actions" style="display: flex; gap: 10px;">
         <a class="dashboard-main-button" href="{{ route('tags.create') }}">
             <x-add-icon />
             <span>Create New Tag</span>
         </a>
+        <a class="dashboard-main-button" href="{{ route('tags.export', request()->query()) }}">
+            <x-eye-icon />
+            <span>Export CSV</span>
+        </a>
+
     </div>
 
     <form method="GET" action="{{ route('tags.index') }}" class="filter-form">

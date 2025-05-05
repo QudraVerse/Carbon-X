@@ -12,9 +12,49 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;  // Add this line
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class CitysController extends Controller
 { 
+    
+    public function export(Request $request)
+    {
+        $query = Citys::query();
+    
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where('name', 'LIKE', "%$search%");
+        }
+    
+        // Get filtered results
+        $cities = $query->get();
+    
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="cities_export.csv"',
+        ];
+    
+        $columns = ['ID', 'City Name'];
+    
+        $callback = function () use ($cities, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+    
+            foreach ($cities as $city) {
+                fputcsv($file, [
+                    $city->id,
+                    $city->name,
+                ]);
+            }
+    
+            fclose($file);
+        };
+    
+        return Response::stream($callback, 200, $headers);
+    }
+    
     public function showCitys(Request $request)
     {
         $citys = Citys::whereNotNull('name')->get(['name']);

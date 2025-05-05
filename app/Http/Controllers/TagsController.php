@@ -12,9 +12,51 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;  // Add this line
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Str;
 
 class TagsController extends Controller
 { 
+    public function export(Request $request)
+    {
+        $query = Tags::query();
+    
+        // Apply search filter
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', "%$search%");
+            });
+        }
+    
+        $tags = $query->get();
+    
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="tags_export.csv"',
+        ];
+    
+        $columns = ['ID', 'Name'];
+    
+        $callback = function () use ($tags, $columns) {
+            $file = fopen('php://output', 'w');
+            // Add UTF-8 BOM
+            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            fputcsv($file, $columns);
+    
+            foreach ($tags as $tag) {
+                fputcsv($file, [
+                    $tag->id,
+                    $tag->name,
+                ]);
+            }
+    
+            fclose($file);
+        };
+    
+        return Response::stream($callback, 200, $headers);
+    }
+
     public function showTags(Request $request)
     {
         $tags = Tags::whereNotNull('name')->get(['name']);
