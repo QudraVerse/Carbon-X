@@ -568,7 +568,5 @@ Route::namespace('Admin')->middleware(['auth', 'superuser'])->group(function () 
     Route::get('/get-shortcode-config/{shortcodeType}', function ($shortcodeType) {
         // Render the Blade view corresponding to the selected shortcode type
         return view($shortcodeType);
-
-
-        
+   
 });
