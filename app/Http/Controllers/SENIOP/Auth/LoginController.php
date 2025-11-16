@@ -4,6 +4,8 @@ namespace App\Http\Controllers\SENIOP\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Recruiter;
+use App\Models\Candidat;
 use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
@@ -18,6 +20,17 @@ class LoginController extends Controller
                 // Generate a plain text token for the user
                 $plainTextToken = $user->createToken('Seniop')->plainTextToken;
 
+                 // Determine plan based on user type
+                $plan = null;
+                if ($user->accountType === 'candidat') {
+                    $candidate = Candidat::where('user_id', $user->id)->first();
+                    $plan = $candidate?->plan;
+                } elseif ($user->accountType === 'recruiter') {
+                    $recruiter = Recruiter::where('user_id', $user->id)->first();
+                    $plan = $recruiter?->plan;
+                }
+
+
                 // Return user state information along with the token
                 return response()->json([
                     'token' => $plainTextToken,
@@ -27,6 +40,7 @@ class LoginController extends Controller
                     'accountType' => $user->accountType,
                     'introduction' => $user->introduction,
                     'descriptionorgeneral' => $user->descriptionorgeneral,
+                     'plan' => $plan,
                     'experienceormission' => $user->experienceormission,
                     'addPreferences' => $user->addPreferences,
                     'verification' => $user->verification,
@@ -41,7 +55,7 @@ class LoginController extends Controller
     {
         // Retrieve the latest user data (you can use any other logic if needed)
         $user = User::latest()->first();
-        
+
         // Check if user exists
         if (!$user) {
             return response()->json(['error' => 'No user found'], 404);

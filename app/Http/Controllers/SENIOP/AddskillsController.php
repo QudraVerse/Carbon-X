@@ -58,6 +58,56 @@ class AddskillsController extends Controller
     }
 }
 
+public function updateskills(Request $request)
+{
+    try {
+        Log::info('Updating skills (replace all): ', $request->input('skills'));
+
+        // Auth check
+        $user = auth()->user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        $skills = $request->input('skills');
+
+        if (!$skills || !is_array($skills)) {
+            return response()->json(['message' => 'Invalid skills data.'], 400);
+        }
+
+        // 🔥 Delete all existing user skills first
+        Skills::where('user_id', $user->id)->delete();
+
+        // 🔁 Add all the new skills
+        foreach ($skills as $skillData) {
+            if (!isset($skillData['name']) || !isset($skillData['category'])) {
+                return response()->json(['message' => 'Each skill must include name and category.'], 400);
+            }
+
+            $skill = new Skills();
+            $skill->user_id = $user->id;
+            $skill->name = $skillData['name'];
+            $skill->level = $skillData['level'] ?? null;
+            $skill->category = $skillData['category'];
+            $skill->save();
+        }
+
+        return response()->json([
+            'message' => 'Skills replaced successfully.',
+        ], 200);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Failed to update skills.',
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+}
+
+
+
+
+
 public function addSkillspermission(Request $request)
 {
     try {

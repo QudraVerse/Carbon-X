@@ -35,7 +35,7 @@ class PreferencesController extends Controller
         try {
             // Log the request header
             Log::info('Authorization Header: ' . $request->header('Authorization'));
-            
+
             // Confirm the authenticated user
             $user = auth()->user();
             if (!$user) {
@@ -44,7 +44,7 @@ class PreferencesController extends Controller
 
             // Find or create the preferences record for the user
             $preferences = Preferences::firstOrNew(['user_id' => $user->id]);
-            
+
             // Assign values from validated data
             $preferences->temps_plein = $validatedData['temps_plein'];
             $preferences->temps_partiel = $validatedData['temps_partiel'];
@@ -68,7 +68,7 @@ class PreferencesController extends Controller
             $preferences->currency = $validatedData['currency'];
             // Save the preferences
             $preferences->save();
-            
+
             $user->addPreferences = 1;
             $user->save();
 
@@ -159,7 +159,7 @@ class PreferencesController extends Controller
     }
 }
 
-    
+
     public function updateRecruiterPreferences(Request $request)
     {
         // Validate the incoming request
@@ -236,5 +236,53 @@ class PreferencesController extends Controller
         }
     }
 
-    
+
+    public function updateUserPreferences(Request $request, $userId)
+    {
+        // Find the user
+        $user = User::find($userId);
+
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+
+        // Validate request
+        $validated = $request->validate([
+            'preferences' => 'required|array',
+            'preferences.typesEmploi' => 'nullable|array',
+            'preferences.modesTravail' => 'nullable|array',
+            'preferences.commencerImmediatement' => 'nullable|string',
+            'preferences.preavis' => 'nullable|string',
+        ]);
+
+        // Extract preferences
+        $typesEmploi = $validated['preferences']['typesEmploi'] ?? [];
+        $modesTravail = $validated['preferences']['modesTravail'] ?? [];
+
+        // Find or create preferences for this user
+        $preferences = Preferences::updateOrCreate(
+            ['user_id' => $user->id],
+            [
+                // Employment types
+                'temps_plein'   => $typesEmploi['temps_plein'] ?? 0,
+                'temps_partiel' => $typesEmploi['temps_partiel'] ?? 0,
+                'freelance'     => $typesEmploi['freelance'] ?? 0,
+
+                // Work modes
+                'presencial'    => $modesTravail['presencial'] ?? 0,
+                'hybride'       => $modesTravail['hybride'] ?? 0,
+                'a_distance'    => $modesTravail['a_distance'] ?? 0,
+
+                // Other fields
+                'commencer_immediatement' => ($validated['preferences']['commencerImmediatement'] ?? '') === 'Oui' ? 1 : 0,
+                'preavis' => $validated['preferences']['preavis'] ?? null,
+            ]
+        );
+
+        return response()->json([
+            'message' => 'Preferences updated successfully',
+            'preferences' => $preferences
+        ]);
+    }
+
 }

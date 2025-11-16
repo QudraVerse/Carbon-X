@@ -28,10 +28,10 @@ use App\Http\Controllers\SENIOP\TagsController;
 | Here is where you can register API routes for your application. These
 | routes are loaded by the RouteServiceProvider and all of them will
 | be assigned to the "api" middleware group. Make something great!
- Laravel's API routes (api.php). However, API routes in Laravel are typically used for 
+ Laravel's API routes (api.php). However, API routes in Laravel are typically used for
  returning structured data (such as JSON) rather than rendering HTML views.
 
-If you want to display the products in an HTML view, you should use web routes 
+If you want to display the products in an HTML view, you should use web routes
 (web.php) instead of API routes. Here's how you can modify your code
 |
 */
@@ -56,14 +56,18 @@ Route::middleware('auth:sanctum')->post('/SENIOP/registernumber', [RegisterContr
 Route::middleware('auth:sanctum')->post('/SENIOP/introduction', [CandidatController::class, 'introduction']);
 Route::middleware('auth:sanctum')->post('/SENIOP/updateDescription', [CandidatController::class, 'updateDescription']);
 Route::middleware('auth:sanctum')->post('/SENIOP/updateExperience', [CandidatController::class, 'updateExperience']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updateProfilePhoto', [CandidatController::class, 'updateProfilePhoto']);
 Route::middleware('auth:sanctum')->post('/SENIOP/AddExperience', [ExperiencecandidatesController::class, 'AddExperience']);
 Route::middleware('auth:sanctum')->put('/SENIOP/EditExperience/{experienceId}', [ExperiencecandidatesController::class, 'EditExperience']);
-Route::middleware('auth:sanctum')->delete('/SENIOP/DeleteExperience/{experienceId}', [ExperiencecandidatesController::class, 'DeleteExperience']);
+Route::middleware('auth:sanctum')->put('/SENIOP/updateCandidateInfo/{user_id}', [CandidatController::class, 'updateCandidateInfo']);
+Route::middleware('auth:sanctum')->delete('/SENIOP/deleteExperience/{experienceId}', [ExperiencecandidatesController::class, 'deleteExperience']);
 Route::middleware('auth:sanctum')->get('/SENIOP/candidateshow', [CandidatController::class, 'show']);
 Route::middleware('auth:sanctum')->get('/SENIOP/experiencecandidatesshow', [ExperiencecandidatesController::class, 'show']);
 Route::middleware('auth:sanctum')->get('/SENIOP/experiencecandidatesshow/{experienceId}', [ExperiencecandidatesController::class, 'showbyid']);
 Route::middleware('auth:sanctum')->post('/SENIOP/addskills', [AddskillsController::class, 'addskills']);
+Route::middleware('auth:sanctum')->put('/SENIOP/updateskills', [AddskillsController::class, 'updateskills']);
 Route::middleware('auth:sanctum')->post('/SENIOP/updatePreferences', [PreferencesController::class, 'updatePreferences']);
+Route::middleware('auth:sanctum')->post('/SENIOP/updateUserPreferences/{userId}', [PreferencesController::class, 'updateUserPreferences']);
 Route::middleware('auth:sanctum')->post('/SENIOP/AddCandidateCv', [CandidatController::class, 'AddCandidateCv']);
 Route::middleware('auth:sanctum')->get('/SENIOP/getCandidateCv', [CandidatController::class, 'getCandidateCv']);
 Route::middleware('auth:sanctum')->get('/SENIOP/data', [CandidatController::class, 'getCandidateData']);
@@ -86,6 +90,12 @@ Route::middleware('auth:sanctum')->get('/SENIOP/getRecruiterPLAN', [RecruiterCon
 Route::middleware('auth:sanctum')->get('/SENIOP/getCandidatPLAN', [CandidatController::class, 'getCandidatPLAN']);
 Route::middleware('auth:sanctum')->post('/SENIOP/Rupdateswipnumber', [RecruiterController::class, 'Rupdateswipnumber']);
 Route::middleware('auth:sanctum')->post('/SENIOP/Cupdateswipnumber', [CandidatController::class, 'Cupdateswipnumber']);
+Route::middleware('auth:sanctum')->put('/SENIOP/candidat/updateToPremium/{userId}', [CandidatController::class, 'updateToPremium']);
+Route::middleware('auth:sanctum')->put('/SENIOP/recruiter/updatePlan/{userId}/{plan}', [RecruiterController::class, 'updatePlan']);
+Route::middleware('auth:sanctum')->post('/SENIOP/recruiter/updateGeneralInfo', [RecruiterController::class, 'updateGeneralInfo']);
+Route::middleware('auth:sanctum')->post('/SENIOP/recruiter/updateCompanyLogo', [RecruiterController::class, 'updateCompanyLogo']);
+Route::middleware('auth:sanctum')->post('/SENIOP/recruiter/updateCompanyDescription', [RecruiterController::class, 'updateCompanyDescription']);
+
 
 /*MAtching*/
 
