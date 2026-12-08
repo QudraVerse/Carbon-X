@@ -326,3 +326,4 @@ CREATE INDEX idx_unread_user_thread ON chat_unread_counts(user_id, thread_id);
 
 ---
 last updateed 12-12-2026
+last updateed 12-12-2026
